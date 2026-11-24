@@ -126,27 +126,23 @@
                     focus-within:shadow-[0_0_0_4px_rgba(255,144,24,0.08)]
                     transition-all duration-200">
 
-                    <svg viewBox="0 0 24 24"
-                        class="size-5 shrink-0 text-slate-400 group-focus-within:text-[#FF9018]"
-                        fill="none" stroke="currentColor"
-                        stroke-width="1.8" stroke-linecap="round">
-                        <circle cx="11" cy="11" r="7"/>
-                        <path d="m16 16 4 4"/>
-                    </svg>
-
+     
                     <input type="text"
                         name="search"
                         dir="rtl"
                         value="{{ $searchTitle ?? '' }}"
-                        placeholder="دنبال چه چیزی می‌گردی؟"
+                        placeholder="دنبال چی می‌گردی؟"
                         class="w-full min-w-0 bg-transparent outline-none
                             text-sm text-[#142033]
                             placeholder:text-slate-400">
 
                     <button type="submit"
-                        class="text-xs font-bold text-[#FF9018]
-                            hover:text-[#142033] transition-colors shrink-0">
-                        جستجو
+                        class="text-xs font-bold shrink-0 cursor-pointer">
+                        <svg class="w-6 h-6 text-[#FF9018]
+                            hover:text-[#142033] transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+                        </svg>
+
                     </button>
 
                 </div>
@@ -332,9 +328,6 @@
                             جستجو در رینسو
                         </h3>
 
-                        <p class="text-xs text-slate-400 mt-1">
-                            سریع‌تر به چیزی که می‌خوای برس
-                        </p>
                     </div>
 
                     <button type="button"
@@ -374,11 +367,13 @@
                                 placeholder:text-slate-400">
 
                         <button type="submit"
-                            class="shrink-0 px-5 py-3 rounded-xl
-                                bg-[#FF9018] text-white
+                            class="shrink-0 p-3 bg-[#FF9018] rounded-xl hover:bg-[#142033] transition-colors cursor-pointer">
+                            <svg class="w-6 h-6  text-white
                                 text-sm font-bold
-                                hover:bg-[#142033] transition-colors">
-                            جستجو
+                                " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+                            </svg>
+
                         </button>
 
                     </div>

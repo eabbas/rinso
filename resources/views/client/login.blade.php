@@ -64,11 +64,11 @@
                 {{-- Illustration --}}
                 <div class="relative mb-12">
 
-                    <div class="size-48 lg:size-60 rounded-[3rem] bg-white/[0.04] border-1 border-white/10 backdrop-blur-xl flex items-center justify-center rotate-6">
+                    <div class="size-48 rounded-[3rem] bg-white/[0.04] border-1 border-white/10 backdrop-blur-xl flex items-center justify-center rotate-6">
 
-                        <div class="size-36 lg:size-44 rounded-[2.5rem] bg-gradient-to-br from-[#243b68] to-[#172744] border-1 border-white/10 shadow-2xl shadow-black/20 -rotate-6 flex items-center justify-center">
+                        <div class="size-36 lg:size-30 rounded-[2.5rem] bg-gradient-to-br from-[#243b68] to-[#172744] border-1 border-white/10 shadow-2xl shadow-black/20 -rotate-6 flex items-center justify-center">
 
-                            <svg class="size-20 lg:size-24" fill="none" stroke="white" viewBox="0 0 24 24">
+                            <svg class="size-20 lg:size-20" fill="none" stroke="white" viewBox="0 0 24 24">
                                 <rect x="3" y="3" width="18" height="18" rx="4" stroke-width="1.3"/>
                                 <circle cx="12" cy="9" r="2.5" stroke-width="1.5"/>
                                 <path d="M7 19c0-2.8 2.2-5 5-5s5 2.2 5 5"
@@ -100,14 +100,9 @@
                 </div>
 
 
-                <h1 class="text-2xl lg:text-3xl font-black leading-relaxed">
-                    دوباره به رینسو خوش اومدی!
+                <h1 class="lg:text-2xl font-black leading-relaxed">
+                     به رینسو خوش اومدی!
                 </h1>
-
-                <p class="text-sm lg:text-base text-slate-300/70 leading-9 mt-5">
-                    وارد حساب کاربریت شو و مدیریت صفحه اختصاصی، لینک‌ها و راه‌های ارتباطی خودت رو ادامه بده.
-                </p>
-
 
                 <div class="flex items-center gap-3 mt-10 px-5 py-3 rounded-full bg-white/[0.06] border-1 border-white/10">
 
@@ -121,11 +116,6 @@
 
             </div>
 
-
-            <p class="hidden md:block absolute bottom-7 text-xs text-slate-500 tracking-wider">
-                RINSO | DIGITAL IDENTITY PLATFORM
-            </p>
-
         </div>
     </div>
 
@@ -138,13 +128,10 @@
             {{-- Heading --}}
             <div class="mb-9">
 
-                <h2 class="text-2xl sm:text-3xl font-black text-[#101d3b]">
+                <h2 class="sm:text-2xl font-black text-[#101d3b]">
                     ورود به حساب کاربری
                 </h2>
 
-                <p class="text-sm text-slate-400 mt-3 leading-7">
-                    برای ورود به حساب خود، شماره موبایل و اطلاعات ورودت رو وارد کن.
-                </p>
 
             </div>
 
@@ -159,7 +146,7 @@
 
             {{-- Form --}}
             <form action="{{ route('user.check') }}"
-                  class="flex flex-col gap-5 w-full"
+                  class="flex flex-col gap-3.5 w-full"
                   method="post"
                   id="loginForm">
 
@@ -185,7 +172,7 @@
                         </span>
 
                         <input type="number"
-                               class="w-full h-13 pr-12 pl-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
+                               class="w-full h-10 pr-12 pl-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
                                name="phoneNumber"
                                id="phoneNumber"
                                placeholder="مثلاً 09123456789"
@@ -213,14 +200,14 @@
                         <div class="w-full flex items-center gap-2">
 
                             <input type="number"
-                                   class="w-7/12 h-13 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
+                                   class="w-7/12 h-10 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
                                    name="code"
                                    placeholder="کد پیامک شده"
                                    required
                                    id="code">
 
                             <button type="button"
-                                    class="flex-1 h-13 cursor-pointer rounded-xl bg-[#101d3b] hover:bg-[#1c3158] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#101d3b] text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-slate-900/10"
+                                    class="flex-1 h-10 cursor-pointer rounded-xl bg-[#101d3b] hover:bg-[#1c3158] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#101d3b] text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-slate-900/10"
                                     onclick="sendCode()"
                                     id="countDown">
 
@@ -232,22 +219,18 @@
 
                     </div>
 
-                    <p class="text-[11px] text-slate-400 mt-1">
-                        کد ورود برای شماره موبایل شما پیامک می‌شود.
-                    </p>
-
                 </div>
 
 
                 {{-- Login Options --}}
-                <div class="w-full flex flex-wrap items-center justify-between gap-3" id="loginWay">
+                <div class="w-full flex flex-wrap items-center justify-end gap-3" id="loginWay">
 
-                    <a href="{{ route('forget_password') }}"
+                    {{-- <a href="{{ route('forget_password') }}"
                        class="text-sm text-[#d97706] hover:text-[#b45309] font-medium transition">
 
                         فراموشی رمز عبور
 
-                    </a>
+                    </a> --}}
 
                     <button type="button"
                             class="text-sm text-[#101d3b] hover:text-[#d97706] font-bold transition"
@@ -262,7 +245,7 @@
 
                 {{-- Submit --}}
                 <button type="submit"
-                        class="w-full h-13 rounded-xl bg-[#ff9418] hover:bg-[#e98108] text-white text-sm font-bold transition-all shadow-lg shadow-orange-500/20 cursor-pointer">
+                        class="w-full h-10 rounded-xl bg-[#ff9418] hover:bg-[#e98108] text-white text-sm font-bold transition-all shadow-lg shadow-orange-500/20 cursor-pointer">
 
                     ورود به حساب کاربری
 
