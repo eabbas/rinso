@@ -257,7 +257,7 @@
                     </label>
 
                     <button type="button"
-                            onclick="rules('open')"
+                            onclick="rulePopup('open')"
                             class="text-xs sm:text-sm font-bold text-[#B9680B] hover:text-[#E9820D] transition">
                         مطالعه قوانین
                     </button>
@@ -266,10 +266,10 @@
 
 
                 {{-- Rules Modal --}}
-                <div id="rules"
-                     class="fixed inset-0 z-[110] bg-[#0E1D35]/75 backdrop-blur-sm opacity-0 invisible transition-all duration-300">
+                <div id="rulesEl"
+                     class="fixed inset-0 z-99 bg-[#0E1D35]/75 backdrop-blur-sm opacity-0 invisible transition-all duration-300">
 
-                    <div class="w-11/12 max-w-2xl h-[80dvh] bg-white mx-auto mt-[10dvh] rounded-2xl shadow-2xl relative flex flex-col overflow-hidden opacity-0 scale-95 transition-all duration-300 delay-100">
+                    <div class="w-11/12 max-w-2xl h-[80dvh] bg-white mx-auto mt-[10dvh] rounded-2xl shadow-2xl relative flex flex-col lg:mt-20 overflow-hidden opacity-0 scale-95 transition-all duration-300 delay-100">
 
                         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-white">
 
@@ -281,7 +281,7 @@
                             </div>
 
                             <button type="button"
-                                    onclick="rules('close')"
+                                    onclick="rulePopup('close')"
                                     class="size-9 rounded-xl bg-slate-50 hover:bg-red-50 hover:text-red-500 text-slate-500 flex items-center justify-center transition">
 
                                 <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -310,7 +310,7 @@
 
                         <div class="p-4 border-t border-slate-100">
                             <button type="button"
-                                    onclick="rules('close')"
+                                    onclick="rulePopup('close')"
                                     class="w-full py-3 rounded-xl bg-[#0E1D35] hover:bg-[#1B2D49] text-white text-sm font-bold transition">
                                 متوجه شدم
                             </button>
@@ -396,7 +396,6 @@
         border-radius: 12px;
     }
 </style>
-
 
 <script src="{{ asset('assets/js/signup.js') }}"></script>
 <script src="{{ asset('assets/js/rules.js') }}"></script>

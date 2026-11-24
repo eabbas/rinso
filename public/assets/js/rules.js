@@ -1,6 +1,6 @@
-let rules_element = document.getElementById('rules')
+let rules_element = document.getElementById('rulesEl')
 
-function rules(state) {
+function rulePopup(state) {
     if (state == 'open') {
         rules_element.classList.remove('invisible')
         rules_element.classList.remove('opacity-0')
