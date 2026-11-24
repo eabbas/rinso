@@ -15,7 +15,7 @@ function rules(state) {
     }
 }
 
-let signupButton = document.getElementById('signupButton')
+signupButton = document.getElementById('signupButton')
 let rule = document.getElementById('rule')
 function checkRule() {
     if (rule.checked) {

@@ -41,8 +41,7 @@
         <div class="relative z-10 h-full hidden lg:flex flex-col items-center justify-center px-8 py-10 md:py-16">
 
             {{-- Logo --}}
-            <a href="{{ route('home') }}"
-               class="mb-10 bg-white rounded-2xl px-5 py-3 shadow-xl shadow-black/10">
+            <a href="{{ route('home') }}" class="mb-10 bg-white rounded-2xl px-5 py-3 shadow-xl shadow-black/10">
 
                 <img src="{{ asset('/logo/rinso.png') }}"
                      alt="Rinso"
@@ -55,11 +54,11 @@
                 {{-- Illustration --}}
                 <div class="relative mb-12">
 
-                    <div class="size-48 lg:size-60 rounded-[3rem] bg-white/[0.04] border-1 border-white/10 backdrop-blur-xl flex items-center justify-center rotate-6">
+                    <div class="size-48 lg:size-48 rounded-[3rem] bg-white/[0.04] border-1 border-white/10 backdrop-blur-xl flex items-center justify-center rotate-6">
 
-                        <div class="size-36 lg:size-44 rounded-[2.5rem] bg-gradient-to-br from-[#FD9619] to-[#E9820D] shadow-2xl shadow-orange-500/20 -rotate-6 flex items-center justify-center">
+                        <div class="size-36 lg:size-30 rounded-[2.5rem] bg-gradient-to-br from-[#FD9619] to-[#E9820D] shadow-2xl shadow-orange-500/20 -rotate-6 flex items-center justify-center">
 
-                            <svg class="size-20 lg:size-24" fill="none" stroke="white" viewBox="0 0 24 24">
+                            <svg class="size-20 lg:size-20" fill="none" stroke="white" viewBox="0 0 24 24">
                                 <rect x="3" y="3" width="18" height="18" rx="4" stroke-width="1.3"/>
                                 <circle cx="12" cy="9" r="2.5" stroke-width="1.5"/>
                                 <path d="M7 19c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke-width="1.5" stroke-linecap="round"/>
@@ -84,11 +83,11 @@
 
                 </div>
 
-                <h1 class="text-2xl lg:text-3xl font-black leading-relaxed">
+                <h1 class="lg:text-2xl font-black leading-relaxed">
                     حضورت رو در دنیای دیجیتال بساز!
                 </h1>
 
-                <p class="text-sm lg:text-base text-slate-300/70 leading-9 mt-5">
+                <p class="text-xs lg:text-sm text-slate-300/70 leading-9 mt-5">
                     با رینسو یک صفحه اختصاصی داشته باش، شبکه‌های اجتماعی، لینک‌ها و راه‌های ارتباطی خودت رو در یک مکان جمع کن و راحت‌تر با مخاطبات ارتباط بگیر.
                 </p>
 
@@ -100,11 +99,6 @@
                 </div>
 
             </div>
-
-            <p class="hidden md:block absolute bottom-7 text-xs text-slate-500 tracking-wider">
-                RINSO | DIGITAL IDENTITY PLATFORM
-            </p>
-
         </div>
     </div>
 
@@ -117,13 +111,9 @@
             {{-- Heading --}}
             <div class="mb-8">
 
-                <h2 class="text-2xl sm:text-3xl font-black text-[#0E1D35]">
+                <h2 class="sm:text-2xl font-black text-[#0E1D35]">
                     ساخت حساب کاربری
                 </h2>
-
-                <p class="text-sm text-slate-400 mt-3 leading-7">
-                    برای ساخت صفحه اختصاصی خودت، اطلاعات زیر رو وارد کن.
-                </p>
 
             </div>
 
@@ -131,7 +121,7 @@
             <form action="{{ route('user.store') }}"
                   method="post"
                   id="signupForm"
-                  class="flex flex-col gap-5">
+                  class="flex flex-col gap-3.5">
 
                 @csrf
 
@@ -156,7 +146,7 @@
                                id="phoneNumber"
                                placeholder="مثلاً 09123456789"
                                required
-                               class="w-full h-13 pr-12 pl-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#24344C] placeholder:text-slate-300 outline-none transition-all focus:border-[#FD9619] focus:ring-4 focus:ring-[#FD9619]/15">
+                               class="w-full h-10 pr-12 pl-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#24344C] placeholder:text-slate-300 outline-none transition-all focus:border-[#FD9619] focus:ring-4 focus:ring-[#FD9619]/15">
                             @error('phoneNumber')
                                         <p class="text-[11px] text-red-400">
                                             {{ $message }}
@@ -187,7 +177,7 @@
                                id="password"
                                placeholder="کلمه عبور خود را وارد کنید"
                                required
-                               class="w-full h-13 pr-12 pl-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#24344C] placeholder:text-slate-300 outline-none transition-all focus:border-[#FD9619] focus:ring-4 focus:ring-[#FD9619]/15">
+                               class="w-full h-10 pr-12 pl-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#24344C] placeholder:text-slate-300 outline-none transition-all focus:border-[#FD9619] focus:ring-4 focus:ring-[#FD9619]/15">
                         @error('password')
                             <p class="text-[11px] text-red-400">
                                 {{ $message }}
@@ -211,7 +201,7 @@
                            placeholder="کد معرف خود را وارد کنید"
                            value="{{ isset($slug) ? $slug : '' }}"
                            @if(isset($slug)) readonly @endif
-                           class="w-full h-13 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#24344C] placeholder:text-slate-300 outline-none transition-all focus:border-[#FD9619] focus:ring-4 focus:ring-[#FD9619]/15 @if(isset($slug)) opacity-70 @endif">
+                           class="w-full h-10 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#24344C] placeholder:text-slate-300 outline-none transition-all focus:border-[#FD9619] focus:ring-4 focus:ring-[#FD9619]/15 @if(isset($slug)) opacity-70 @endif">
                         @error('ref_code')
                             <p class="text-[11px] text-red-400">
                                 {{ $message }}
@@ -234,12 +224,12 @@
                                id="code"
                                placeholder="کد پیامک شده"
                                required
-                               class="w-7/12 h-13 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#24344C] placeholder:text-slate-300 outline-none transition-all focus:border-[#FD9619] focus:ring-4 focus:ring-[#FD9619]/15">
+                               class="w-7/12 h-10 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#24344C] placeholder:text-slate-300 outline-none transition-all focus:border-[#FD9619] focus:ring-4 focus:ring-[#FD9619]/15">
 
                         <button type="button"
                                 onclick="sendCode()"
                                 id="countDown"
-                                class="flex-1 h-13 rounded-xl bg-[#0E1D35] hover:bg-[#1B2D49] text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-slate-900/10">
+                                class="flex-1 h-10 rounded-xl bg-[#0E1D35] hover:bg-[#1B2D49] text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-slate-900/10">
                             ارسال کد
                         </button>
 
@@ -336,7 +326,7 @@
                         id="signupButton"
                         disabled
                         onclick="checkAuth(event)"
-                        class="w-full h-13 rounded-xl bg-[#FD9619] hover:bg-[#E9820D] text-white text-sm font-bold transition-all shadow-lg shadow-orange-500/20 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:cursor-not-allowed">
+                        class="w-full h-10 rounded-xl bg-[#FD9619] hover:bg-[#E9820D] text-white text-sm font-bold transition-all shadow-lg shadow-orange-500/20 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:cursor-not-allowed">
 
                     ایجاد حساب کاربری
 
