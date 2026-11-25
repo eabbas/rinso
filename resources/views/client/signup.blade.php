@@ -267,9 +267,9 @@
 
                 {{-- Rules Modal --}}
                 <div id="rulesEl"
-                     class="fixed inset-0 z-99 bg-[#0E1D35]/75 backdrop-blur-sm opacity-0 invisible transition-all duration-300">
+                     class="fixed inset-0 z-99 bg-[#0E1D35]/75 backdrop-blur-sm opacity-0 invisible transition-all duration-300 flex items-center justify-center">
 
-                    <div class="w-11/12 max-w-2xl h-[80dvh] bg-white mx-auto mt-[10dvh] rounded-2xl shadow-2xl relative flex flex-col lg:mt-20 overflow-hidden opacity-0 scale-95 transition-all duration-300 delay-100">
+                    <div class="w-11/12 max-w-2xl h-fit bg-white rounded-2xl shadow-2xl relative flex flex-col lg:mt-20 overflow-hidden opacity-0 scale-95 transition-all duration-300 delay-100">
 
                         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-white">
 
@@ -292,19 +292,13 @@
 
                         </div>
 
-                        <div class="flex-1 overflow-y-auto p-5 sm:p-7 text-sm text-slate-600 leading-9 text-justify">
+                        <div class="flex-1 overflow-y-auto p-5 sm:p-7 text-sm text-slate-600 text-justify">
 
                             <p>
                                 لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.
                             </p>
 
-                            <p class="mt-5">
-                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.
-                            </p>
-
-                            <p class="mt-5">
-                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.
-                            </p>
+                      
 
                         </div>
 
