@@ -83,7 +83,7 @@
                            items-center gap-1.5 cursor-pointer">
 
                     <div
-                        class="size-[54px] rounded-[19px]
+                        class="size-[54px] rounded-full
                                 bg-[#FF9018]
                                 border-[5px] border-white
                                 shadow-[0_5px_15px_rgba(255,144,24,0.35)]
