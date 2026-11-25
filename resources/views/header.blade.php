@@ -156,10 +156,10 @@
                 <button type="button"
                     onclick="searchPopup('open')"
                     aria-label="جستجو"
-                    class="md:hidden size-10 rounded-xl flex items-center
+                    class="md:hidden size-10 rounded-full flex items-center
                         justify-center bg-slate-50 border border-slate-100
                         hover:border-orange-200 hover:bg-orange-50
-                        transition-all duration-200">
+                        transition-all duration-200 cursor-pointer">
 
                     <svg viewBox="0 0 24 24"
                         class="size-5"
@@ -277,23 +277,20 @@
 
                     {{-- ورود و ثبت نام --}}
                     <a href="{{ route('login') }}"
-                        class="h-10 px-3 sm:px-5 rounded-xl
-                            hidden lg:flex items-center justify-center gap-2
+                        class="size-10 rounded-full
+                            flex items-center justify-center gap-2
                             bg-[#142033] text-white
                             hover:bg-[#FF9018]
                             transition-all duration-300">
 
                         <svg viewBox="0 0 24 24"
-                            class="size-[17px]"
+                            class="size-5"
                             fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round">
                             <circle cx="12" cy="8" r="4"/>
                             <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
                         </svg>
 
-                        <span class="text-xs sm:text-sm font-bold whitespace-nowrap">
-                            ورود | ثبت نام
-                        </span>
 
                     </a>
 
@@ -367,7 +364,7 @@
                                 placeholder:text-slate-400">
 
                         <button type="submit"
-                            class="shrink-0 p-3 bg-[#FF9018] rounded-xl hover:bg-[#142033] transition-colors cursor-pointer">
+                            class="shrink-0 p-3 bg-[#FF9018] rounded-full hover:bg-[#142033] transition-colors cursor-pointer">
                             <svg class="w-6 h-6  text-white
                                 text-sm font-bold
                                 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
