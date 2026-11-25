@@ -278,7 +278,7 @@
                     {{-- ورود و ثبت نام --}}
                     <a href="{{ route('login') }}"
                         class="h-10 px-3 sm:px-5 rounded-xl
-                            flex items-center justify-center gap-2
+                            hidden lg:flex items-center justify-center gap-2
                             bg-[#142033] text-white
                             hover:bg-[#FF9018]
                             transition-all duration-300">

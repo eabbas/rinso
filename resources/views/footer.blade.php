@@ -135,25 +135,16 @@
 
 
             {{-- پروفایل --}}
-            <div id="userIcon"
+            @if (Auth::check())
+            <a href="{{ route('user.profile') }}" id="userIcon"
                 class="flex-1 h-full flex flex-col items-center
                        justify-center gap-1.5 relative cursor-pointer">
 
-                @if (Auth::check())
                     <img src="{{ Auth::user()->main_image ? asset('storage/' . Auth::user()->main_image) : asset('assets/img/user.png') }}"
                         class="size-[25px] rounded-full object-cover
                                ring-2 ring-slate-100"
                         alt="پروفایل" onclick="pup_up_profil('open')">
-                @else
-                    <a href="{{ route('login') }}">
-                        <svg viewBox="0 0 24 24" class="size-[22px]" fill="none"
-                            stroke="{{ Route::is('user.profile') || Route::is('dashboard') || Route::is('signup') || Route::is('login') || Route::is('forget_password') || Route::is('set_password') ? '#FF9018' : '#94A3B8' }}"
-                            stroke-width="1.8" stroke-linecap="round">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-                        </svg>
-                    </a>
-                @endif
+                
 
                 <span
                     class="text-[10px] font-medium
@@ -172,7 +163,45 @@
                 {{-- اینجا کل بلوک فعلی #pup_up_profile را منتقل کن --}}
                 {{-- از div مربوط به pup_up_profile تا انتهای آن --}}
 
-            </div>
+            </a>
+            @else
+                    
+                
+            <a href="{{ route('login') }}" id="userIcon"
+                class="flex-1 h-full flex flex-col items-center
+                       justify-center gap-1.5 relative cursor-pointer">
+
+                
+                    <span>
+                        <svg viewBox="0 0 24 24" class="size-[22px]" fill="none"
+                            stroke="{{ Route::is('user.profile') || Route::is('dashboard') || Route::is('signup') || Route::is('login') || Route::is('forget_password') || Route::is('set_password') ? '#FF9018' : '#94A3B8' }}"
+                            stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                        </svg>
+                    </span>
+             
+
+                <span
+                    class="text-[10px] font-medium
+                    {{ Route::is('user.profile') ||
+                    Route::is('dashboard') ||
+                    Route::is('signup') ||
+                    Route::is('login') ||
+                    Route::is('forget_password') ||
+                    Route::is('set_password')
+                        ? 'text-[#FF9018] font-bold'
+                        : 'text-slate-400' }}">
+                    پروفایل
+                </span>
+
+
+                {{-- اینجا کل بلوک فعلی #pup_up_profile را منتقل کن --}}
+                {{-- از div مربوط به pup_up_profile تا انتهای آن --}}
+
+            </a>
+
+            @endif
 
         </div>
     </div>
