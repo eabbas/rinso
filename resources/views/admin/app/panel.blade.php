@@ -26,7 +26,7 @@
   
 </head>
 
-<body class="bg-[#F5F7FB]">
+<body>
 
 @php
     $ids = Auth::check()
