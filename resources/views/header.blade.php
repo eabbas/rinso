@@ -45,7 +45,7 @@
         <div class="min-h-[78px] flex items-center justify-between gap-4">
 
             {{-- سمت راست: لوگو و منو --}}
-            <div class="flex items-center gap-3 lg:gap-9 shrink-0">
+            <div class="flex items-center gap-3 lg:gap-9">
 
 
                    {{-- همبرگر موبایل --}}
@@ -71,7 +71,7 @@
                 </button>
 
                 <a href="{{ route('home') }}"
-                    class="flex items-center shrink-0">
+                    class="flex items-center shrink-0 pr-12">
                     <img src="{{ asset('logo/rinso.png') }}"
                         alt="رینسو"
                         class="w-[105px] sm:w-[120px] max-h-[55px] object-contain">
@@ -117,7 +117,7 @@
                 dir="rtl"
                 class="hidden md:flex flex-1 max-w-[420px] mx-4">
 
-                <div class="group w-full h-[46px] flex items-center gap-3
+                <div class="group w-full h-10 flex items-center gap-3
                     px-4 rounded-2xl bg-slate-50
                     border border-slate-100
                     hover:border-slate-200
@@ -364,8 +364,8 @@
                                 placeholder:text-slate-400">
 
                         <button type="submit"
-                            class="shrink-0 p-3 bg-[#FF9018] rounded-full hover:bg-[#142033] transition-colors cursor-pointer">
-                            <svg class="w-6 h-6  text-white
+                            class="shrink-0 p-2 lg:p-3 bg-[#FF9018] rounded-full hover:bg-[#142033] transition-colors cursor-pointer">
+                            <svg class="size-5  text-white
                                 text-sm font-bold
                                 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>

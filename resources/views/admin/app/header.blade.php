@@ -79,7 +79,7 @@
                 class="hidden md:flex flex-1 max-w-[420px] mx-4">
 
                 <div
-                    class="group w-full h-[46px] flex items-center gap-3
+                    class="group w-full h-10 flex items-center gap-3
                     px-4 rounded-2xl bg-slate-50
                     border border-slate-100
                     hover:border-slate-200
@@ -360,7 +360,7 @@
                     </div>
 
                     <div>
-                        <p class="text-white font-extrabold text-lg">
+                        <p class="text-white font-bold text-lg">
                             پنل مدیریت
                         </p>
                         <p class="text-white/50 text-[11px] mt-1">
