@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="{{ url('assets/css/style.css#=0.1') }}" type="text/css">
     <link rel="shortcut icon" href="{{ asset('logo/faveIcon.png#=0.1') }}" type="image/png">
+    <script src="{{ asset('assets/js/html5-qrcode.min.js#t=0.1') }}"></script>
 
     <title>@yield('title')</title>
 
@@ -20,13 +21,9 @@
         let api = "{{ url('/api') }}/"
         let storage = "{{ url('/storage') }}/"
         let assets = "{{ asset('/assets') }}/"
-        
+        let uesrId = "{{ Auth::check() ? Auth::id() : 0 }}"
     </script>
-    @if(Auth::check())
-        <script>
-            let uesrId = "{{ Auth::id() }}"
-        </script>
-    @endif
+  
 </head>
 
 <body class="bg-[#F5F7FB]">

@@ -383,7 +383,7 @@
             </div>
         </div>
         {{-- Menu Body --}}
-        <div class="flex-1 overflow-y-auto px-4 py-5" style="scrollbar-width:none;">
+        <div class="flex-1 overflow-y-auto px-4 pt-5 pb-12" style="scrollbar-width:none;">
            
             <nav class="flex flex-col gap-2">
                 {{-- Dashboard --}}
