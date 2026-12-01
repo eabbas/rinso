@@ -963,7 +963,7 @@ class UserController extends Controller
 
     public function editInfo(Request $request)
     {
-        $currentUser = Auth::user();
+        $currentUser = User::find($request->userId);
         if ($request->state == 'name') {
             $currentUser->name = $request->inputValue;
         }

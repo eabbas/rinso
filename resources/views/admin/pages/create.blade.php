@@ -23,19 +23,16 @@
                 <div>
                     <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
                         <span>مدیریت صفحات</span>
-                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="m9 18 6-6-6-6" />
                         </svg>
                         <span class="text-[#142033] font-semibold">ایجاد صفحه جدید</span>
                     </div>
 
-                    <h1 class="text-2xl font-extrabold text-[#142033]">
+                    <h1 class="lg:text-xl font-extrabold text-[#142033]">
                         ایجاد صفحه معرفی
                     </h1>
 
-                    <p class="text-sm text-slate-500 mt-2">
-                        اطلاعات صفحه جدید خود را وارد و آن را در رینسو ایجاد کنید.
-                    </p>
                 </div>
 
                 <div
@@ -73,9 +70,7 @@
                                 <h2 class="text-sm font-bold text-[#142033]">
                                     اطلاعات اصلی صفحه
                                 </h2>
-                                <p class="text-xs text-slate-400 mt-1">
-                                    مشخصات و محتوای اولیه صفحه خود را وارد کنید.
-                                </p>
+                             
                             </div>
 
                         </div>
@@ -187,9 +182,7 @@
                                         </p>
                                     @enderror
 
-                                    <p class="text-[11px] text-slate-400">
-                                        مشخص کنید این صفحه در کدام دسته‌بندی قرار بگیرد.
-                                    </p>
+                                 
 
                                 </div>
 
@@ -212,9 +205,7 @@
                                         </h3>
                                     </div>
 
-                                    <p class="text-xs text-slate-400 mt-2">
-                                        لوگو و تصویر کاور صفحه خود را انتخاب کنید.
-                                    </p>
+                                    
                                 </div>
 
                                 <span
@@ -353,9 +344,7 @@
                                     placeholder="درباره خودتان، کسب‌وکار یا خدماتی که ارائه می‌دهید بنویسید..."
                                     class="w-full p-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-medium text-[#142033] placeholder:text-slate-400 outline-none resize-y transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">{{ old('description') }}</textarea>
 
-                                <p class="text-[11px] text-slate-400">
-                                    توضیحاتی بنویسید که به بازدیدکنندگان کمک کند شما را بهتر بشناسند.
-                                </p>
+                                
                                 @error('description')
                                     <p class="text-[11px] text-red-400">
                                         {{ $message }}
@@ -375,9 +364,7 @@
                                     صفحه خصوصی
                                 </p>
 
-                                <p class="text-xs text-slate-400 mt-1">
-                                    فقط افراد مجاز بتوانند به محتوای صفحه دسترسی داشته باشند.
-                                </p>
+                           
                             </div>
 
                             <input type="checkbox" name="is_private" value="1"
@@ -398,9 +385,7 @@
                                         </h3>
                                     </div>
 
-                                    <p class="text-xs text-slate-400 mt-2">
-                                        وضعیت انتشار و نحوه نمایش این صفحه را تعیین کنید.
-                                    </p>
+                                   
                                 </div>
 
 
@@ -415,9 +400,7 @@
                                                 فعال بودن صفحه
                                             </p>
 
-                                            <p class="text-xs text-slate-400 mt-1">
-                                                صفحه برای کاربران قابل مشاهده باشد.
-                                            </p>
+                                           
                                         </div>
 
                                         <input type="checkbox" name="active" value="1"
@@ -435,9 +418,7 @@
                                                 نمایش در صفحه اول
                                             </p>
 
-                                            <p class="text-xs text-slate-400 mt-1">
-                                                صفحه در صفحه اصلی رینسو نمایش داده شود.
-                                            </p>
+                                          
                                         </div>
 
                                         <input type="checkbox" name="show_in_home" value="1"

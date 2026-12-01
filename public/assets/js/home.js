@@ -77,6 +77,12 @@ function hamburgerMenu(state) {
     }
 }
 
+menuBlock.addEventListener('click', (e)=>{
+    if(!menuBlock.querySelector('#menuList').contains(e.target)){
+        hamburgerMenu('close')
+    }
+})
+
 function searchPopup(state) {
     if (state == 'open') {
         searchP.classList.remove('invisible')

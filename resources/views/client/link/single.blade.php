@@ -358,5 +358,5 @@
         </script>
     @endisset
     @include('client.link.specialUserJs')
-    <script src="{{ asset('assets/js/blocks.js') }}"></script>
+    <script src="{{ asset('assets/js/block.js') }}"></script>
 @endsection

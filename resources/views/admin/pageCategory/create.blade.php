@@ -1,25 +1,35 @@
 @extends('admin.app.panel')
 @section('title', 'رینسو | ایجاد دسته صفحه')
 @section('content')
-    
-        <div
-            class="modal py-5 px-8 rounded-lg shadow-lg bg-slate-100 fixed @if (!session('message')) invisible opacity-0 @endif top-24 left-10 z-999 flex justify-center items-center transition-all duration-300">
-            <span class="font-bold text-sm text-slate-500">
-                {{ session('message') }}
-            </span>
-        </div>
+
+    <div
+        class="modal py-5 px-8 rounded-lg shadow-lg bg-slate-100 fixed @if (!session('message')) invisible opacity-0 @endif top-24 left-10 z-999 flex justify-center items-center transition-all duration-300">
+        <span class="font-bold text-sm text-slate-500">
+            {{ session('message') }}
+        </span>
+    </div>
     {{-- @endif --}}
 
     <div class="w-full min-h-screen bg-slate-50 p-4 md:p-8" dir="rtl">
         <div class="max-w-5xl mx-auto">
             <div class="flex items-center justify-between mb-6">
                 <div>
-                    <h1 class="text-xl md:text-2xl font-extrabold text-slate-800">
+
+                    
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
+                        <span>مدیریت صفحات</span>
+                        <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
+                        <span class="text-[#142033] font-semibold">ایجاد دسته جدید</span>
+                    </div>
+
+
+                    <h1 class="md:text-xl font-extrabold text-slate-800">
                         ایجاد دسته جدید
                     </h1>
-                    <p class="text-sm text-slate-400 mt-2">
-                        اطلاعات دسته‌بندی جدید صفحه را وارد کنید.
-                    </p>
+
                 </div>
                 <a href="{{ url()->previous() }}"
                     class="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition">
@@ -43,9 +53,7 @@
                         <h2 class="font-bold text-slate-800 text-sm">
                             مشخصات دسته‌بندی
                         </h2>
-                        <p class="text-xs text-slate-400 mt-1">
-                            فیلدهای موردنیاز را تکمیل کنید
-                        </p>
+
                     </div>
                 </div>
                 <div class="p-5 md:p-8">
@@ -55,7 +63,8 @@
                                 عنوان فارسی
                                 <span class="text-red-500">*</span>
                             </label>
-                            <input type="text" name="title" id="title" required placeholder="مثلاً طراحی وب‌سایت" value="{{ @old('title') }}"
+                            <input type="text" name="title" id="title" required placeholder="مثلاً طراحی وب‌سایت"
+                                value="{{ @old('title') }}"
                                 class="w-full h-12 px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                             @error('title')
                                 <span class="text-red-500 text-xs">{{ $message }}</span>
@@ -82,7 +91,8 @@
                                     class="appearance-none w-full h-12 px-4 pl-10 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600 outline-none cursor-pointer transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10">
                                     <option value="0">بدون دسته والد (دسته اصلی)</option>
                                     @foreach ($categories as $category)
-                                        <option value="{{ $category->id }}" @if(@old('parent_id')==$category->id) selected @endif>
+                                        <option value="{{ $category->id }}"
+                                            @if (@old('parent_id') == $category->id) selected @endif>
                                             {{ $category->title }}
                                         </option>
                                     @endforeach
@@ -129,7 +139,7 @@
 
     <script>
         let model = document.querySelector('.modal')
-        if(!model.classList.contains('invisible')){
+        if (!model.classList.contains('invisible')) {
             setTimeout(() => {
                 model.classList.add('invisible', 'opacity-0')
             }, 2000);

@@ -1,9 +1,9 @@
-const message = document.getElementById('message');
-const code = document.getElementById('code');
-const phoneNumber = document.getElementById('phoneNumber');
-const signupForm = document.getElementById('signupForm');
-const countDown = document.getElementById('countDown');
-const signupButton = document.getElementById('signupButton');
+let message = document.getElementById('message');
+let code = document.getElementById('code');
+let phoneNumber = document.getElementById('phoneNumber');
+let signupForm = document.getElementById('signupForm');
+let countDown = document.getElementById('countDown');
+let signupButton = document.getElementById('signupButton');
 
 let countdownTimer = null;
 
