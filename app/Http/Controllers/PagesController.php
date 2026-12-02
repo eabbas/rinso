@@ -85,7 +85,6 @@ class pagesController extends Controller
             'date' => implode('/', explode('-', explode(' ', verta())[0])),
         ]);
 
-        $page = pages::find($page_id);
         $random = time()."_".Str::random(10);
         // $link = url('/')."/" . $page->user_name;
         $link = url('/').'/'.$random;

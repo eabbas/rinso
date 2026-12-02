@@ -84,6 +84,13 @@ Route::get('/set', function(){
     });
 });
 
+Route::get('/x', function(){
+    Schema::table('pages', function(Blueprint $table){
+        $table->integer('category_id')->default(1)->change();
+        $table->tinyInteger('is_private')->default(0)->change();
+    });
+});
+
 Route::get('/form/{team?}', [BusinessLeadController::class, 'create'])->name('business-leads.create');
 Route::post('/store', [BusinessLeadController::class, 'store'])->name('business-leads.store');
 Route::get('/business-leads-index', [BusinessLeadController::class, 'index'])->name('business-leads.index')->middleware(AdminMiddleware::class);
