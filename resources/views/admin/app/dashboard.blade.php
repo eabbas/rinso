@@ -299,7 +299,7 @@
                 </div>
 
                 <div>
-                    <h2 class="font-bold text-gray-800 text-sm sm:text-base">اسکن‌های من</h2>
+                    <h2 class="font-bold text-gray-800 text-sm sm:text-base">اسکن ها</h2>
                     <p class="text-xs text-gray-400 mt-1">تعداد دفعات اسکن صفحه‌های شما</p>
                 </div>
             </div>
