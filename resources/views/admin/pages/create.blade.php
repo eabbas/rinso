@@ -94,7 +94,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
 
                                 {{-- Username --}}
-                                <div class="flex flex-col gap-2">
+                                {{-- <div class="flex flex-col gap-2">
 
                                     <label for="user_name" class="text-sm font-semibold text-slate-700">
                                         نام کاربری
@@ -111,7 +111,7 @@
                                             {{ $message }}
                                         </p>
                                     @enderror
-                                </div>
+                                </div> --}}
 
 
                                 {{-- Title --}}
@@ -444,8 +444,7 @@
                         </p>
 
                         <button type="submit" id="submitBtn"
-                            class="active:bg-[#03a9f47a] mt-2 bg-[#03a9f47a] text-white p-3 max-md:p-2 rounded-md hover:bg-[#03a9f47a] transition duration-200 font-medium cursor-no-drop"
-                            disabled>
+                            class="active:bg-[#03a8f4] mt-2 bg-[#03a8f4] text-white p-3 max-md:p-2 rounded-md hover:bg-[#03a8f4] transition duration-200 font-medium cursor-pointer">
 
                             <span class="flex items-center justify-center gap-2">
 
@@ -473,72 +472,6 @@
 
     {{-- JavaScript --}}
     <script>
-        let submitBtn = document.getElementById('submitBtn')
-        let link = "{{ url('/') }}/"
-        let user_name = document.getElementById('user_name')
-        let timeout
-        let warningText = document.getElementById('warningText')
-
-        user_name.addEventListener('input', () => {
-            clearTimeout()
-            timeout = setTimeout(() => {
-                $.ajax({
-                    url: link + "api/checkUserName",
-                    type: "POST",
-                    dataType: "json",
-                    data: {
-                        'letter': user_name.value
-                    },
-                    success: function(response) {
-                        if (response.flag) {
-                            user_name.classList.remove('border-slate-200',
-                                'focus:border-[#142033]', 'focus:ring-slate-100')
-                            user_name.classList.remove('border-red-500', 'focus:border-red-500',
-                                'focus:ring-red-200')
-                            user_name.classList.add('border-green-500',
-                                'focus:border-green-500', 'focus:ring-green-200')
-
-                            submitBtn.classList =
-                                'active:bg-[#0080e5] mt-2 bg-[#03A9F4] text-white p-3 max-md:p-2 rounded-md hover:bg-blue-700 transition duration-200 font-medium cursor-pointer'
-
-                            submitBtn.disabled = false
-
-                        } else {
-                            user_name.classList.remove('border-slate-200',
-                                'focus:border-[#142033]', 'focus:ring-slate-100')
-                            user_name.classList.remove('border-green-500',
-                                'focus:border-green-500', 'focus:ring-green-200')
-                            user_name.classList.add('border-red-500', 'focus:border-red-500',
-                                'focus:ring-red-200')
-
-                            submitBtn.disabled = true
-
-                            submitBtn.classList =
-                                'active:bg-[#03a9f47a] mt-2 bg-[#03a9f47a] text-white p-3 max-md:p-2 rounded-md hover:bg-[#03a9f47a] transition duration-200 font-medium cursor-no-drop'
-                        }
-
-                        if (user_name.value.trim() == '') {
-                            user_name.classList.remove('border-red-500', 'focus:border-red-500',
-                                'focus:ring-red-200')
-                            user_name.classList.remove('border-green-500',
-                                'focus:border-green-500', 'focus:ring-green-200')
-                            user_name.classList.add('border-slate-200',
-                                'focus:border-[#142033]', 'focus:ring-slate-100')
-
-                            submitBtn.disabled = true
-
-                            submitBtn.classList =
-                                'active:bg-[#03a9f47a] mt-2 bg-[#03a9f47a] text-white p-3 max-md:p-2 rounded-md hover:bg-[#03a9f47a] transition duration-200 font-medium cursor-no-drop'
-                        }
-                    },
-                    error: function() {
-                        console.log('error')
-                    }
-                })
-            }, 500)
-        })
-
-
         // Logo Preview
         const logoInput = document.getElementById('logoInput');
         const logoPreview = document.getElementById('logoPreview');

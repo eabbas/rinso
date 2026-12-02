@@ -9,6 +9,7 @@ use App\Models\cart;
 use App\Models\menu;
 use Illuminate\Http\Request;
 use App\Models\item_quantity;
+use App\Models\social_qr_codes;
 use Hekmatinasser\Verta\Verta;
 use Illuminate\Support\Facades\Auth;
 use Log;
@@ -82,8 +83,9 @@ class ClientController extends Controller
         return to_route('client.loadPage', [$pages->user_name]);
     }
 
-    public function loadPage(pages $page){
-    
+    public function loadPage($slug){
+        $pagePath = social_qr_codes::where('slug', $slug)->first();
+        $page = $pagePath->page;
         $roleIds = [];
         if(Auth::check()){
             $roleIds = Auth::user()->role->pluck('id')->toArray();

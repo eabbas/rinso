@@ -57,7 +57,7 @@
                         </div>
                         <div class="flex flex-row items-center gap-5">
                             @if (Auth::check() && Auth::user()->id == $page->user->id || $isAdmin)
-                                <a href="{{ route('pages.single', [$page]) }}"
+                                <a href="{{ route('pages.single', $page->id) }}"
                                     class="inline-block p-2 rounded-md bg-gray-200 cursor-pointer">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
                                         <path

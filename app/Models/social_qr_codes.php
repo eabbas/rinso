@@ -13,7 +13,7 @@ class social_qr_codes extends Model
     'page_path',
   ];
 
-  public function pages()
+  public function page()
   {
     return $this->belongsTo(pages::class , 'page_id');
   }

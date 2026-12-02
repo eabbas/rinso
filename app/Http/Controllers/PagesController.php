@@ -14,6 +14,7 @@ use App\Models\page_category;
 use App\Models\intro_category;
 use App\Models\intro_product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
@@ -22,7 +23,7 @@ class pagesController extends Controller
 {
     public function validator(){
         return [
-            'user_name' => ['required', 'string', 'max:191'],
+            // 'user_name' => ['required', 'string', 'max:191'],
             'title' => ['required', 'string', 'max:191'],
             'subTitle' => ['nullable', 'string', 'max:191'],
             'category_id' => ['required', 'integer', 'exists:page_categories,id'],
@@ -36,9 +37,9 @@ class pagesController extends Controller
     }
     public function messages(){
         return [
-            'user_name.required'=> 'نام کاربری الزامی است',
-            'user_name.string'=> 'استفاده از کاراکتر غیرمجاز',
-            'user_name.max'=> 'تعداد کاراکتر ها باید کمتر از 191 عدد باشد',
+            // 'user_name.required'=> 'نام کاربری الزامی است',
+            // 'user_name.string'=> 'استفاده از کاراکتر غیرمجاز',
+            // 'user_name.max'=> 'تعداد کاراکتر ها باید کمتر از 191 عدد باشد',
             'title.required'=> 'عنوان الزامی است',
             'title.string'=> 'استفاده از کاراکتر غیرمجاز',
             'title.max'=> 'تعداد کاراکتر ها باید کمتر از 191 عدد باشد',
@@ -68,7 +69,7 @@ class pagesController extends Controller
             $coverPath = $validated['cover_path']->storeAs('logo_page', $pageName, 'public');
         }
         $page_id = pages::insertGetId([
-            'user_name'=>$validated['user_name'],
+            // 'user_name'=>$validated['user_name'],
             'title' => $validated['title'],
             'subTitle' => $validated['subTitle'] ? $validated['subTitle'] : null,
             'description' => $validated['description'],
@@ -85,16 +86,25 @@ class pagesController extends Controller
         ]);
 
         $page = pages::find($page_id);
-        $link = url('/')."/" . $page->user_name;
+        $random = time()."_".Str::random(10);
+        // $link = url('/')."/" . $page->user_name;
+        $link = url('/').'/'.$random;
         $qr_svg = QrCode::size(100)->encoding('UTF-8')->generate($link);
-        $fileName = 'qrcodes/' . $page->user_name . '.svg';
+        // $fileName = 'qrcodes/' . $page->user_name . '.svg';
+        $fileName = 'qrcodes/' . $random . '.svg';
         Storage::disk('public')->put($fileName, $qr_svg);
         social_qr_codes::create([
             'qr_path' => $fileName,
             'page_id' => $page_id,
-            'page_path' => '/' . $page->user_name,
-            'slug'=>$page->user_name
+            'page_path' => '/' . $random,
+            'slug'=>$random
         ]);
+        // social_qr_codes::create([
+        //     'qr_path' => $fileName,
+        //     'page_id' => $page_id,
+        //     'page_path' => '/' . $page->user_name,
+        //     'slug'=>$page->user_name
+        // ]);
 
         
         intro_category::create([
@@ -137,7 +147,7 @@ class pagesController extends Controller
             $coverPath = $validated['cover_path']->storeAs('logo_page', $pageName, 'public');
             $page->cover_path = $coverPath;
         }
-        $page->user_name = $validated['user_name'];
+        // $page->user_name = $validated['user_name'];
         $page->title = $validated['title'];
         $page->subTitle = $validated['subTitle'];
         $page->description = $validated['description'];
@@ -200,12 +210,12 @@ class pagesController extends Controller
         $page->delete();
         return redirect()->back();
     }
-    public function single(pages $pages)
+    public function single(pages $page)
     {
         $socialMedias = socialMedia::all();
-        $introCats = $pages->introCats()->where('title', '!=', 'بدون دسته بندی')->get();
-        $introPros = $pages->introPros;
-        return view('admin.pages.single', ['page' => $pages, 'socialMedias' => $socialMedias, 'introCats' => $introCats, 'introPros' => $introPros]);
+        $introCats = $page->introCats()->where('title', '!=', 'بدون دسته بندی')->get();
+        $introPros = $page->introPros;
+        return view('admin.pages.single', ['page' => $page, 'socialMedias' => $socialMedias, 'introCats' => $introCats, 'introPros' => $introPros]);
     }
     public function newPageTest(pages $pages)
     {

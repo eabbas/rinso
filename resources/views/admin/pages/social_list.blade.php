@@ -111,7 +111,7 @@
                                         <div
                                             class="size-14 shrink-0 rounded-2xl bg-slate-50 border border-gray-100 overflow-hidden flex items-center justify-center">
 
-                                            <a href="{{ route('client.loadPage', $cover->user_name) }}">
+                                            <a href="{{ route('client.loadPage', $cover->social_qr_codes->slug) }}">
                                                 @if ($cover->logo_path)
                                                     <img class="w-full h-full object-cover"
                                                         src="{{ asset('storage/' . $cover->logo_path) }}"
@@ -124,7 +124,7 @@
 
                                         </div>
 
-                                        <a href="{{ route('client.loadPage', $cover->user_name) }}" class="min-w-0">
+                                        <a href="{{ route('client.loadPage', $cover->social_qr_codes->slug) }}" class="min-w-0">
                                             <h3 class="text-sm font-black text-slate-800 truncate">
                                                 {{ $cover->title }}
                                             </h3>
@@ -173,7 +173,7 @@
                                     <div class="flex items-center gap-2">
 
                                         {{-- View --}}
-                                        <a href="{{ route('pages.single', [$cover]) }}" title="مشاهده صفحه"
+                                        <a href="{{ route('pages.single', $cover->id) }}" title="مشاهده صفحه"
                                             class="size-9 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 flex items-center justify-center transition">
 
                                             <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

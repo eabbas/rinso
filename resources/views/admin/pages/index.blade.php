@@ -118,7 +118,7 @@
                                            value="{{ $page->id }}">
 
                                     <div class="size-14 shrink-0 rounded-2xl bg-slate-50 border border-gray-100 overflow-hidden flex items-center justify-center">
-                                        <a href="{{ route('client.loadPage', $page->user_name) }}">
+                                        <a href="{{ route('client.loadPage', $page->social_qr_codes->slug) }}">
                                             @if($page->logo_path)
                                                 <img class="w-full h-full object-cover"
                                                      src="{{ asset('storage/' . $page->logo_path) }}"
@@ -130,7 +130,7 @@
                                             @endif
                                         </a>
                                     </div>
-                                    <a href="{{ route('client.loadPage', $page->user_name) }}" class="min-w-0">
+                                    <a href="{{ route('client.loadPage', $page->social_qr_codes->slug) }}" class="min-w-0">
 
                                         <h3 class="text-sm font-black text-slate-800 truncate">
                                             {{ $page->title }}

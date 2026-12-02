@@ -644,7 +644,7 @@
                     </a>
                 </div>
                 <div>
-                    <a href="{{ route('client.loadPage', [$page->user_name]) }}"
+                    <a href="{{ route('client.loadPage', [$page->social_qr_codes->slug]) }}"
                        class="inline-block p-2 rounded-md bg-gray-200 cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 576 512">
                             <path

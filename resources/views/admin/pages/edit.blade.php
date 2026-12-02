@@ -100,7 +100,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
 
                                 {{-- Username --}}
-                                <div class="flex flex-col gap-2">
+                                {{-- <div class="flex flex-col gap-2">
 
                                     <label for="user_name" class="text-sm font-semibold text-slate-700">
                                         نام کاربری
@@ -117,7 +117,7 @@
                                             {{ $message }}
                                         </p>
                                     @enderror
-                                </div>
+                                </div> --}}
 
 
                                 {{-- Title --}}
@@ -346,7 +346,7 @@
 
                                 <textarea id="page_description" name="description" rows="5"
                                     placeholder="درباره خودتان، کسب‌وکار یا خدماتی که ارائه می‌دهید بنویسید..."
-                                    class="w-full p-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-medium text-[#142033] placeholder:text-slate-400 outline-none resize-y transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">{{ old('description') }}</textarea>
+                                    class="w-full p-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-medium text-[#142033] placeholder:text-slate-400 outline-none resize-y transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">{{ old('description', $page->description) }}</textarea>
 
                                 <p class="text-[11px] text-slate-400">
                                     توضیحاتی بنویسید که به بازدیدکنندگان کمک کند شما را بهتر بشناسند.
