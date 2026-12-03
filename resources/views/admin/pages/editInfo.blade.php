@@ -28,19 +28,94 @@
                     </div>
                 </div>
 
-                <!-- بخش name -->
-                <div class="w-full py-2 border-t border-gray-200 mb-4">
-                    <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg border-1 border-gray-400">
-                       
-                       <input type="text" name="title" class="w-full outline-none" value="{{ $page->title }}" id="titleInput">
+            {{-- بخش نام صفحه --}}
+            <div class="w-full py-2 border-t border-gray-200 mb-4">
+
+                <div class="flex items-center gap-2 mb-2">
+                    <label for="titleInput" class="text-sm text-gray-600">
+                        نام صفحه
+                    </label>
+
+                    <div class="relative group cursor-help">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            class="size-4 text-gray-400 group-hover:text-[#eb3153] transition-colors">
+                            <circle cx="12" cy="12" r="10"
+                                fill="none" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M12 11v5m0-8h.01"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round"/>
+                        </svg>
+
+                        <div class="absolute bottom-full right-0 mb-2 w-56 p-3
+                                    bg-gray-800 text-white text-xs leading-6 rounded-lg
+                                    opacity-0 invisible group-hover:opacity-100
+                                    group-hover:visible transition-all duration-200
+                                    z-[100] shadow-lg pointer-events-none">
+                            این نام به‌عنوان ، عنوان اصلی صفحه نمایش داده می‌شود.
+                        </div>
                     </div>
                 </div>
-                {{-- بخش ساب تایتل --}}
-                <div class="w-full py-2 border-t border-gray-200 mb-4">
-                    <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg border-1 border-gray-400">
-                       <input type="text" name="subTitle" class="w-full outline-none" value="{{ $page->subTitle }}" id="subTitleInput">
+
+                <div class="flex items-center p-3 bg-gray-50 rounded-lg border border-gray-300
+                            focus-within:border-[#eb3153] transition-all">
+
+                    <input
+                        type="text"
+                        name="title"
+                        id="titleInput"
+                        class="w-full outline-none bg-transparent text-sm text-gray-700"
+                        value="{{ $page->title }}"
+                        placeholder="مثلاً: فروشگاه شهرپشم"
+                    >
+
+                </div>
+            </div>
+
+
+            {{-- بخش عنوان فرعی --}}
+            <div class="w-full py-2 border-t border-gray-200 mb-4">
+
+                <div class="flex items-center gap-2 mb-2">
+                    <label for="subTitleInput" class="text-sm text-gray-600">
+                        عنوان فرعی صفحه
+                    </label>
+
+                    <div class="relative group cursor-help">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            class="size-4 text-gray-400 group-hover:text-[#eb3153] transition-colors">
+                            <circle cx="12" cy="12" r="10"
+                                fill="none" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M12 11v5m0-8h.01"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round"/>
+                        </svg>
+
+                        <div class="absolute bottom-full right-0 mb-2 w-56 p-3
+                                    bg-gray-800 text-white text-xs leading-6 rounded-lg
+                                    opacity-0 invisible group-hover:opacity-100
+                                    group-hover:visible transition-all duration-200
+                                    z-[100] shadow-lg pointer-events-none">
+                            این متن به عنوان ، زیر عنوان اصلی صفحه نمایش داده می‌شود.
+                        </div>
                     </div>
                 </div>
+
+                <div class="flex items-center p-3 bg-gray-50 rounded-lg border border-gray-300
+                            focus-within:border-[#eb3153] transition-all">
+
+                    <input
+                        type="text"
+                        name="subTitle"
+                        id="subTitleInput"
+                        class="w-full outline-none bg-transparent text-sm text-gray-700"
+                        value="{{ $page->subTitle }}"
+                        placeholder="مثلاً: توضیح کوتاهی درباره کسب‌وکار شما..."
+                    >
+
+                </div>
+            </div>
 
                 {{-- <div class="w-full py-2 border-t border-gray-200 mb-4">
                     <div class="flex justify-between items-center p-2 bg-gray-50 rounded-lg">
@@ -130,6 +205,7 @@
     let pup_up_edit_profile= document.getElementById('pup_up_edit_profile')
     function pup_up_edit(viwe){
         if(viwe =='oppen'){
+            console.log('موبایل')
             pup_up_edit_profile.classList.remove('opacity-0')
             pup_up_edit_profile.classList.remove('invisible')
         }
