@@ -79,7 +79,7 @@
                 class="hidden md:flex flex-1 max-w-[420px] mx-4">
 
                 <div
-                    class="group w-full h-[46px] flex items-center gap-3
+                    class="group w-full h-10 flex items-center gap-3
                     px-4 rounded-2xl bg-slate-50
                     border border-slate-100
                     hover:border-slate-200
@@ -356,11 +356,11 @@
                     <div
                         class="size-11 rounded-xl bg-white
                                 flex items-center justify-center">
-                        <img src="{{ asset('logo/faveicon.png') }}" alt="رینسو" class="w-9 h-9 object-contain">
+                        <img src="{{ asset('logo/faveIcon.png') }}" alt="رینسو" class="w-9 h-9 object-contain">
                     </div>
 
                     <div>
-                        <p class="text-white font-extrabold text-lg">
+                        <p class="text-white font-bold text-lg">
                             پنل مدیریت
                         </p>
                         <p class="text-white/50 text-[11px] mt-1">
@@ -383,7 +383,7 @@
             </div>
         </div>
         {{-- Menu Body --}}
-        <div class="flex-1 overflow-y-auto px-4 py-5" style="scrollbar-width:none;">
+        <div class="flex-1 overflow-y-auto px-4 pt-5 pb-12" style="scrollbar-width:none;">
            
             <nav class="flex flex-col gap-2">
                 {{-- Dashboard --}}

@@ -62,12 +62,32 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\savePreviousUrl;
 use App\Models\page_category;
 use App\Models\pages;
+use App\Models\qr_code;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 Route::get('x', function(){
     Schema::table('business_leads', function(Blueprint $table){
         $table->string('birth_date')->nullable()->change();
+    });
+});
+
+Route::get('/delete-column', function(){
+    Schema::table('qr_codes', function(Blueprint $table){
+        $table->dropColumn('career_id');
+    });
+});
+
+Route::get('/set', function(){
+    Schema::table('pages', function(Blueprint $table){
+        $table->dropColumn('user_name');
+    });
+});
+
+Route::get('/x', function(){
+    Schema::table('pages', function(Blueprint $table){
+        $table->integer('category_id')->default(1)->change();
+        $table->tinyInteger('is_private')->default(0)->change();
     });
 });
 
@@ -451,7 +471,7 @@ Route::group([
 ], function () {
     Route::get('/allPages', 'allPages')->name('allPages');
     //    Route::get('/{pages:user_name}', 'loadLink')->name('loadLink');
-    Route::get('/{page:user_name}', 'loadPage')->name('loadPage');
+    Route::get('/{slug}', 'loadPage')->name('loadPage');
     Route::get('/menu/{career}/{slug?}', 'show_menu')->name('menu');
 });
 
@@ -628,7 +648,7 @@ Route::group([
     Route::get('/edit/{page}', 'edit')->name('edit');
     Route::post('/update/{page}', 'update')->name('update');
     Route::get('/delete/{page}', 'delete')->name('delete');
-    Route::get('/{pages:user_name}', 'single')->name('single');
+    Route::get('/{page}', 'single')->name('single');
     Route::get('/new/{pages:user_name}', 'newPageTest')->name('newPageTest');
     Route::post('/deleteAll', 'deleteAll')->name('deleteAll');
     Route::get('/introCats/{pages}', 'introCats')->name('introCats')->withoutMiddleware([UserMiddleware::class]);

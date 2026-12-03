@@ -22,7 +22,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
-use Symfony\Component\HttpKernel\Controller\ArgumentResolver\RequestValueResolver;
 use Log;
 
 class UserController extends Controller
@@ -70,35 +69,38 @@ class UserController extends Controller
         return view('client.signup', ['slug' => $slug]);
     }
 
-    // public function storeWithClick()
-    // {
-    //     $page_id = pages::insertGetId([
-    //         'title' => "نام من",
-    //         'subTitle' => Auth::user()->family,
-    //         'user_id' => Auth::id(),
-    //     ]);
-    //     $random = Str::random(10);
-    //     $link = url('/')."/links/$page_id/" . $random;
-    //     $qr_svg = QrCode::size(100)->generate($link);
-    //     $fileName = 'qrcodes/' . $page_id . '_' . $random . '.svg';
-    //     Storage::disk('public')->put($fileName, $qr_svg);
-    //     social_qr_codes::create([
-    //         'qr_path' => $fileName,
-    //         'page_id' => $page_id,
-    //         'page_path' => 'links/' . $page_id . '/' . $random,
-    //         'slug'=>$random
-    //     ]);
-    //     intro_category::create([
-    //         'title' => 'بدون دسته بندی',
-    //         'user_id' => Auth::id(),
-    //         'page_id' => $page_id,
-    //     ]);
-    //     return to_route('home');
-    // }
+    public function storeWithClick()
+    {
+         $page_id = pages::insertGetId([
+            'title' => "نام من",
+            'subTitle' => Auth::user()->family,
+            'user_id' => Auth::id(),
+            'created_at'=>now(),
+            'updated_at'=>now(),
+            'date' => implode('/', explode('-', explode(' ', verta())[0])),
+        ]);
+
+        $random = time()."_".Str::random(10);
+        $link = url('/').'/'.$random;
+        $qr_svg = QrCode::size(100)->encoding('UTF-8')->generate($link);
+        $fileName = 'qrcodes/' . $random . '.svg';
+        Storage::disk('public')->put($fileName, $qr_svg);
+        social_qr_codes::create([
+            'qr_path' => $fileName,
+            'page_id' => $page_id,
+            'page_path' => '/' . $random,
+            'slug'=>$random
+        ]);
+        intro_category::create([
+            'title' => 'بدون دسته بندی',
+            'user_id' => Auth::id(),
+            'page_id' => $page_id,
+        ]);
+        // return to_route('home');
+    }
 
     public function store(Request $request)
     {
-
         $validate = $request->validate($this->validator() , $this->messages());
         if ($request->rules) {
             $phone = User::where('phoneNumber', $validate['phoneNumber'])->first();
@@ -123,7 +125,7 @@ class UserController extends Controller
             }
             $user = User::find($user_id);
             Auth::login($user);
-            // $this->storeWithClick();
+            $this->storeWithClick();
             return to_route('dashboard');
         }
         return to_route('signup');
@@ -198,6 +200,7 @@ class UserController extends Controller
             $user = User::find($contact->invited_user_id);
             $contact['contact'] = $user;
         }
+        $rolesArray = [];
         foreach (Auth::user()->role as $role) {
             if ($role->title == 'admin') {
                 $rolesArray[] = 'ادمین';
@@ -216,6 +219,7 @@ class UserController extends Controller
 
     public function show(user $user)
     {
+        $rolesArray = [];
         foreach ($user->role as $role) {
             if ($role->title == 'admin') {
                 $rolesArray[] = 'ادمین';
@@ -963,7 +967,7 @@ class UserController extends Controller
 
     public function editInfo(Request $request)
     {
-        $currentUser = Auth::user();
+        $currentUser = User::find($request->userId);
         if ($request->state == 'name') {
             $currentUser->name = $request->inputValue;
         }

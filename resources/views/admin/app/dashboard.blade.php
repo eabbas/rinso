@@ -242,13 +242,13 @@
                 </div>
             </div>
 
-            <div class="dropdown-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out">
+            <div class="dropdown-content opacity-100 overflow-y-auto transition-all duration-500 ease-in-out">
                 <div class="border-t border-gray-100 p-3 sm:p-4 space-y-2 max-h-64 overflow-y-auto">
 
                     @if (Auth::user()->pages && count(Auth::user()->pages) > 0)
 
                         @foreach (Auth::user()->pages as $page)
-                            <a href="{{ route('pages.single', [$page->user_name]) }}"
+                            <a href="{{ route('pages.single', [$page->id]) }}"
                                 class="flex items-center gap-3 p-3 rounded-xl hover:bg-(--primary-color)/5 transition-all duration-200 group">
 
                                 <img src="{{ $page->logo_path ? asset('storage/' . $page->logo_path) : asset('assets/img/user.png') }}"
@@ -299,7 +299,7 @@
                 </div>
 
                 <div>
-                    <h2 class="font-bold text-gray-800 text-sm sm:text-base">اسکن‌های من</h2>
+                    <h2 class="font-bold text-gray-800 text-sm sm:text-base">اسکن ها</h2>
                     <p class="text-xs text-gray-400 mt-1">تعداد دفعات اسکن صفحه‌های شما</p>
                 </div>
             </div>

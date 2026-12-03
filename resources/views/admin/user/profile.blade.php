@@ -499,7 +499,8 @@
                 dataType: "json",
                 data: {
                     'state': inputState,
-                    'inputValue': newValue
+                    'inputValue': newValue,
+                    'userId': "{{ Auth::id() }}"
                 },
                 success: function(data) {
                     console.log(data)
@@ -525,14 +526,14 @@
                 },
                 error: function() {
                     console.log('errorrrr');
-                    cancelEdit(el, oldValue);
+                    cancelEdit(el);
                 }
             });
         }
 
-        function cancelEdit(el, oldValue) {
+        function cancelEdit(el, oldValue = null) {
             elementState = el.getAttribute('data-change')
-            el.parentElement.parentElement.innerHTML = oldValue
+            el.parentElement.parentElement.innerHTML = oldValue ? oldValue : ''
 
             states.forEach((state) => {
                 if (state.getAttribute('data-state') == elementState) {

@@ -23,19 +23,16 @@
                 <div>
                     <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
                         <span>مدیریت صفحات</span>
-                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="m9 18 6-6-6-6" />
                         </svg>
                         <span class="text-[#142033] font-semibold">ایجاد صفحه جدید</span>
                     </div>
 
-                    <h1 class="text-2xl font-extrabold text-[#142033]">
+                    <h1 class="lg:text-xl font-extrabold text-[#142033]">
                         ایجاد صفحه معرفی
                     </h1>
 
-                    <p class="text-sm text-slate-500 mt-2">
-                        اطلاعات صفحه جدید خود را وارد و آن را در رینسو ایجاد کنید.
-                    </p>
                 </div>
 
                 <div
@@ -73,9 +70,7 @@
                                 <h2 class="text-sm font-bold text-[#142033]">
                                     اطلاعات اصلی صفحه
                                 </h2>
-                                <p class="text-xs text-slate-400 mt-1">
-                                    مشخصات و محتوای اولیه صفحه خود را وارد کنید.
-                                </p>
+                             
                             </div>
 
                         </div>
@@ -99,7 +94,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
 
                                 {{-- Username --}}
-                                <div class="flex flex-col gap-2">
+                                {{-- <div class="flex flex-col gap-2">
 
                                     <label for="user_name" class="text-sm font-semibold text-slate-700">
                                         نام کاربری
@@ -116,7 +111,7 @@
                                             {{ $message }}
                                         </p>
                                     @enderror
-                                </div>
+                                </div> --}}
 
 
                                 {{-- Title --}}
@@ -187,9 +182,7 @@
                                         </p>
                                     @enderror
 
-                                    <p class="text-[11px] text-slate-400">
-                                        مشخص کنید این صفحه در کدام دسته‌بندی قرار بگیرد.
-                                    </p>
+                                 
 
                                 </div>
 
@@ -212,9 +205,7 @@
                                         </h3>
                                     </div>
 
-                                    <p class="text-xs text-slate-400 mt-2">
-                                        لوگو و تصویر کاور صفحه خود را انتخاب کنید.
-                                    </p>
+                                    
                                 </div>
 
                                 <span
@@ -353,9 +344,7 @@
                                     placeholder="درباره خودتان، کسب‌وکار یا خدماتی که ارائه می‌دهید بنویسید..."
                                     class="w-full p-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-medium text-[#142033] placeholder:text-slate-400 outline-none resize-y transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">{{ old('description') }}</textarea>
 
-                                <p class="text-[11px] text-slate-400">
-                                    توضیحاتی بنویسید که به بازدیدکنندگان کمک کند شما را بهتر بشناسند.
-                                </p>
+                                
                                 @error('description')
                                     <p class="text-[11px] text-red-400">
                                         {{ $message }}
@@ -375,9 +364,7 @@
                                     صفحه خصوصی
                                 </p>
 
-                                <p class="text-xs text-slate-400 mt-1">
-                                    فقط افراد مجاز بتوانند به محتوای صفحه دسترسی داشته باشند.
-                                </p>
+                           
                             </div>
 
                             <input type="checkbox" name="is_private" value="1"
@@ -398,9 +385,7 @@
                                         </h3>
                                     </div>
 
-                                    <p class="text-xs text-slate-400 mt-2">
-                                        وضعیت انتشار و نحوه نمایش این صفحه را تعیین کنید.
-                                    </p>
+                                   
                                 </div>
 
 
@@ -415,9 +400,7 @@
                                                 فعال بودن صفحه
                                             </p>
 
-                                            <p class="text-xs text-slate-400 mt-1">
-                                                صفحه برای کاربران قابل مشاهده باشد.
-                                            </p>
+                                           
                                         </div>
 
                                         <input type="checkbox" name="active" value="1"
@@ -435,9 +418,7 @@
                                                 نمایش در صفحه اول
                                             </p>
 
-                                            <p class="text-xs text-slate-400 mt-1">
-                                                صفحه در صفحه اصلی رینسو نمایش داده شود.
-                                            </p>
+                                          
                                         </div>
 
                                         <input type="checkbox" name="show_in_home" value="1"
@@ -463,8 +444,7 @@
                         </p>
 
                         <button type="submit" id="submitBtn"
-                            class="active:bg-[#03a9f47a] mt-2 bg-[#03a9f47a] text-white p-3 max-md:p-2 rounded-md hover:bg-[#03a9f47a] transition duration-200 font-medium cursor-no-drop"
-                            disabled>
+                            class="active:bg-[#03a8f4] mt-2 bg-[#03a8f4] text-white p-3 max-md:p-2 rounded-md hover:bg-[#03a8f4] transition duration-200 font-medium cursor-pointer">
 
                             <span class="flex items-center justify-center gap-2">
 
@@ -492,72 +472,6 @@
 
     {{-- JavaScript --}}
     <script>
-        let submitBtn = document.getElementById('submitBtn')
-        let link = "{{ url('/') }}/"
-        let user_name = document.getElementById('user_name')
-        let timeout
-        let warningText = document.getElementById('warningText')
-
-        user_name.addEventListener('input', () => {
-            clearTimeout()
-            timeout = setTimeout(() => {
-                $.ajax({
-                    url: link + "api/checkUserName",
-                    type: "POST",
-                    dataType: "json",
-                    data: {
-                        'letter': user_name.value
-                    },
-                    success: function(response) {
-                        if (response.flag) {
-                            user_name.classList.remove('border-slate-200',
-                                'focus:border-[#142033]', 'focus:ring-slate-100')
-                            user_name.classList.remove('border-red-500', 'focus:border-red-500',
-                                'focus:ring-red-200')
-                            user_name.classList.add('border-green-500',
-                                'focus:border-green-500', 'focus:ring-green-200')
-
-                            submitBtn.classList =
-                                'active:bg-[#0080e5] mt-2 bg-[#03A9F4] text-white p-3 max-md:p-2 rounded-md hover:bg-blue-700 transition duration-200 font-medium cursor-pointer'
-
-                            submitBtn.disabled = false
-
-                        } else {
-                            user_name.classList.remove('border-slate-200',
-                                'focus:border-[#142033]', 'focus:ring-slate-100')
-                            user_name.classList.remove('border-green-500',
-                                'focus:border-green-500', 'focus:ring-green-200')
-                            user_name.classList.add('border-red-500', 'focus:border-red-500',
-                                'focus:ring-red-200')
-
-                            submitBtn.disabled = true
-
-                            submitBtn.classList =
-                                'active:bg-[#03a9f47a] mt-2 bg-[#03a9f47a] text-white p-3 max-md:p-2 rounded-md hover:bg-[#03a9f47a] transition duration-200 font-medium cursor-no-drop'
-                        }
-
-                        if (user_name.value.trim() == '') {
-                            user_name.classList.remove('border-red-500', 'focus:border-red-500',
-                                'focus:ring-red-200')
-                            user_name.classList.remove('border-green-500',
-                                'focus:border-green-500', 'focus:ring-green-200')
-                            user_name.classList.add('border-slate-200',
-                                'focus:border-[#142033]', 'focus:ring-slate-100')
-
-                            submitBtn.disabled = true
-
-                            submitBtn.classList =
-                                'active:bg-[#03a9f47a] mt-2 bg-[#03a9f47a] text-white p-3 max-md:p-2 rounded-md hover:bg-[#03a9f47a] transition duration-200 font-medium cursor-no-drop'
-                        }
-                    },
-                    error: function() {
-                        console.log('error')
-                    }
-                })
-            }, 500)
-        })
-
-
         // Logo Preview
         const logoInput = document.getElementById('logoInput');
         const logoPreview = document.getElementById('logoPreview');

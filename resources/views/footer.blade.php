@@ -187,7 +187,8 @@
 </footer>
 
 {{-- Desktop Footer --}}
-<footer dir="rtl" class="hidden lg:block bg-[#101b35] text-white mt-20">
+ {{-- mt-20 --}}
+<footer dir="rtl" class="hidden lg:block bg-[#101b35] text-white">
 
     <div class="max-w-7xl mx-auto px-8 py-14">
 

@@ -4,18 +4,24 @@
 
 @section('content')
 
-    <div class="space-y-6" dir="rtl">
+    <div class="space-y-6 lg:pt-5" dir="rtl">
 
         <!-- Page Header -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 
             <div>
+
+                <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
+                    <span>مدیریت صفحات</span>
+                    <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
+                    <span class="text-[#142033] font-semibold">ایجاد دسته جدید</span>
+                </div>
                 <h1 class="text-xl font-black text-[#00143A]">
                     دسته‌بندی صفحه‌ها
                 </h1>
-                <p class="text-sm text-slate-500 mt-2">
-                    مدیریت، ویرایش و حذف دسته‌بندی‌های صفحه‌ها
-                </p>
+
             </div>
 
             <a href="{{ route('pageCategory.create') }}"
@@ -36,8 +42,8 @@
         <!-- Statistics -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div class="bg-white border border-[#E7EBF2] rounded-2xl p-5 flex items-center gap-4">
-                <div class="size-12 rounded-xl bg-[#FFF0DF] text-[#FF8000] flex items-center justify-center">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <div class="size-8 rounded-xl bg-[#FFF0DF] text-[#FF8000] flex items-center justify-center">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <rect x="3" y="4" width="18" height="16" rx="2" />
                         <path d="M8 4v16M3 9h5" />
                     </svg>
@@ -45,19 +51,19 @@
 
                 <div>
                     <p class="text-xs text-slate-500">تعداد کل دسته‌ها</p>
-                    <h3 id="totalCategories" class="text-2xl font-black text-[#00143A] mt-1 in-fa">۴</h3>
+                    <h3 id="totalCategories" class="font-black text-[#00143A] mt-1 in-fa">۴</h3>
                 </div>
             </div>
             <div class="bg-white border border-[#E7EBF2] rounded-2xl p-5 flex items-center gap-4">
-                <div class="size-12 rounded-xl bg-[#EAF0F8] text-[#08285A] flex items-center justify-center">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <div class="size-8 rounded-md bg-[#EAF0F8] text-[#08285A] flex items-center justify-center">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
                     </svg>
                 </div>
                 <div>
                     <p class="text-xs text-slate-500">دسته‌های دارای صفحه</p>
-                    <h3 id="usedCategories" class="text-2xl font-black text-[#00143A] mt-1 in-fa">۳</h3>
+                    <h3 id="usedCategories" class="font-black text-[#00143A] mt-1 in-fa">{{ $usedCategoriesCount }}</h3>
                 </div>
             </div>
         </div>
@@ -147,8 +153,9 @@
                     <tbody id="categoryTable" class="divide-y divide-[#E7EBF2]">
                         @if (count($categories) > 0)
                             @foreach ($categories as $category)
-                                <tr class="category-row hover:bg-[#FAFBFD] transition" data-name="{{ $category->title }}" data-slug="{{ $category->slug }}"
-                                    data-description="{{ $category->description }}" data-parent-id="{{ $category->parent_id }}" data-id="{{ $category->id }}">
+                                <tr class="category-row hover:bg-[#FAFBFD] transition" data-name="{{ $category->title }}"
+                                    data-slug="{{ $category->slug }}" data-description="{{ $category->description }}"
+                                    data-parent-id="{{ $category->parent_id }}" data-id="{{ $category->id }}">
 
                                     <td class="px-5 py-4">
                                         <input type="checkbox"
@@ -169,7 +176,8 @@
                                     </td>
 
                                     <td class="px-5 py-4 text-center">
-                                        <span class="text-sm font-bold text-[#00143A] in-fa">{{ count($category->pages) }}</span>
+                                        <span
+                                            class="text-sm font-bold text-[#00143A] in-fa">{{ count($category->pages) }}</span>
                                     </td>
 
                                     <td class="px-5 py-4 text-center">
@@ -248,9 +256,9 @@
                     px-5 py-4 border-t border-[#E7EBF2]">
 
                 <p class="text-xs text-slate-500">
-                    نمایش <span id="visibleCount" class="font-bold text-[#00143A]">۴</span>
+                    نمایش <span id="visibleCount" class="font-bold text-[#00143A] in-fa">۴</span>
                     دسته از
-                    <span id="footerTotal" class="font-bold text-[#00143A]">۴</span>
+                    <span id="footerTotal" class="font-bold text-[#00143A] in-fa">۴</span>
                     دسته
                 </p>
 
@@ -266,7 +274,8 @@
         class="hidden fixed inset-0 z-[100] items-center justify-center
             bg-[#00143A]/50 backdrop-blur-sm p-4">
 
-        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl max-h-[calc(100%-100px)] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl max-h-[calc(100%-100px)] overflow-y-auto"
+            onclick="event.stopPropagation()">
 
             <!-- Modal Header -->
             <div class="flex items-center justify-between px-6 py-5 border-b border-[#E7EBF2]">
@@ -307,7 +316,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#00143A] mb-2">
-                       اسلاگ
+                        اسلاگ
                     </label>
 
                     <input id="editSlug" type="text" required
@@ -318,20 +327,20 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#00143A] mb-2">
-                       دسته والد
+                        دسته والد
                     </label>
 
                     <select id="editParentId"
                         class="w-full h-12 px-4 rounded-xl bg-[#F5F7FC]
                            border border-[#E7EBF2] outline-none text-sm
                            focus:border-[#FF8000] focus:bg-white transition">
-                           <option value="0">بدون والد</option>
-                           @foreach ($categories as $category)
-                               <option value="{{ $category->id }}">{{ $category->title }}</option>
-                           @endforeach
+                        <option value="0">بدون والد</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->title }}</option>
+                        @endforeach
                     </select>
                 </div>
-                
+
                 <div>
                     <label class="block text-xs font-bold text-[#00143A] mb-2">
                         توضیحات
