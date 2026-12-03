@@ -26,6 +26,7 @@
         <div id="reader" class="w-full h-full"></div>
     </div>
 </div>
+
 <footer dir="rtl"
     class="mobile-bottom-nav fixed bottom-0 left-0 w-full z-[999]
            px-3 pb-[calc(10px+env(safe-area-inset-bottom))]
@@ -35,23 +36,24 @@
 
         <div
             class="relative h-[70px] bg-white rounded-[24px]
-                    border border-slate-100
-                    shadow-[0_-5px_35px_rgba(20,32,51,0.12)]
-                    flex items-center justify-around px-2">
+                   border border-slate-100
+                   shadow-[0_-5px_35px_rgba(20,32,51,0.12)]
+                   flex items-center justify-around px-2">
 
             {{-- خانه --}}
             <a href="{{ route('home') }}" id="homeIcon"
-                class="flex-1 h-full flex flex-col items-center
-                       justify-center gap-1.5 transition-all">
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5
+                       rounded-2xl transition-all duration-200 ease-out
+                       active:bg-slate-300 active:scale-95">
 
-                <svg viewBox="0 0 24 24" class="size-[22px]" fill="none"
-                    stroke="{{ Route::is('home') ? '#FF9018' : '#94A3B8' }}" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" class="size-[22px] transition-transform duration-500 ease-in-out
+                    active:translate-y-1 active:scale-90" fill="none"
+                    stroke="{{ Route::is('home') ? '#FF9018' : '#94A3B8' }}"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
                 </svg>
 
-                <span
-                    class="text-[10px] font-bold
+                <span class="text-[10px] font-bold
                     {{ Route::is('home') ? 'text-[#FF9018]' : 'text-slate-400' }}">
                     خانه
                 </span>
@@ -60,10 +62,13 @@
 
             {{-- علاقه مندی --}}
             <div
-                class="flex-1 h-full flex flex-col items-center
-                       justify-center gap-1.5 cursor-pointer">
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5
+                       cursor-pointer rounded-2xl transition-all duration-200 ease-out
+                       active:bg-slate-300 active:scale-95">
 
-                <svg viewBox="0 0 24 24" class="size-[22px]" fill="none" stroke="#94A3B8" stroke-width="1.8"
+                <svg viewBox="0 0 24 24" class="size-[22px] transition-transform duration-500 ease-in-out
+                    active:translate-y-1 active:scale-90" fill="none"
+                    stroke="#94A3B8" stroke-width="1.8"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path
                         d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
@@ -76,21 +81,25 @@
 
 
             {{-- اسکنر مرکزی --}}
-            <div class="flex-1 h-full flex justify-center relative" onclick="scanQr('open')">
+            <div class="flex-1 h-[58px] flex justify-center items-center relative cursor-pointer
+                        rounded-2xl transition-all duration-200 ease-out
+                        active:bg-slate-300 active:scale-95"
+                onclick="scanQr('open')">
 
                 <div id="qrIcon"
-                    class="absolute -top-[27px] flex flex-col
-                           items-center gap-1.5 cursor-pointer">
+                    class="absolute -top-[27px] flex flex-col items-center gap-1.5">
 
                     <div
-                        class="size-[54px] rounded-full
-                                bg-[#FF9018]
-                                border-[5px] border-white
-                                shadow-[0_5px_15px_rgba(255,144,24,0.35)]
-                                flex items-center justify-center
-                                transition-all duration-200">
+                        class="size-[54px] rounded-[19px]
+                               bg-[#FF9018]
+                               border-[5px] border-white
+                               shadow-[0_5px_15px_rgba(255,144,24,0.35)]
+                               flex items-center justify-center
+                               transition-all duration-200">
 
-                        <svg viewBox="0 0 24 24" class="size-[23px]" fill="none" stroke="white" stroke-width="1.8"
+                        <svg viewBox="0 0 24 24" class="size-[23px] transition-transform duration-500 ease-in-out
+                            active:translate-y-1 active:scale-90"
+                            fill="none" stroke="white" stroke-width="1.8"
                             stroke-linecap="round" stroke-linejoin="round">
 
                             <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -110,19 +119,26 @@
 
 
             {{-- سفارشات --}}
-            <div class="flex-1 h-full flex flex-col items-center
-                       justify-center gap-1.5 cursor-pointer relative"
-                @if (Route::is('client.menu') && Auth::check() && isset($orders) && count($orders)) onclick="orders('open')" @endif id="orderLink">
+            <div class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5
+                        cursor-pointer relative rounded-2xl
+                        transition-all duration-200 ease-out
+                        active:bg-slate-300 active:scale-95"
+                @if (Route::is('client.menu') && Auth::check() && isset($orders) && count($orders))
+                    onclick="orders('open')"
+                @endif
+                id="orderLink">
 
                 @if (Route::is('client.menu'))
                     <span
                         class="absolute top-2 right-1/2 translate-x-1/2
-                        size-1.5 rounded-full bg-[#FF9018]
-                        {{ Auth::check() && isset($orders) && count($orders) ? 'scale-100' : 'scale-0' }}">
+                               size-1.5 rounded-full bg-[#FF9018]
+                               {{ Auth::check() && isset($orders) && count($orders) ? 'scale-100' : 'scale-0' }}">
                     </span>
                 @endif
 
-                <svg viewBox="0 0 24 24" class="size-[22px]" fill="none" stroke="#94A3B8" stroke-width="1.7"
+                <svg viewBox="0 0 24 24" class="size-[22px] transition-transform duration-500 ease-in-out
+                    active:translate-y-1 active:scale-90" fill="none"
+                    stroke="#94A3B8" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 3h12v18l-2-1.5L12 21l-4-1.5L6 21z" />
                     <path d="M9 8h6M9 12h6M9 16h3" />
@@ -134,78 +150,42 @@
             </div>
 
 
-            {{-- پروفایل --}}
-            @if (Auth::check())
-            <a href="{{ route('user.profile') }}" id="userIcon"
-                class="flex-1 h-full flex flex-col items-center
-                       justify-center gap-1.5 relative cursor-pointer">
+            {{-- داشبورد --}}
+            <a href="{{ route('dashboard') }}"
+                id="userIcon"
+                class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5
+                       relative cursor-pointer rounded-2xl
+                       transition-all duration-200 ease-out
+                       active:bg-slate-300 active:scale-95">
 
-                    <img src="{{ Auth::user()->main_image ? asset('storage/' . Auth::user()->main_image) : asset('assets/img/user.png') }}"
-                        class="size-[25px] rounded-full object-cover
-                               ring-2 ring-slate-100"
-                        alt="پروفایل" onclick="pup_up_profil('open')">
-                
+                <svg viewBox="0 0 24 24"
+                    class="size-[22px] transition-transform duration-500 ease-in-out
+                    active:translate-y-1 active:scale-90"
+                    fill="none"
+                    stroke="{{ Route::is('dashboard') ? '#FF9018' : '#94A3B8' }}"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
 
-                <span
-                    class="text-[10px] font-medium
-                    {{ Route::is('user.profile') ||
-                    Route::is('dashboard') ||
-                    Route::is('signup') ||
-                    Route::is('login') ||
-                    Route::is('forget_password') ||
-                    Route::is('set_password')
+                    <rect x="3" y="3" width="8" height="8" rx="1.5" />
+                    <rect x="13" y="3" width="8" height="5" rx="1.5" />
+                    <rect x="13" y="10" width="8" height="11" rx="1.5" />
+                    <rect x="3" y="13" width="8" height="8" rx="1.5" />
+                </svg>
+
+                <span class="text-[10px] font-medium
+                    {{ Route::is('dashboard')
                         ? 'text-[#FF9018] font-bold'
                         : 'text-slate-400' }}">
-                    پروفایل
+                    داشبورد
                 </span>
 
-
-                {{-- اینجا کل بلوک فعلی #pup_up_profile را منتقل کن --}}
-                {{-- از div مربوط به pup_up_profile تا انتهای آن --}}
-
             </a>
-            @else
-                    
-                
-            <a href="{{ route('login') }}" id="userIcon"
-                class="flex-1 h-full flex flex-col items-center
-                       justify-center gap-1.5 relative cursor-pointer">
-
-                
-                    <span>
-                        <svg viewBox="0 0 24 24" class="size-[22px]" fill="none"
-                            stroke="{{ Route::is('user.profile') || Route::is('dashboard') || Route::is('signup') || Route::is('login') || Route::is('forget_password') || Route::is('set_password') ? '#FF9018' : '#94A3B8' }}"
-                            stroke-width="1.8" stroke-linecap="round">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-                        </svg>
-                    </span>
-             
-
-                <span
-                    class="text-[10px] font-medium
-                    {{ Route::is('user.profile') ||
-                    Route::is('dashboard') ||
-                    Route::is('signup') ||
-                    Route::is('login') ||
-                    Route::is('forget_password') ||
-                    Route::is('set_password')
-                        ? 'text-[#FF9018] font-bold'
-                        : 'text-slate-400' }}">
-                    پروفایل
-                </span>
-
-
-                {{-- اینجا کل بلوک فعلی #pup_up_profile را منتقل کن --}}
-                {{-- از div مربوط به pup_up_profile تا انتهای آن --}}
-
-            </a>
-
-            @endif
 
         </div>
     </div>
 </footer>
+
 {{-- Desktop Footer --}}
  {{-- mt-20 --}}
 <footer dir="rtl" class="hidden lg:block bg-[#101b35] text-white">

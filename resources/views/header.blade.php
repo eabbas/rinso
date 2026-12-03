@@ -80,33 +80,56 @@
              
 
                 {{-- منوی دسکتاپ --}}
-                <nav class="hidden lg:flex items-center gap-7">
+            <nav class="hidden lg:flex items-center gap-7">
 
-                    <a href="{{ route('home') }}"
-                        class="relative py-3 text-sm font-bold transition-colors
-                        {{ Route::is('home') ? 'text-[#FF9018]' : 'text-[#142033] hover:text-[#FF9018]' }}">
+                {{-- خانه --}}
+                <a href="{{ route('home') }}"
+                    class="relative rounded-xl px-3 py-3 text-sm font-bold
+                        transition-all duration-500 ease-in-out
+                        active:scale-95 active:translate-y-1
+                        active:bg-[#FF9018]/15 active:text-[#E97800]
+                        {{ Route::is('home')
+                                ? 'text-[#FF9018]'
+                                : 'text-[#142033] hover:text-[#FF9018]' }}">
 
-                        خانه
+                    خانه
 
-                        @if(Route::is('home'))
-                            <span class="absolute -bottom-[2px] right-0
-                                w-5 h-[3px] rounded-full bg-[#FF9018]"></span>
-                        @endif
-                    </a>
+                    @if(Route::is('home'))
+                        <span class="absolute -bottom-[2px] right-3
+                                    w-5 h-[3px] rounded-full bg-[#FF9018]">
+                        </span>
+                    @endif
+                </a>
 
-                    <a href="{{ route('aboutUs.clientList') }}"
-                        class="py-3 text-sm font-medium transition-colors
-                        {{ Route::is('aboutUs.clientList') ? 'text-[#FF9018]' : 'text-slate-600 hover:text-[#FF9018]' }}">
-                        درباره ما
-                    </a>
 
-                    <a href="{{ route('contactUs.create') }}"
-                        class="py-3 text-sm font-medium transition-colors
-                        {{ Route::is('contactUs.create') ? 'text-[#FF9018]' : 'text-slate-600 hover:text-[#FF9018]' }}">
-                        ارتباط با ما
-                    </a>
+                {{-- درباره ما --}}
+                <a href="{{ route('aboutUs.clientList') }}"
+                    class="rounded-xl px-3 py-3 text-sm font-medium
+                        transition-all duration-500 ease-in-out
+                        active:scale-95 active:translate-y-1
+                        active:bg-[#FF9018]/15 active:text-[#E97800]
+                        {{ Route::is('aboutUs.clientList')
+                                ? 'text-[#FF9018]'
+                                : 'text-slate-600 hover:text-[#FF9018]' }}">
 
-                </nav>
+                    درباره ما
+                </a>
+
+
+                {{-- ارتباط با ما --}}
+                <a href="{{ route('contactUs.create') }}"
+                    class="rounded-xl px-3 py-3 text-sm font-medium
+                        transition-all duration-500 ease-in-out
+                        active:scale-95 active:translate-y-1
+                        active:bg-[#FF9018]/15 active:text-[#E97800]
+                        {{ Route::is('contactUs.create')
+                                ? 'text-[#FF9018]'
+                                : 'text-slate-600 hover:text-[#FF9018]' }}">
+
+                    ارتباط با ما
+                </a>
+
+            </nav>
 
             </div>
 
