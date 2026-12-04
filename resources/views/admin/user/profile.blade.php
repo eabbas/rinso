@@ -47,9 +47,18 @@
                     </svg>
 
                 </div>
-                <div>
+                <div class="flex items-center gap-1">
+                    <div class="relative group" onclick="info_refrral(this , 'open')">
+                        <div class="w-full h-dvh fixed top-0 right-0 z-50 hidden" onclick="info_refrral(this , 'close' , event)"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-4.5 fill-gray-400 group-hover:fill-[#FB9413] transition-all duration-300">
+                            <path d="M12.84,17.64q0.36-0.36 0.36-0.89t-0.36-0.89T11.95,15.5t-0.89,0.36q-0.36,0.36-0.36,0.89t0.36,0.89T11.95,18t0.89-0.36Zm-1.79-3.49H12.9q0-0.82 0.19-1.3t1.06-1.3q0.65-0.65 1.03-1.24T15.55,8.9q0-1.4-1.03-2.15T12.1,6Q10.68,6 9.79,6.75T8.55,8.55L10.2,9.2q0.13-0.45 0.56-0.97T12.1,7.7q0.8,0 1.2,0.44T13.7,9.1q0,0.5-0.3,0.94t-0.75,0.81q-1.1,0.97-1.35,1.47t-0.25,1.82ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-2q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z" />
+                        </svg>
+                        <div class="sm:w-60 w-50 max-h-0 overflow-hidden group-hover:max-h-24  group-hover:overflow-y-auto transition-all duration-300 rounded-xl bg-white absolute bottom-4.5 right-0 shadow-[0_15px_45px_rgba(20,32,51,0.12)] group-hover:p-3 text-xs font-bold text-zinc-400 [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar-thumb]:bg-[#FB9413] [&::-webkit-scrollbar-thumb]:rounded-full z-51">
+                           <p>کد اختصاصی حساب کاربری </p> 
+                        </div>
+                    </div>
                     <h3 class="font-bold text-[#263449] text-sm">کد معرف شما</h3>
-                    <p class="text-xs text-gray-400 mt-1">کد اختصاصی حساب کاربری</p>
+                    <!-- <p class="text-xs text-gray-400 mt-1">کد اختصاصی حساب کاربری</p> -->
                 </div>
             </div>
 
@@ -80,9 +89,23 @@
                         <path d="M0 256C0 167.6 71.6 96 160 96h72c13.3 0 24 10.7 24 24s-10.7 24-24 24H160C98.1 144 48 194.1 48 256s50.1 112 112 112h72c13.3 0 24 10.7 24 24s-10.7 24-24 24H160C71.6 416 0 344.4 0 256zm576 0c0 88.4-71.6 160-160 160H344c-13.3 0-24-10.7-24-24s10.7-24 24-24h72c61.9 0 112-50.1 112-112s-50.1-112-112-112H344c-13.3 0-24-10.7-24-24s10.7-24 24-24h72c88.4 0 160 71.6 160 160zM184 232H392c13.3 0 24 10.7 24 24s-10.7 24-24 24H184c-13.3 0-24-10.7-24-24s10.7-24 24-24z" />
                     </svg>
                 </div>
-                <div>
+                <!-- <div>
                     <h3 class="font-bold text-[#263449] text-sm">لینک دعوت شما</h3>
                     <p class="text-xs text-gray-400 mt-1">لینک اختصاصی ثبت‌نام</p>
+                </div> -->
+
+                 <div class="flex items-center gap-1">
+                    <div class="relative group" onclick="info_refrral(this , 'open')">
+                        <div class="w-full h-dvh fixed top-0 right-0 z-50 hidden" onclick="info_refrral(this , 'close' , event)"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-4.5 fill-gray-400 group-hover:fill-[#FB9413] transition-all duration-300">
+                            <path d="M12.84,17.64q0.36-0.36 0.36-0.89t-0.36-0.89T11.95,15.5t-0.89,0.36q-0.36,0.36-0.36,0.89t0.36,0.89T11.95,18t0.89-0.36Zm-1.79-3.49H12.9q0-0.82 0.19-1.3t1.06-1.3q0.65-0.65 1.03-1.24T15.55,8.9q0-1.4-1.03-2.15T12.1,6Q10.68,6 9.79,6.75T8.55,8.55L10.2,9.2q0.13-0.45 0.56-0.97T12.1,7.7q0.8,0 1.2,0.44T13.7,9.1q0,0.5-0.3,0.94t-0.75,0.81q-1.1,0.97-1.35,1.47t-0.25,1.82ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-2q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z" />
+                        </svg>
+                        <div class="sm:w-60 w-50 max-h-0 overflow-hidden group-hover:max-h-24  group-hover:overflow-y-auto transition-all duration-300 rounded-xl bg-white absolute bottom-4.5 right-0 shadow-[0_15px_45px_rgba(20,32,51,0.12)] group-hover:p-3 text-xs font-bold text-zinc-400 [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar-thumb]:bg-[#FB9413] [&::-webkit-scrollbar-thumb]:rounded-full z-51">
+                           <p>کد اختصاصی حساب کاربری </p> 
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-[#263449] text-sm">لینک اختصاصی ثبت‌نام</h3>
+                    <!-- <p class="text-xs text-gray-400 mt-1">کد اختصاصی حساب کاربری</p> -->
                 </div>
             </div>
 
@@ -103,13 +126,28 @@
     </div>
 
     {{-- اطلاعات پروفایل --}}
-    <div class="bg-white border border-[#E6E9EF] rounded-2xl shadow-sm overflow-hidden">
+    <div class="bg-white border border-[#E6E9EF] rounded-2xl shadow-sm  ">
 
         <div class="px-5 md:px-7 py-5 border-b border-[#E6E9EF] flex items-center justify-between">
-            <div>
+            <!-- <div>
                 <h2 class="font-bold text-[#101827]">مشخصات حساب کاربری</h2>
                 <p class="text-xs text-gray-400 mt-1">برای تغییر هر مورد، روی آیکون ویرایش کلیک کنید.</p>
-            </div>
+            </div> -->
+
+            <div class="flex items-center gap-1">
+                    <div class="relative group" onclick="info_refrral(this , 'open')">
+                        <div class="w-full h-dvh fixed top-0 right-0 z-50 hidden" onclick="info_refrral(this , 'close' , event)"></div>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-4.5 fill-gray-400 group-hover:fill-[#FB9413] transition-all duration-300">
+                            <path d="M12.84,17.64q0.36-0.36 0.36-0.89t-0.36-0.89T11.95,15.5t-0.89,0.36q-0.36,0.36-0.36,0.89t0.36,0.89T11.95,18t0.89-0.36Zm-1.79-3.49H12.9q0-0.82 0.19-1.3t1.06-1.3q0.65-0.65 1.03-1.24T15.55,8.9q0-1.4-1.03-2.15T12.1,6Q10.68,6 9.79,6.75T8.55,8.55L10.2,9.2q0.13-0.45 0.56-0.97T12.1,7.7q0.8,0 1.2,0.44T13.7,9.1q0,0.5-0.3,0.94t-0.75,0.81q-1.1,0.97-1.35,1.47t-0.25,1.82ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-2q3.35,0 5.68-2.32T20,12T17.68,6.32T12,4T6.33,6.32T4,12t2.33,5.68T12,20Zm0-8Z" />
+                        </svg>
+                        <div class="sm:w-60 w-50 max-h-0 overflow-hidden group-hover:max-h-24  group-hover:overflow-y-auto transition-all duration-300 rounded-xl bg-white absolute bottom-4.5 right-0 shadow-[0_15px_45px_rgba(20,32,51,0.12)] group-hover:p-3 text-xs font-bold text-zinc-400 [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar-thumb]:bg-[#FB9413] [&::-webkit-scrollbar-thumb]:rounded-full z-51">
+                           <p>برای تغییر هر مورد، روی آیکون ویرایش کلیک کنید.</p> 
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-[#263449]">مشخصات حساب کاربری</h3>
+                    <!-- <p class="text-xs text-gray-400 mt-1">کد اختصاصی حساب کاربری</p> -->
+                </div>
+
             <span class="hidden sm:flex items-center gap-2 text-xs text-[#64748B] bg-[#F7F8FA] px-3 py-2 rounded-lg">
                 <span class="size-2 rounded-full bg-[#FB9413]"></span>
                 حساب کاربری
@@ -572,6 +610,32 @@
                 state.innerHTML = editIcon
             }
         })
+    }
+
+    function info_refrral(item , state , event){
+        if(state == 'open'){
+            item.children[0].classList.remove('hidden')
+            item.children[2].classList.remove('max-h-0')
+            item.children[2].classList.add('max-h-24')
+            item.children[2].classList.add('overflow-y-auto')
+            item.children[2].classList.add('p-4')
+            item.children[1].classList.remove('fill-gray-400')
+            item.children[1].classList.add('fill-[#FB9413]')
+
+        }
+        if(state == 'close'){
+            // console.log(item)
+            event.stopPropagation();
+            item.classList.add('hidden')
+            item.parentElement.children[2].classList.add('max-h-0')
+            item.parentElement.children[2].classList.remove('max-h-24')
+            item.parentElement.children[2].classList.remove('overflow-y-auto')
+            item.parentElement.children[2].classList.remove('p-4')
+            item.parentElement.children[1].classList.remove('fill-[#FB9413]')
+            item.parentElement.children[1].classList.add('fill-gray-400')
+
+
+        }
     }
 </script>
 @endsection
