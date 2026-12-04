@@ -63,7 +63,7 @@ public function getFilters(Request $request)
         });
     }
 
-    $pages = $pages->orderBy($sortBy, $sortType)->get();
+    $pages = $pages->with('social_qr_codes')->orderBy($sortBy, $sortType)->get();
 
     return response()->json($pages);
 }

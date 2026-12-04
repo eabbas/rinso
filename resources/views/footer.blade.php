@@ -82,7 +82,7 @@
 
             {{-- اسکنر مرکزی --}}
             <div class="flex-1 h-[58px] flex justify-center items-center relative cursor-pointer
-                        rounded-2xl transition-all duration-200 ease-out
+                        rounded-full transition-all duration-200 ease-out
                         active:bg-slate-300 active:scale-95"
                 onclick="scanQr('open')">
 
