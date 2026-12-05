@@ -189,8 +189,15 @@
     </div>
 
     <script>
+        let search = document.getElementById("searchUserEl")
+        let timeout
+        search.addEventListener('input', function(){
+            clearTimeout(timeout)
+            timeout = setTimeout(()=>{
+                searchUser()
+            }, 250)
+        })
         function searchUser() {
-            let search = document.getElementById("searchUserEl")
             $.ajax({
                 url: api+'user/search',
                 type: 'POST',
