@@ -2,12 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ecomm;
-use App\Models\menu;
 use App\Models\pages;
-use App\Models\category;
 use App\Models\socialMedia;
-use App\Models\User;
+use Illuminate\Support\Facades\Storage;
 use App\Models\page_category;
 use Illuminate\Http\Request;
 use Log;
@@ -18,13 +15,14 @@ class SearchController extends Controller
         $keyword = $request->input('search', '');
         $datas = [];
         $datas['title'] = $keyword;
-        $datas['pages'] = pages::where('title', 'like', '%' . $keyword . '%')->orWhere('subTitle', 'like', '%' . $keyword . '%')->orWhere('description', 'like', '%' . $keyword . '%')->get();
+        $datas['pages'] = pages::where('title', 'like', '%' . $keyword . '%')->orWhere('subTitle', 'like', '%' . $keyword . '%')->orWhere('description', 'like', '%' . $keyword . '%')->orderBy('date', 'desc')->get();
         $categories = page_category::all();
         $socialMedias = socialMedia::all();
+        Log::info($datas['pages']);
         return view('client.search.index', ['datas' => $datas, 'searchTitle' => $datas['title'], 'categories'=>$categories , 'socialMedias'=>$socialMedias]);
     }
 
-    
+
 public function getFilters(Request $request)
 {
     $filters = $request->input('filters');
@@ -42,7 +40,10 @@ public function getFilters(Request $request)
     $pages = pages::where(function ($query) use ($fromDate, $toDate, $keyword) {
 
         if (!empty($fromDate) && !empty($toDate)) {
-            $query->whereBetween('date', [$fromDate, $toDate]);
+            $query->where(function ($query) use ($fromDate, $toDate) {
+                $query->whereBetween('date', [$fromDate, $toDate])
+                    ->orWhereNull('date');
+            });
         }
 
         if (!empty($keyword)) {
@@ -64,6 +65,7 @@ public function getFilters(Request $request)
     }
 
     $pages = $pages->with('social_qr_codes')->orderBy($sortBy, $sortType)->get();
+
 
     return response()->json($pages);
 }
