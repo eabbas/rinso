@@ -267,7 +267,7 @@
                                 </svg>
                             </a>
 
-                            <a href="${ url+'users/delete'+user.id }"
+                            <a href="${ url+'users/delete/'+user.id }"
                                 class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF0F0] text-red-500 transition hover:bg-[#FFE0E0]"
                                 title="حذف">
 
