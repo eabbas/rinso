@@ -4,7 +4,7 @@
     رینسو | {{ $page->title }}
 @endsection
 @section('content')
-    <div class="w-full max-w-[1120px] mx-auto relative text-[#172238] [direction:rtl] [&_h2]:text-[#172238] [&_h3]:text-[#172238] [&_h3]:text-sm [&_h3]:font-extrabold [&_h3]:text-right [&_h3]:mb-3 [&_.rinso-action-btn]:inline-flex [&_.rinso-action-btn]:items-center [&_.rinso-action-btn]:justify-center [&_.rinso-action-btn]:size-11 [&_.rinso-action-btn]:min-w-11 [&_.rinso-action-btn]:rounded-xl [&_.rinso-action-btn]:p-0 [&_.rinso-action-btn]:cursor-pointer [&_.rinso-action-btn_svg]:size-[17px] [&_.rinso-action-edit]:bg-[#101d38] [&_.rinso-action-edit]:text-white [&_.rinso-action-delete]:bg-[#fff0ee] [&_.rinso-action-delete]:text-[#bd3d36] [&_.rinso-action-delete]:border [&_.rinso-action-delete]:border-[#ffded9] [&_.faqBox]:w-full [&_.faqBox]:min-w-0 [&_.contactusBox]:w-full [&_.contactusBox]:min-w-0 [&_.faqBox>div:first-child]:rounded-[13px] [&_.faqBox>div:first-child]:border [&_.faqBox>div:first-child]:border-[#e8ebf1] [&_.faqBox>div:first-child]:bg-[#f8f9fc] [&_.faqBox>div:first-child]:px-3.5 [&_.faqBox>div:first-child]:py-3 [&_.contactusBox>div:first-child]:rounded-[13px] [&_.contactusBox>div:first-child]:border [&_.contactusBox>div:first-child]:border-[#e8ebf1] [&_.contactusBox>div:first-child]:bg-[#f8f9fc] [&_.contactusBox>div:first-child]:px-3.5 [&_.contactusBox>div:first-child]:py-3 [&_.form]:max-w-full [&_.form]:overflow-x-hidden [&_.form]:overflow-y-auto [&_.form]:overscroll-contain [&_.form]:rounded-[18px] [&_.form]:border [&_.form]:border-[#e8ebf1] [&_.form]:bg-white [&_.form]:p-5 [&_.form]:shadow-[0_20px_60px_#09132930] [&_.form]:max-h-[calc(100dvh-200px)] [&_.form_h2]:text-[#101d38] [&_.form_h2]:text-base [&_.form_h2]:font-extrabold [&_.form_h3]:text-[#101d38] [&_.form_h3]:text-base [&_.form_h3]:font-extrabold [&_.form_button]:min-h-11 [&_.form_button]:rounded-[11px] [&_.form_button]:bg-[#101d38] [&_.form_button]:px-[18px] [&_.form_button]:py-2.5 [&_.form_button]:font-bold [&_.form_button]:text-white [&_.form_button:hover]:bg-[#091329] [&_#group_button]:min-h-11 [&_#group_button]:rounded-[11px] [&_#group_button]:bg-[#101d38] [&_#group_button]:px-[18px] [&_#group_button]:py-2.5 [&_#group_button]:font-bold [&_#group_button]:text-white [&_#group]:max-w-full [&_#group]:overflow-x-hidden [&_#group]:rounded-[18px] [&_#group]:border [&_#group]:border-[#e8ebf1] [&_#group]:bg-white [&_#group]:shadow-[0_20px_60px_#09132930] [&_#group>div]:min-h-[54px] [&_#group>div]:border-[#e8ebf1] [&_#block]:z-[10000] [&_#block]:overflow-y-auto [&_#block]:overscroll-contain [&_#block]:bg-[#091329a8] [&_#block]:p-3 [&_#block]:backdrop-blur-md [&_#qrcode_card]:z-[10000] [&_#qrcode_card]:overflow-y-auto [&_#qrcode_card]:overscroll-contain [&_#qrcode_card]:bg-[#091329a8] [&_#qrcode_card]:p-3 [&_#qrcode_card]:backdrop-blur-md [&_#block>div]:min-h-full [&_#block>div]:items-center [&_#qrcode_card>div]:min-h-full [&_#qrcode_card>div]:items-center [&_#qrcode_card>div>div]:w-full [&_#qrcode_card>div>div]:max-w-[360px] [&_#qrcode_card>div>div]:rounded-[18px] [&_#qrcode_card>div>div]:p-[18px] [&_#qrcode_card>div>div]:shadow-[0_20px_60px_#0003] [&_button]:touch-manipulation [&_a]:touch-manipulation [&_[onclick]]:touch-manipulation [&_button:focus-visible]:outline [&_button:focus-visible]:outline-[3px] [&_button:focus-visible]:outline-[#ff941866] [&_button:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline [&_a:focus-visible]:outline-[3px] [&_a:focus-visible]:outline-[#ff941866] [&_a:focus-visible]:outline-offset-2 max-lg:w-full max-lg:[&_.form]:p-4 max-lg:[&_.rinso-shell]:mt-2.5 max-lg:[&_.rinso-shell]:rounded-[17px] max-lg:[&_.rinso-shell]:gap-5 max-lg:[&_.rinso-shell]:p-5 max-lg:[&_.form]:max-h-[calc(100dvh-200px)] max-lg:[&_#group]:w-full max-lg:[&_#group]:max-h-[calc(100dvh-200px)] max-lg:[&_#group]:overflow-y-auto max-lg:[&_#block>div]:w-full max-lg:[&_#block>div]:float-none max-lg:[&_#block>div]:justify-center max-lg:[&_#qrcode_card>div]:w-full max-lg:[&_#qrcode_card>div]:float-none max-lg:[&_#qrcode_card>div]:justify-center max-[640px]:[&_.rinso-shell]:gap-3.5 max-[640px]:[&_.rinso-shell]:p-[11px] max-[640px]:[&_.rinso-shell>.w-full.flex.flex-row.justify-between]:flex-wrap max-[640px]:[&_.rinso-shell>.w-full.flex.flex-row.justify-between]:items-center max-[640px]:[&_.form]:w-[calc(100vw-20px)] max-[640px]:[&_.form]:max-w-[560px] max-[640px]:[&_.form]:max-h-[calc(100dvh-20px)] max-[640px]:[&_.form]:rounded-[15px] max-[640px]:[&_.form]:p-3.5 max-[640px]:[&_#group]:w-full max-[640px]:[&_#qrcode_card>div>div]:max-w-[340px] max-[640px]:[&_#pup_up_edit_profile_box]:max-h-[calc(100dvh-200px)] [motion-reduce_*]:transition-none">
+    <div class="w-full max-w-[1120px] mx-auto relative text-[#172238]">
         <div class="rinso-shell w-full mt-4 sm:mt-5 p-3 sm:p-5 bg-[#f4f6fa] flex flex-col gap-5 pb-40 rounded-[22px] border border-[#e8ebf1] shadow-[0_14px_40px_#101d3810]">
             <div class="w-full flex flex-row justify-end items-center gap-3 pb-5">
                  <div>
@@ -72,19 +72,21 @@
                
             </div>
             <div onclick="addBlock('open')"
-                 class="fixed bottom-22 right-6 lg:left-auto lg:right-[287px]
-            z-50 size-[58px] rounded-full
-            flex items-center justify-center cursor-pointer
-            bg-gradient-to-br from-[#ff9418] to-[#f58200]
-            border-4 border-white
-            shadow-[0_10px_28px_rgba(255,148,24,0.35)]
-            hover:-translate-y-1 hover:rotate-90
-            hover:shadow-[0_14px_32px_rgba(255,148,24,0.42)]
-            active:scale-95
-            transition-all duration-200 touch-manipulation">
-                <svg xmlns="http://www.w3.org/2000/svg" class="size-6 pointer-events-none" viewBox="0 0 448 512">
+                class="fixed bottom-22 right-6 lg:left-auto lg:right-[287px]
+                z-50 size-[58px] rounded-full
+                flex items-center justify-center cursor-pointer
+                bg-gradient-to-br from-[#ff9418] to-[#f58200]
+                border-4 border-white
+                shadow-[0_10px_28px_rgba(255,148,24,0.35)]
+                hover:-translate-y-1 hover:rotate-90
+                hover:shadow-[0_14px_32px_rgba(255,148,24,0.42)]
+                active:scale-95
+                transition-all duration-200 touch-manipulation">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="size-6 pointer-events-none"
+                    viewBox="0 0 448 512">
                     <path fill="white"
-                          d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
                 </svg>
             </div>
 
@@ -108,254 +110,7 @@
                 </button>
 
                 <!-- پنجره ویرایش -->
-                <div id="pup_up_edit_profile"
-                     class="fixed inset-0 z-999999 w-full h-dvh
-                    bg-gray-950/50 backdrop-blur-sm
-                    flex items-center justify-center
-                    p-3 sm:p-5
-                    opacity-0 invisible pointer-events-none
-                    transition-all duration-300">
-
-                    <div class="w-full max-w-md max-h-[calc(100dvh-200px)] overflow-y-auto
-                        bg-white rounded-2xl sm:rounded-3xl
-                        shadow-2xl
-                        flex flex-col
-                        scale-95 transition-transform duration-300"
-                         id="pup_up_edit_profile_box">
-
-                        <!-- هدر -->
-                        <div class="flex items-center justify-between px-4 sm:px-6 py-4
-                            border-b border-gray-100 shrink-0">
-
-                            <div>
-                                <h3 class="text-base sm:text-lg font-bold text-gray-800">
-                                    ویرایش صفحه
-                                </h3>
-                                <p class="text-xs text-gray-400 mt-1">
-                                    اطلاعات ظاهری صفحه خود را مدیریت کنید
-                                </p>
-                            </div>
-
-                            <button
-                                    type="button"
-                                    onclick="pup_up_edit('close')"
-                                    aria-label="بستن"
-                                    class="size-11 rounded-xl bg-gray-50 border border-gray-100
-                               flex items-center justify-center
-                               text-gray-500 hover:bg-red-50 hover:text-red-500
-                               transition-all active:scale-95">
-
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     viewBox="0 0 384 512"
-                                     class="size-4 fill-current">
-                                    <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                            </button>
-                        </div>
-
-                        <!-- محتوای قابل اسکرول -->
-                        <div class="p-4 sm:p-6 overflow-y-auto">
-
-                            <!-- آپلود تصاویر -->
-                            <div class="mb-6">
-                                <div class="mb-3">
-                                    <h4 class="text-sm font-bold text-gray-800">
-                                        تصاویر صفحه
-                                    </h4>
-                                    <p class="text-xs text-gray-400 mt-1">
-                                        تصاویر کاور و لوگوی کسب‌وکارت را انتخاب کن
-                                    </p>
-                                </div>
-
-                                <div class="grid grid-cols-1 gap-3">
-
-                                    <div class="p-3 rounded-xl border border-gray-200 bg-gray-50/70">
-                                        <label for="cover_image"
-                                               class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                    <span class="size-8 rounded-lg bg-pink-100 text-[#eb3153]
-                                                 flex items-center justify-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                             viewBox="0 0 512 512"
-                                             class="size-4 fill-current">
-                                            <path d="M464 64H48C21.5 64 0 85.5 0 112v288c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48zM48 112h416v288H48V112zm64 240l80-96 64 72 48-56 96 112H80l32-32z"/>
-                                        </svg>
-                                    </span>
-                                            عکس کاور صفحه
-                                        </label>
-
-                                        <input type="file" name="cover_image" id="cover_image"
-                                               accept="image/*"
-                                               class="w-full text-xs text-gray-600
-                                              file:ml-2 file:py-2.5 file:px-3
-                                              file:rounded-lg file:border-0
-                                              file:bg-white file:text-gray-700
-                                              file:font-medium file:shadow-sm
-                                              hover:file:bg-pink-50
-                                              cursor-pointer">
-                                    </div>
-
-                                    <div class="p-3 rounded-xl border border-gray-200 bg-gray-50/70">
-                                        <label for="logo_image"
-                                               class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                                    <span class="size-8 rounded-lg bg-pink-100 text-[#eb3153]
-                                                 flex items-center justify-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                             viewBox="0 0 512 512"
-                                             class="size-4 fill-current">
-                                            <path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm0 96a80 80 0 1 1 0 160 80 80 0 0 1 0-160zm0 352c-70.7 0-133.3-35.5-170.7-89.6C104.4 308.6 175.2 272 256 272s151.6 36.6 170.7 86.4C389.3 412.5 326.7 448 256 448z"/>
-                                        </svg>
-                                    </span>
-                                            لوگوی صفحه
-                                        </label>
-
-                                        <input type="file" name="logo_image" id="logo_image"
-                                               accept="image/*"
-                                               class="w-full text-xs text-gray-600
-                                              file:ml-2 file:py-2.5 file:px-3
-                                              file:rounded-lg file:border-0
-                                              file:bg-white file:text-gray-700
-                                              file:font-medium file:shadow-sm
-                                              hover:file:bg-pink-50
-                                              cursor-pointer">
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <!-- نام صفحه -->
-                            <div class="mb-5 pt-5 border-t border-gray-100">
-
-                                <div class="flex items-center gap-2 mb-2">
-                                    <label for="titleInput"
-                                           class="text-sm font-semibold text-gray-700">
-                                        نام صفحه
-                                    </label>
-
-                                    <div class="relative group">
-                                        <button type="button"
-                                                aria-label="راهنمای نام صفحه"
-                                                class="size-8 flex items-center justify-center rounded-full
-                                               text-gray-400 hover:bg-pink-50 hover:text-[#eb3153]">
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                 viewBox="0 0 24 24" class="size-4">
-                                                <circle cx="12" cy="12" r="10"
-                                                        fill="none" stroke="currentColor" stroke-width="1.7"/>
-                                                <path d="M12 11v5m0-8h.01"
-                                                      stroke="currentColor" stroke-width="2"
-                                                      stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-
-                                        <div class="absolute bottom-full right-0 mb-1 w-56 p-3
-                                            bg-gray-800 text-white text-xs leading-6
-                                            rounded-xl opacity-0 invisible
-                                            group-hover:opacity-100 group-hover:visible
-                                            transition-all duration-200 z-50 shadow-lg
-                                            pointer-events-none">
-                                            این نام به‌عنوان عنوان اصلی صفحه نمایش داده می‌شود.
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center px-3 py-3.5 rounded-xl
-                                    bg-gray-50 border border-gray-200
-                                    focus-within:bg-white focus-within:border-[#eb3153]
-                                    focus-within:ring-4 focus-within:ring-pink-100
-                                    transition-all">
-                                    <input
-                                            type="text"
-                                            name="title"
-                                            id="titleInput"
-                                            class="w-full outline-none bg-transparent text-sm text-gray-700"
-                                            value="{{ $page->title }}"
-                                            placeholder="مثلاً: فروشگاه شهرپشم">
-                                </div>
-                            </div>
-
-                            <!-- عنوان فرعی -->
-                            <div class="mb-2 pt-5 border-t border-gray-100">
-
-                                <div class="flex items-center gap-2 mb-2">
-                                    <label for="subTitleInput"
-                                           class="text-sm font-semibold text-gray-700">
-                                        عنوان فرعی صفحه
-                                    </label>
-
-                                    <div class="relative group">
-                                        <button type="button"
-                                                aria-label="راهنمای عنوان فرعی"
-                                                class="size-8 flex items-center justify-center rounded-full
-                                               text-gray-400 hover:bg-pink-50 hover:text-[#eb3153]">
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                 viewBox="0 0 24 24" class="size-4">
-                                                <circle cx="12" cy="12" r="10"
-                                                        fill="none" stroke="currentColor" stroke-width="1.7"/>
-                                                <path d="M12 11v5m0-8h.01"
-                                                      stroke="currentColor" stroke-width="2"
-                                                      stroke-linecap="round"/>
-                                            </svg>
-                                        </button>
-
-                                        <div class="absolute bottom-full right-0 mb-1 w-56 p-3
-                                            bg-gray-800 text-white text-xs leading-6
-                                            rounded-xl opacity-0 invisible
-                                            group-hover:opacity-100 group-hover:visible
-                                            transition-all duration-200 z-50 shadow-lg
-                                            pointer-events-none">
-                                            این متن به‌عنوان زیرعنوان اصلی صفحه نمایش داده می‌شود.
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center px-3 py-3.5 rounded-xl
-                                    bg-gray-50 border border-gray-200
-                                    focus-within:bg-white focus-within:border-[#eb3153]
-                                    focus-within:ring-4 focus-within:ring-pink-100
-                                    transition-all">
-                                    <input
-                                            type="text"
-                                            name="subTitle"
-                                            id="subTitleInput"
-                                            class="w-full outline-none bg-transparent text-sm text-gray-700"
-                                            value="{{ $page->subTitle }}"
-                                            placeholder="مثلاً: توضیح کوتاهی درباره کسب‌وکار شما...">
-                                </div>
-                            </div>
-
-                            <input type="hidden" id="page_id" value="{{ $page->id }}">
-
-                        </div>
-
-                        <!-- فوتر ثابت -->
-                        <div class="px-4 sm:px-6 py-4 border-t border-gray-100
-                            bg-white shrink-0">
-                            <div class="flex gap-3">
-
-                                <button
-                                        type="button"
-                                        onclick="pup_up_edit('close')"
-                                        class="flex-1 min-h-12 rounded-xl border border-gray-200
-                                   text-gray-600 text-sm font-medium
-                                   hover:bg-gray-50 transition-all active:scale-95">
-                                    انصراف
-                                </button>
-
-                                <button
-                                        type="button"
-                                        onclick="saveAllChanges()"
-                                        class="flex-[1.5] min-h-12 rounded-xl
-                                   bg-[#eb3153] text-white text-sm font-bold
-                                   shadow-lg shadow-pink-200
-                                   hover:bg-[#d92347] transition-all
-                                   active:scale-95">
-                                    ثبت تغییرات
-                                </button>
-
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+                
 
 
 
@@ -392,49 +147,7 @@
 
             </div>
 
-            <script>
-                let pup_up_edit_profile = document.getElementById('pup_up_edit_profile');
-
-                function pup_up_edit(view) {
-                    const modalBox = document.getElementById('pup_up_edit_profile_box');
-
-                    if (view === 'oppen') {
-                        pup_up_edit_profile.classList.remove(
-                            'opacity-0',
-                            'invisible',
-                            'pointer-events-none'
-                        );
-
-                        modalBox.classList.remove('scale-95');
-                        modalBox.classList.add('scale-100');
-                    }
-
-                    if (view === 'close') {
-                        pup_up_edit_profile.classList.add(
-                            'opacity-0',
-                            'invisible',
-                            'pointer-events-none'
-                        );
-
-                        modalBox.classList.remove('scale-100');
-                        modalBox.classList.add('scale-95');
-                    }
-                }
-
-                // بستن پنجره با کلیک روی فضای بیرون
-                pup_up_edit_profile.addEventListener('click', function(event) {
-                    if (event.target === pup_up_edit_profile) {
-                        pup_up_edit('close');
-                    }
-                });
-
-                // بستن پنجره با کلید Escape
-                document.addEventListener('keydown', function(event) {
-                    if (event.key === 'Escape') {
-                        pup_up_edit('close');
-                    }
-                });
-            </script>
+            
 
             <div class="w-full mt-5 lg:mt-10 flex flex-col gap-3">
 
@@ -474,30 +187,40 @@
                                              class="size-5 rounded-md" alt="">
 
                                         <span class="font-bold text-gray-800">
-                {{ $item->socialMedia->title }}
-            </span>
+                                        {{ $item->socialMedia->title }}
+                                    </span>
                                     </div>
 
                                     {{-- دکمه‌های ویرایش و حذف --}}
                                     <div class="shrink-0 flex flex-row items-center gap-2">
 
+                                        {{-- ویرایش --}}
                                         <a onclick='editSocial("{{ $item->id }}", "{{ $item->socialMedia->id }}")'
-                                           class="size-5 lg:size-9 rounded-full bg-zinc-300 cursor-pointer flex justify-center items-center">
+                                        title="ویرایش"
+                                        class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100
+                                                cursor-pointer flex justify-center items-center
+                                                hover:bg-blue-600 hover:border-blue-600
+                                                transition-all duration-300 group">
 
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                 class="size-4 fill-white hover:fill-green-500 transition-colors"
-                                                 viewBox="0 0 512 512">
+                                                class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+                                                viewBox="0 0 512 512">
                                                 <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                             </svg>
                                         </a>
 
+                                        {{-- حذف --}}
                                         <a onclick='deleteMediaList(this, "{{ $item->id }}")'
-                                           class="size-5 lg:size-9 rounded-full bg-zinc-300 cursor-pointer flex justify-center items-center">
+                                        title="حذف"
+                                        class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100
+                                                cursor-pointer flex justify-center items-center
+                                                hover:bg-red-500 hover:border-red-500
+                                                transition-all duration-300 group">
 
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                 class="size-4 fill-zinc-500 hover:fill-red-500 transition-colors"
-                                                 viewBox="0 0 448 512">
-                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                                viewBox="0 0 448 512">
+                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                             </svg>
                                         </a>
 
@@ -528,34 +251,42 @@
 
                                         <span class="font-bold text-gray-800 viewLinkTitle truncate"
                                               data-view-link-id="{{ $siteLink->id }}">
-                {{ $siteLink->title }}
-            </span>
+                                            {{ $siteLink->title }}
+                                        </span>
                                     </div>
 
-                                    {{-- دکمه‌های ویرایش و حذف --}}
+                                
                                     <div class="shrink-0 flex flex-row items-center gap-2">
 
                                         {{-- ویرایش --}}
-                                        <div class="size-7 lg:size-9 flex justify-center items-center rounded-full bg-green-500 hover:bg-green-600 cursor-pointer transition-colors"
-                                             onclick='editLink("{{ $siteLink->id }}")'>
+                                        <a onclick='editLink("{{ $siteLink->id }}")'
+                                        title="ویرایش"
+                                        class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100
+                                                cursor-pointer flex justify-center items-center
+                                                hover:bg-blue-600 hover:border-blue-600
+                                                transition-all duration-300 group">
 
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                 class="size-3 lg:size-4 fill-white"
-                                                 viewBox="0 0 512 512">
+                                                class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+                                                viewBox="0 0 512 512">
                                                 <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                             </svg>
-                                        </div>
+                                        </a>
 
                                         {{-- حذف --}}
-                                        <div class="size-7 lg:size-9 flex justify-center items-center rounded-full bg-red-500 hover:bg-red-600 cursor-pointer transition-colors"
-                                             onclick='deleteLinkList(this, "{{ $siteLink->id }}")'>
+                                        <a onclick='deleteLinkList(this, "{{ $siteLink->id }}")'
+                                        title="حذف"
+                                        class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100
+                                                cursor-pointer flex justify-center items-center
+                                                hover:bg-red-500 hover:border-red-500
+                                                transition-all duration-300 group">
 
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                 class="size-3 lg:size-4 fill-zink-500"
-                                                 viewBox="0 0 448 512">
-                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                                viewBox="0 0 448 512">
+                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                             </svg>
-                                        </div>
+                                        </a>
 
                                     </div>
                                 </div>
@@ -576,30 +307,63 @@
                                         {{ $page_block->title }}
                                     </h3>
                                     <div class="flex flex-row-reverse items-center gap-2">
-                                        <div class="p-1.5 rounded-md bg-blue-500 hover:bg-blue-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
                                              onclick='addQuestionToBlock("{{ $page_block->id }}", this)'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
                                                  viewBox="0 0 448 512">
-                                                <path fill="white"
+                                                <path
                                                       d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
                                             </svg>
                                         </div>
-                                        <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                        {{-- <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                              onclick='editTitle("{{ $page_block->id }}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
                                                  viewBox="0 0 512 512">
-                                                <path fill="white"
+                                                <path
                                                       d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                             </svg>
                                         </div>
-                                        <div class="p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                              onclick='deleteTitle("{{ $page_block->id }}", this)'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
                                                  viewBox="0 0 448 512">
-                                                <path fill="white"
+                                                <path
                                                       d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                             </svg>
-                                        </div>
+                                        </div> --}}
+                                        <div class="shrink-0 flex flex-row items-center gap-2">
+
+                                        {{-- ویرایش --}}
+                                        <a onclick='editTitle("{{ $page_block->id }}")'
+                                        title="ویرایش"
+                                        class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100
+                                                cursor-pointer flex justify-center items-center
+                                                hover:bg-blue-600 hover:border-blue-600
+                                                transition-all duration-300 group">
+
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+                                                viewBox="0 0 512 512">
+                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                            </svg>
+                                        </a>
+
+                                        {{-- حذف --}}
+                                        <a onclick='deleteTitle("{{ $page_block->id }}", this)'
+                                        title="حذف"
+                                        class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100
+                                                cursor-pointer flex justify-center items-center
+                                                hover:bg-red-500 hover:border-red-500
+                                                transition-all duration-300 group">
+
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                                viewBox="0 0 448 512">
+                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                            </svg>
+                                        </a>
+
+                                    </div>
                                     </div>
 
                                     @foreach ($page_block->FAQs as $FAQ)
@@ -629,21 +393,54 @@
                                             </div>
 
                                             <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                                <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                                {{-- <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                                      onclick='editFaq("{{ $FAQ->id }}")'>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
                                                          viewBox="0 0 512 512">
-                                                        <path fill="white"
+                                                        <path
                                                               d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                                     </svg>
                                                 </div>
-                                                <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                                <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                                      onclick='deleteFAQ(this, "{{ $FAQ->id }}")'>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
                                                          viewBox="0 0 448 512">
-                                                        <path fill="white"
+                                                        <path
                                                               d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                                     </svg>
+                                                </div> --}}
+                                                <div class="shrink-0 flex flex-row items-center gap-2">
+
+                                                    {{-- ویرایش --}}
+                                                    <div onclick='editFaq("{{ $FAQ->id }}")'
+                                                    title="ویرایش"
+                                                    class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100
+                                                            cursor-pointer flex justify-center items-center
+                                                            hover:bg-blue-600 hover:border-blue-600
+                                                            transition-all duration-300 group">
+
+                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                            class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+                                                            viewBox="0 0 512 512">
+                                                            <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                                        </svg>
+                                                    </div>
+
+                                                    {{-- حذف --}}
+                                                    <div onclick='deleteFAQ(this, "{{ $FAQ->id }}")'
+                                                    title="حذف"
+                                                    class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100
+                                                            cursor-pointer flex justify-center items-center
+                                                            hover:bg-red-500 hover:border-red-500
+                                                            transition-all duration-300 group">
+
+                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                            class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                                            viewBox="0 0 448 512">
+                                                            <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                        </svg>
+                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -666,32 +463,31 @@
                                         {{ $page_block->title }}
                                     </h3>
                                     <div class="flex flex-row-reverse items-center gap-2">
-                                        <div class="p-1.5 rounded-md bg-blue-500 hover:bg-blue-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
                                              onclick='addContactusToBlock("{{ $page_block->id }}", this)'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
                                                  viewBox="0 0 448 512">
-                                                <path fill="white"
+                                                <path
                                                       d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
                                             </svg>
                                         </div>
-                                        <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                              onclick='editTitle("{{ $page_block->id }}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
                                                  viewBox="0 0 512 512">
-                                                <path fill="white"
+                                                <path
                                                       d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                             </svg>
                                         </div>
-                                        <div class="p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                              onclick='deleteTitle("{{ $page_block->id }}", this)'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
                                                  viewBox="0 0 448 512">
-                                                <path fill="white"
+                                                <path
                                                       d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                             </svg>
                                         </div>
                                     </div>
-                                    {{-- @dd($page_block->page_contactuses) --}}
                                     @foreach ($page_block->page_contactuses as $PC)
                                         <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
                                             <div class="w-full lg:w-8/9 contactusBox">
@@ -720,19 +516,19 @@
                                             </div>
 
                                             <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                                <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                                <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                                      onclick='editpageContactus("{{ $PC->id }}")'>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
                                                          viewBox="0 0 512 512">
-                                                        <path fill="white"
+                                                        <path
                                                               d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                                     </svg>
                                                 </div>
-                                                <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                                <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                                      onclick='deletePageContactus(this, "{{ $PC->id }}")'>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
                                                          viewBox="0 0 448 512">
-                                                        <path fill="white"
+                                                        <path
                                                               d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                                     </svg>
                                                 </div>
@@ -767,1288 +563,1327 @@
                 {{-- page description end--}}
 
 
-                <div class="fixed inset-0 w-screen h-dvh overflow-hidden bg-black/50 z-[9999] transition-all duration-300 invisible opacity-0"
-                     id="block">
-                    <div class="w-full lg:w-[calc(100%-265px)] float-left h-dvh flex justify-center items-center">
-                        <div class="w-11/12 lg:w-2/3 mx-auto relative">
-                            <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 scale-95 opacity-0"
-                                 id="group">
-                                <div class="w-full flex flex-row items-center gap-5 py-2.5 border-b border-gray-300 px-5 cursor-pointer"
-                                     onclick="addBlock('close')">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                        <path
-                                                d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                    </svg>
-                                    <span class="text-gray-700 font-bold">افزودن بلوک جدید</span>
-                                </div>
-                                <div
-                                        class="w-full overflow-y-auto max-h-[420px] px-5 py-3 flex flex-col gap-3"
-                                >
-                                    <div class="w-full">
-                                        <a href="{{ route('pages.proList', [$page->id]) }}"
-                                           class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
-                                            <svg class="size-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                                 width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                                <path stroke="currentColor" stroke-linecap="round"
-                                                      stroke-linejoin="round" stroke-width="2"
-                                                      d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
-                                            </svg>
-                                            <span class="text-gray-700 font-bold">فروشگاه</span>
-                                        </a>
-                                    </div>
-                                    <div class="w-full">
-                                        <div onclick="addSocialMedia()"
-                                             class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5"
-                                                 viewBox="0 0 448 512">
-                                                <path
-                                                        d="M448 128c0 53-43 96-96 96c-28.9 0-54.8-12.8-72.4-33l-89.7 44.9c1.4 6.5 2.1 13.2 2.1 20.1s-.7 13.6-2.1 20.1L279.6 321c17.6-20.2 43.5-33 72.4-33c53 0 96 43 96 96s-43 96-96 96s-96-43-96-96c0-6.9 .7-13.6 2.1-20.1L168.4 319c-17.6 20.2-43.5 33-72.4 33c-53 0-96-43-96-96s43-96 96-96c28.9 0 54.8 12.8 72.4 33l89.7-44.9c-1.4-6.5-2.1-13.2-2.1-20.1c0-53 43-96 96-96s96 43 96 96zM96 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zM400 128a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM352 432a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/>
-                                            </svg>
-                                            <span class="text-gray-700 font-bold">افزودن شبکه اجتماعی</span>
-                                        </div>
-                                    </div>
-                                    <div class="w-full">
-                                        <div onclick="addLink()"
-                                             class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5"
-                                                 viewBox="0 0 576 512">
-                                                <path
-                                                        d="M0 256C0 167.6 71.6 96 160 96h72c13.3 0 24 10.7 24 24s-10.7 24-24 24H160C98.1 144 48 194.1 48 256s50.1 112 112 112h72c13.3 0 24 10.7 24 24s-10.7 24-24 24H160C71.6 416 0 344.4 0 256zm576 0c0 88.4-71.6 160-160 160H344c-13.3 0-24-10.7-24-24s10.7-24 24-24h72c61.9 0 112-50.1 112-112s-50.1-112-112-112H344c-13.3 0-24-10.7-24-24s10.7-24 24-24h72c88.4 0 160 71.6 160 160zM184 232H392c13.3 0 24 10.7 24 24s-10.7 24-24 24H184c-13.3 0-24-10.7-24-24s10.7-24 24-24z"/>
-                                            </svg>
-                                            <span class="text-gray-700 font-bold">افزودن لینک</span>
-                                        </div>
-                                    </div>
-                                    {{-- FAQ --}}
-                                    <div class="w-full">
-                                        <div onclick="addFaq() "
-                                             class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"
-                                                 class="size-5">
-                                                <path
-                                                        d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
-                                            </svg>
-                                            <span class="text-gray-700 font-bold">افزودن سوالات متداول</span>
-                                        </div>
-                                    </div>
-                                    {{-- FAQ end --}}
-                                    {{-- page contactus --}}
-                                    <div class="w-full">
-                                        <div onclick="addContactUs()"
-                                             class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5"
-                                                 viewBox="0 0 640 512">
-                                                <path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0H21.3C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352H378.7C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z"/>
-                                            </svg>
-                                            <span class="text-gray-700 font-bold">تماس و راه های ارتباطی</span>
-                                        </div>
-                                    </div>
-                                    {{-- page contactus end --}}
-                                    {{-- page description --}}
-                                    <div class="w-full">
-                                        <div onclick="addDescription()"
-                                             class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5"
-                                                 viewBox="0 0 448 512">
-                                                <path d="M64 96v32c0 17.7-14.3 32-32 32s-32-14.3-32-32V80C0 53.5 21.5 32 48 32H224 400c26.5 0 48 21.5 48 48v48c0 17.7-14.3 32-32 32s-32-14.3-32-32V96H256l0 320h48c17.7 0 32 14.3 32 32s-14.3 32-32 32H144c-17.7 0-32-14.3-32-32s14.3-32 32-32h48l0-320H64z"/>
-                                            </svg>
-                                            <span class="text-gray-700 font-bold">متن یا توضیح</span>
-                                        </div>
-                                    </div>
-                                    {{-- page description end--}}
-                                </div>
-                            </div>
-
-
-                            {{-- create social media --}}
-                            <form action="{{ route('socialAddress.store') }}" method="post"
-                                  enctype='multipart/form-data'
-                                  class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute right-0 top-full form px-5"
-                                  id="socialMediaForm">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer" viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-start justify-center">
-                                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-5">
-                                        <h2 class="text-md font-bold text-center">شبکه های اجتماعی</h2>
-                                        <div class="flex flex-col gap-5">
-                                            <select name="socialMedia_id" id="socialMedia_id"
-                                                    class="text-md createSocialRequire">
-                                                @foreach ($socialMedias as $socialMedia)
-                                                    <option value="{{ $socialMedia->id }}">{{$socialMedia->title}}</option>
-                                                @endforeach
-                                            </select>
-                                            <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
-                                            <div class="flex flex-col gap-2">
-                                                <input type="text"
-                                                       class="outline-hidden w-full p-3 text-sm createSocialRequire"
-                                                       name="username"
-                                                       id="username"
-                                                       placeholder="نام کاربری را وارد کنید">
-
-                                                <div class="flex items-start gap-2 text-xs text-gray-500 leading-6">
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="w-4 h-4 shrink-0 mt-1 text-[#eb3153]"
-                                                         viewBox="0 0 512 512"
-                                                         fill="currentColor">
-                                                        <path d="M256 48a208 208 0 1 0 0 416 208 208 0 1 0 0-416zm0 96a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm-32 88h32v112h-32V232z"/>
-                                                    </svg>
-
-                                                    <p>
-                                                        فقط نام کاربری خود را وارد کنید؛ نیازی به نوشتن @ یا آدرس کامل لینک (از جمله https://) نیست
-                                                        <span class="block text-gray-400">
-                                                        مثال: AliAhmadi
-                                                    </span>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <button class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer"
-                                                    onclick="storeSocialmedia(event)">ثبت
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </form>
-                            {{-- create social media end --}}
-
-                            {{-- edit intro product --}}
-                            <div
-                                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute right-0 top-full form px-5"
-                                    id="introProductEdit">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg">
-                                </div>
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer" viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-start justify-center max-h-[550px] overflow-y-auto [&::-webkit-scrollbar]:hidden">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <div class="text-center mb-8">
-                                            <h3 class="lg:text-lg font-bold text-gray-800"> معرفی محصول </h3>
-                                        </div>
-                                        <div class="text-center mb-4">
-                                            <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-3 my-4">
-                                                <div
-                                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
-                                                    <label class="text-sm mb-1 mt-2.5 flex">عنوان محصول</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                        <span
-                                                                class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
-                                                            است!</span>
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
-                                                                type="text" name='introProTitleEdit'
-                                                                id="introProTitleEdit"
-                                                                placeholder="عنوان محصول">
-                                                    </div>
-                                                </div>
-                                                <input type="hidden" name="introProIdEdit" id="introProIdEdit">
-                                                <div
-                                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
-                                                    <label class="text-sm mb-1 mt-2.5 flex">دسته محصول</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-
-                                                        <select
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
-                                                                onchange="addCats(this)" name='introProCatEdit'
-                                                                id="introProCatEdit" multiple>
-                                                            <option value="0" disabled>انتخاب کنید</option>
-                                                            @foreach ($introCats as $introCat)
-                                                                <option value="{{ $introCat->id }}">{{ $introCat->title }}</option>
-
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div class="w-full flex flex-row gap-3 itmes-center max-md:gap-1">
-                                                    <label class="text-sm mb-1 mt-2.5 flex">نمایش در خانه</label>
-                                                    <input type="checkbox" name='show_in_home_pro_edit'
-                                                           id="show_in_home_pro_edit">
-                                                </div>
-                                                <div
-                                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
-                                                    <label class="text-sm mb-1 mt-2.5 flex">تصویر محصول</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
-                                                                type="file" name='introProImgEdit' id="introProImgEdit"
-                                                                placeholder="تصویر محصول">
-                                                    </div>
-                                                </div>
-                                                <div
-                                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
-                                                    <label class="text-sm mb-1 mt-2.5 flex">گالری تصاویر محصول</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
-                                                                type="file" name='introProGalleryEdit'
-                                                                id="introProGalleryEdit"
-                                                                placeholder="گالری تصاویر محصول" multiple>
-                                                    </div>
-                                                </div>
-                                                <div
-                                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 lg:col-span-2">
-                                                    <label class="text-sm mb-1 mt-2.5 flex">توضیحات محصول</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                        <textarea
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
-                                                                name='introProDescriptionEdit'
-                                                                id="introProDescriptionEdit"
-                                                                placeholder="توضیحات محصول"></textarea>
-                                                    </div>
-                                                </div>
-                                                <div
-                                                        class="w-full flex flex-col gap-4 itmes-center max-md:flex-col lg:col-span-2"
-                                                        id="featuresEdit">
-                                                </div>
-                                            </div>
-                                            <div class="w-full text-center">
-                                                <button type="submit" onclick="addAttributeEdit()"
-                                                        class="active:bg-[#0080e5] mt-2 bg-[#03A9F4] text-white p-3 max-md:p-2 rounded-md hover:bg-blue-700 transition duration-200 font-medium cursor-pointer">
-                                                    افزودن ویژگی
-                                                </button>
-                                            </div>
-                                            <div class="w-full text-left">
-                                                <button type="submit" onclick="updateIntroPro(this)"
-                                                        class="active:bg-[#0080e5] mt-2 bg-[#03A9F4] text-white p-3 max-md:p-2 rounded-md hover:bg-blue-700 transition duration-200 font-medium cursor-pointer">
-                                                    ثبت
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- edit intro product --}}
-
-
-
-
-
-
-                            <form action="{{ route('siteLink.store') }}" method="post" enctype='multipart/form-data'
-                                  class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-full form px-5 createSiteLink"
-                                  id="siteLinkForm">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createSiteLink z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer" viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-start justify-center">
-                                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-4">
-                                        <h2 class="text-md font-bold text-center">ایجاد لینک</h2>
-                                        <div class="flex flex-col gap-5">
-                                            <input type="text"
-                                                   class="outline-hidden w-full p-3 text-sm createLinkRequire"
-                                                   name="title" id="link_title_create" placeholder="عنوان لینک"
-                                                   autofocus>
-                                            <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
-                                            <input type="text"
-                                                   class="outline-hidden w-full p-3 text-sm createLinkRequire"
-                                                   name="address" id="link_address_create" placeholder="آدرس لینک">
-                                            <button class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer"
-                                                    onclick="storeLink(event)">ثبت
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-
-                            {{-- create link end --}}
-
-
-
-
-
-                            {{-- create FAQ --}}
-                            <form action="{{ route('FAQ.store') }}" method="post" enctype='multipart/form-data'
-                                  class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 top-0 right-0 absolute top-full top form px-5 max-h-[450px] lg:max-h-[400px] overflow-y-auto [&::webkit-scrollbar]:hidden createFaq"
-                                  id="FaqForm">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createFaq z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-start justify-center">
-                                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-4">
-                                        <h2 class="text-md font-bold text-center">سوالات متداول</h2>
-                                        <div class="w-full flex flex-col justify-center gap-5">
-                                            <input type="text"
-                                                   class="outline-hidden w-full p-3 text-sm createFaqRequire"
-                                                   name="title" id="faq_title_create" placeholder="عنوان" autofocus>
-                                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 parentFAQs">
-                                                <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
-                                                <input type="text"
-                                                       class="outline-hidden w-full p-3 text-sm createFaqRequire"
-                                                       name="faqs[0][question]" id="question_input" placeholder="سوال">
-                                                <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
-                                                <input type="text"
-                                                       class="outline-hidden w-full p-3 text-sm createFaqRequire"
-                                                       name="faqs[0][answer]" id="answer_input" placeholder="پاسخ">
-                                            </div>
-                                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1"
-                                                 id="parentFAQ">
-                                            </div>
-                                            <div class="w-full flex ">
-                                                <button type="button"
-                                                        class="w-6/12 py-1 mx-auto bg-[#eb3153] text-sm text-[#fff] rounded-md cursor-pointer"
-                                                        onclick="openFAQ()">افزودن سوالات جدید
-                                                </button>
-                                                <button type="button"
-                                                        class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer"
-                                                        onclick="storeFaq(event,this)">ثبت
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-                            {{-- create FAQ end --}}
-                            {{-- description create --}}
-                            <form action="{{ route('PD.store') }}" method="post" enctype='multipart/form-data'
-                                  class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-1/5 form px-5 max-h-[600px] overflow-y-auto [&::webkit-scrollbar]:hidden createDescription"
-                                  id="PdForm">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createDescription z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-start justify-center">
-                                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-4">
-                                        <h2 class="text-md font-bold text-center">متن یا توضیحات</h2>
-                                        <div class="w-full flex flex-col justify-center gap-5">
-                                            <input type="text"
-                                                   class="outline-hidden w-full py-3 text-sm createPdRequire"
-                                                   name='pdTitle' id="page_description_title_create" placeholder="عنوان"
-                                                   autofocus>
-                                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 parentPDs">
-                                                <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
-                                                <input type="text"
-                                                       class="outline-hidden w-full py-3 text-sm createPdRequire"
-                                                       onclick="addFontSize()" name='description[0][size]'
-                                                       id="size_input" placeholder="اندازه متن را انتخاب کنید">
-                                                <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
-                                                <input type="text"
-                                                       class="outline-hidden w-full py-3 text-sm createPdRequire"
-                                                       name='description[0][direction]' id="direction_input"
-                                                       onclick="addFontDirection()"
-                                                       placeholder="جهت متن را انتخاب کنید">
-                                            </div>
-
-                                            <button onclick="storePageDescription(event,this)"
-                                                    class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer">
-                                                ثبت
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-
-                            {{-- description create end--}}
-
-                            {{-- add question faq group --}}
-                            <form action="{{ route('FAQ.addQuestion') }}" method="post" enctype='multipart/form-data'
-                                  class="w-full bg-white p-5 rounded-lg transition-all duration-300 invisible opacity-0 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 max-w-2xl w-11/12 form addQuestionForm"
-                                  id="addQuestionForm">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg addQuestion z-50">
-                                </div>
-                                @csrf
-                                <div onclick="closeForm()"
-                                     class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                        <path
-                                                d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                    </svg>
-                                </div>
-                                <div class="flex items-start justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <h3 class="text-center lg:text-lg font-bold text-gray-800 mb-4">افزودن سوال جدید
-                                            به گروه</h3>
-                                        <input type="hidden" name="block_id" id="add_question_block_id">
-                                        <div class="text-center mb-4">
-                                            <div class="w-full grid grid-cols-1 gap-3 my-4">
-                                                <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
-                                                    <label class="w-30 text-sm mb-1 mt-2.5 flex">سوال</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                <span
-                                                        class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
-                                                    است!</span>
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 addQuestionRequire rounded-md"
-                                                                type="text" name='question' id="add_question_input"
-                                                                placeholder="سوال">
-                                                    </div>
-                                                </div>
-                                                <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
-                                                    <label class="w-30 text-sm mb-1 mt-2.5 flex">پاسخ</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                <span
-                                                        class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
-                                                    است!</span>
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 addQuestionRequire rounded-md"
-                                                                type="text" name='answer' id="add_answer_input"
-                                                                placeholder="پاسخ">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="w-full text-left">
-                                                <button type="submit" onclick="addQuestionToGroup(event)"
-                                                        class="active:bg-[#0080e5] mt-2 bg-[#03A9F4] text-white p-3 max-md:p-2 rounded-md hover:bg-blue-700 transition duration-200 font-medium cursor-pointer">
-                                                    ثبت سوال جدید
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-
-
-                            {{-- add question faq group end --}}
-                            {{-- add contactus group --}}
-                            <form action="{{ route('pageContacts.addContactus') }}" method="post"
-                                  enctype='multipart/form-data'
-                                  class="bg-white p-5 rounded-lg transition-all duration-300 invisible opacity-0 fixed top-1/2 transform lg:right-1/2 lg:translate-x-1/3 -translate-y-1/2 z-50 w-11/12 lg:w-2/3 lg:float-end form addContactusForm"
-                                  id="addContactusForm">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg addContactus z-50">
-                                </div>
-                                @csrf
-                                <div onclick="closeForm()"
-                                     class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                        <path
-                                                d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                    </svg>
-                                </div>
-                                <div class="flex items-start justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <h3 class="text-center lg:text-lg font-bold text-gray-800 mb-4">افزودن راه
-                                            ارتباطی جدید به گروه</h3>
-                                        <input type="hidden" name="block_id" id="add_contactus_block_id">
-                                        <div class="text-center mb-4">
-                                            <div class="w-full grid grid-cols-1 gap-3 my-4">
-                                                <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
-                                                    <label class="w-30 text-sm mb-1 mt-2.5 flex">عنوان آیتم</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                <span
-                                                        class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
-                                                    است!</span>
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 addContactusRequire rounded-md"
-                                                                type="text" name='contactusKey' id="add_key_input"
-                                                                placeholder=" عنوان آیتم مانند ایمیل , شماره تلفن , پیامک , تلفن ثابت">
-                                                    </div>
-                                                </div>
-                                                <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
-                                                    <label class="w-30 text-sm mb-1 mt-2.5 flex">مقدار آیتم</label>
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                <span
-                                                        class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
-                                                    است!</span>
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 addContactusRequire rounded-md"
-                                                                type="text" name='contactusValue' id="add_value_input"
-                                                                placeholder="مقدار آیتم">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="w-full text-left">
-                                                <button type="submit" onclick="addContactusToGroup(event)"
-                                                        class="active:bg-[#eb3254] mt-2 bg-[#eb3254] text-white p-3 max-md:p-2 rounded-md transition duration-200 font-medium cursor-pointer">
-                                                    ثبت راه ارتباطی جدید
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-                            {{-- add contactus group end--}}
-                            {{-- create contactUs --}}
-                            <div
-                                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 right-0 form px-5 createContactus"
-                                    id="contacts">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createContactus z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-end justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <div class="text-center mb-8">
-                                            <h3 class="lg:text-lg font-bold text-gray-800">نوع راه ارتباطی</h3>
-                                        </div>
-                                        <div class="text-center mb-4">
-                                            <div class="w-full">
-                                                <div onclick="contactus('phone')"
-                                                     class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                    <span class="text-gray-700 font-bold">شماره موبایل</span>
-                                                </div>
-                                            </div>
-                                            <div class="w-full">
-                                                <div onclick="contactus('fixPhone')"
-                                                     class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-
-                                                    <span class="text-gray-700 font-bold">تلفن ثابت</span>
-                                                </div>
-                                            </div>
-                                            <div class="w-full">
-                                                <div onclick="contactus('email')"
-                                                     class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-
-                                                    <span class="text-gray-700 font-bold">ایمیل</span>
-                                                </div>
-                                            </div>
-                                            <div class="w-full">
-                                                <div onclick="contactus('message')"
-                                                     class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-
-                                                    <span class="text-gray-700 font-bold">پیامک</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- create contactUs end --}}
-                            {{-- create PD --}}
-                            <div
-                                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 form px-5 createPDsize"
-                                    id="pageDescriptionSize">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDsize z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-end justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <div class="text-center mb-8">
-                                            <h3 class="lg:text-lg font-bold text-gray-800"> اندازه متن </h3>
-                                        </div>
-                                        <div class="text-center mb-4">
-
-                                            <div onclick="sizeCreate('s-txt')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">متن کوچک</span>
-                                            </div>
-                                            <div onclick="sizeCreate('m-txt')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">متن متوسط</span>
-                                            </div>
-                                            <div onclick="sizeCreate('l-txt')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">متن بزرگ</span>
-                                            </div>
-                                            <div onclick="sizeCreate('s-lable')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">عنوان کوچک </span>
-                                            </div>
-                                            <div onclick="sizeCreate('m-lable')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">عنوان متوسط </span>
-                                            </div>
-
-                                            <div onclick="sizeCreate('l-lable')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">عنوان بزرگ </span>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- create PD size end--}}
-
-
-
-                            {{-- create PD description --}}
-                            <div
-                                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/3 form px-5 createPDdirection"
-                                    id="pageDescriptionDirection">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDdirection z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-end justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <div class="text-center mb-8">
-                                            <h3 class="lg:text-lg font-bold text-gray-800"> جهت متن </h3>
-                                        </div>
-                                        <div class="text-center mb-4">
-
-                                            <div onclick="directionCreate('rtl')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">راست چین </span>
-                                            </div>
-                                            <div onclick="directionCreate('center')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">وسط چین</span>
-                                            </div>
-                                            <div onclick="directionCreate('ltr')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">چپ چین</span>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- create PD description end--}}
-                            {{-- create PD description edit --}}
-                            <div
-                                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 right-0 form px-5 createPDdirectionEdit"
-                                    id="pageDescriptionDirectionEdit">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDdirectionEdit z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-end justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <div class="text-center mb-8">
-                                            <h3 class="lg:text-lg font-bold text-gray-800"> جهت متن </h3>
-                                        </div>
-                                        <div class="text-center mb-4">
-
-                                            <div onclick="directionCreateEdit('rtl')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">راست چین </span>
-                                            </div>
-                                            <div onclick="directionCreateEdit('center')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">وسط چین</span>
-                                            </div>
-                                            <div onclick="directionCreateEdit('ltr')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">چپ چین</span>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- create PD description edit end--}}
-                            {{-- create PD description --}}
-                            <div
-                                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 right-0 form px-5 createPDdirection"
-                                    id="pageDescriptionDirection">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDdirection z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-end justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <div class="text-center mb-8">
-                                            <h3 class="lg:text-lg font-bold text-gray-800"> جهت متن </h3>
-                                        </div>
-                                        <div class="text-center mb-4">
-
-                                            <div onclick="directionCreate('rtl')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">راست چین </span>
-                                            </div>
-                                            <div onclick="directionCreate('center')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">وسط چین</span>
-                                            </div>
-                                            <div onclick="directionCreate('ltr')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">چپ چین</span>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- create PD description end--}}
-                            {{-- edit PDsize --}}
-                            <div
-                                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 form px-5 createPDsizeEdit"
-                                    id="pageDescriptionSizeEdit">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDsizeEdit z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-end justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                        <div class="text-center mb-8">
-                                            <h3 class="lg:text-lg font-bold text-gray-800"> اندازه متن </h3>
-                                        </div>
-                                        <div class="text-center mb-4">
-
-                                            <div onclick="sizeCreateEdit('s-txt')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">متن کوچک</span>
-                                            </div>
-                                            <div onclick="sizeCreateEdit('m-txt')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">متن متوسط</span>
-                                            </div>
-                                            <div onclick="sizeCreateEdit('l-txt')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">متن بزرگ</span>
-                                            </div>
-                                            <div onclick="sizeCreateEdit('s-lable')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">عنوان کوچک </span>
-                                            </div>
-                                            <div onclick="sizeCreateEdit('m-lable')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">عنوان متوسط </span>
-                                            </div>
-
-                                            <div onclick="sizeCreateEdit('l-lable')"
-                                                 class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-xs">عنوان بزرگ </span>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-
-                            {{-- edit PDsize end--}}
-                            {{-- contactus form --}}
-
-                            <form action="{{ route('pageContacts.store') }}" method="post" enctype='multipart/form-data'
-                                  class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-1/7 form px-5 max-h-[600px] overflow-y-auto [&::webkit-scrollbar]:hidden createPageContactus"
-                                  id="pageContactusForm">
-                                <div
-                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPageContactus z-50">
-                                </div>
-                                @csrf
-                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                     class="size-5 cursor-pointer"
-                                     viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                                <div class="flex items-start justify-center">
-                                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-
-                                        <div class="text-center mb-4">
-                                            <div class="w-full my-4" id="contactusInput">
-
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-
-                        {{-- contactus form end--}}
-                        {{-- contactusGroup start --}}
-                        <div class="w-1/2 bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/2 right-1/2 form px-5 createContactusGroup"
-                             id="contactsGroup">
-                            <div
-                                    class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createContactusGroup z-50">
-                            </div>
-                            @csrf
-                            <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()" class="size-5 cursor-pointer"
-                                 viewBox="0 0 384 512">
-                                <path
-                                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                <div class="fixed inset-0 w-screen h-dvh overflow-hidden bg-black/50 z-[9999] transition-all duration-300 invisible opacity-0"id="block">
+    <div class="w-full lg:w-[calc(100%-265px)] float-left h-dvh flex justify-center items-center">
+        <div class="w-11/12 lg:w-2/3 mx-auto relative">
+            <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 scale-95 opacity-0"
+                    id="group">
+                <div class="w-full flex flex-row items-center gap-5 py-2.5 border-b border-gray-300 px-5 cursor-pointer"
+                        onclick="addBlock('close')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 384 512">
+                        <path
+                                d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                    </svg>
+                    <span class="text-gray-700 font-bold">افزودن بلوک جدید</span>
+                </div>
+                <div
+                        class="w-full overflow-y-auto max-h-[420px] px-5 py-3 flex flex-col gap-3"
+                >
+                    <div class="w-full">
+                        <a href="{{ route('pages.proList', [$page->id]) }}"
+                            class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
+                            <svg class="w-[23px] h-[23px] text-orange-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
                             </svg>
-                            <div class="flex items-start justify-center">
-                                <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                    <div class="text-center mb-8">
-                                        <h3 class="lg:text-lg font-bold text-gray-800">نوع راه ارتباطی</h3>
-                                    </div>
-                                    <div class="text-center mb-4">
-                                        <div class="w-full">
-                                            <div onclick="contactusGroup('phone', blockId)"
-                                                 class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-                                                <span class="text-gray-700 font-bold">شماره موبایل</span>
-                                            </div>
-                                        </div>
-                                        <div class="w-full">
-                                            <div onclick="contactusGroup('fixPhone',blockId)"
-                                                 class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
 
-                                                <span class="text-gray-700 font-bold">تلفن ثابت</span>
-                                            </div>
-                                        </div>
-                                        <div class="w-full">
-                                            <div onclick="contactusGroup('email',blockId)"
-                                                 class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-
-                                                <span class="text-gray-700 font-bold">ایمیل</span>
-                                            </div>
-                                        </div>
-                                        <div class="w-full">
-                                            <div onclick="contactusGroup('message',blockId)"
-                                                 class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
-
-                                                <span class="text-gray-700 font-bold">پیامک</span>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                        {{-- contactusGroup end --}}
-                        {{-- edit social media --}}
-                        <div
-                                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 max-w-2xl w-11/12 form editsocialMediaForm">
-                            <div
-                                    class="w-full absolute h-full top-0 right-0 bg-white flex items-center justify-center rounded-lg">
-                            </div>
-                            <div onclick="closeForm()"
-                                 class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                            </div>
-                            <div class="flex flex-row justify-between items-center p-5">
-                                <div class="flex flex-row items-center gap-3 lg:gap-5 w-10/12 cursor-pointer"
-                                     onclick="openDropdown('media')">
-                                    <div class="size-5 socialMediaIcon"></div>
-                                    <div class="text-xs text-gray-600 socialLink"></div>
-                                </div>
-                                <div class="flex flex-row items-center gap-5">
-                                    <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
-                                         onclick="openDropdown('media')">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                            <path fill="white"
-                                                  d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                        </svg>
-                                    </div>
-                                    <div class="!p-1.5 rounded-md !bg-red-500 hover:bg-red-600 cursor-pointer"
-                                         onclick="deleteMedia()">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                            <path fill="white"
-                                                  d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                            <form action="{{ route('socialAddress.update') }}" method="post"
-                                  enctype='multipart/form-data'
-                                  class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editSMF">
-                                @csrf
-                                <input type="hidden" name="id" class="socialAddressId">
-                                <div class="w-full socialDiv">
-                                    <!-- عنوان شبکه اجتماعی -->
-                                    @if (isset($item))
-                                        <div class="w-full flex flex-col">
-                                            <label class="text-sm md:text-base mb-2" for="username">آدرس شبکه
-                                                اجتماعی:</label>
-                                            <input type="text" name="username" id="userNameUpdate"
-                                                   class="w-full px-3 py-2 outline-none border-1 border-red-500 rounded-lg userName"
-                                                   required>
-                                        </div>
-                                    @endif
-                                </div>
-                                <div class="text-center mt-8">
-                                    <button type="submit" onclick="updateSocial(event)"
-                                            class="px-8 py-3 bg-[#eb3153] text-white rounded-lg transition-all duration-150 cursor-pointer">
-                                        ثبت
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                        {{-- edit social media end --}}
-
-
-                        {{-- edit site link  --}}
-                        <div
-                                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 top-full fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 max-w-2xl form editSiteLinkForm">
-                            <div
-                                    class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
-                            </div>
-                            <div onclick="closeForm()"
-                                 class="p-3 cursor-pointer absolute -top-14 right-0 !lg:-top-5 !lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                            </div>
-                            <div class="flex flex-row justify-between items-center p-5">
-                                <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
-                                     onclick="openDropdown('link')">
-                                    <div class="text-sm text-gray-800 font-bold linkTitle"></div>
-                                    {{-- <div class="text-xs text-gray-600 linkAddress"></div> --}}
-                                </div>
-                                <div class="flex flex-row items-center gap-5">
-
-                                    <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
-                                         onclick="openDropdown('link')">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                            <path fill="white"
-                                                  d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                        </svg>
-                                    </div>
-                                    <div class="!p-1.5 rounded-md !bg-red-500 hover:bg-red-600 cursor-pointer"
-                                         onclick="deleteLink()">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                            <path fill="white"
-                                                  d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                        </svg>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <form action="{{ route('siteLink.update') }}" method="post" enctype='multipart/form-data'
-                                  class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editSLF"
-                                  id="editSiteLinkForm">
-                                @csrf
-                                <input type="hidden" name="siteLinkId" id="siteLinkId">
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 lg:gap-10">
-                                    <div class="w-full flex flex-col">
-                                        <label class="text-sm md:text-base" for="title">عنوان لینک :</label>
-                                        <input type="text" name="title" id="title"
-                                               class="py-1 px-3 rounded-md border-1 border-red-500 outline-none"
-                                               required>
-                                    </div>
-                                    <div class="w-full flex flex-col">
-                                        <label class="text-sm md:text-base" for="address">آدرس لینک :</label>
-                                        <input type="text" name="address" dir="ltr" id="address"
-                                               class="py-1 px-3 rounded-md border-1 border-red-500 outline-none"
-                                               required>
-                                    </div>
-                                    <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
-                                        <button onclick="updateLink(event)"
-                                                class="px-8 py-3 bg-[#eb3153] text-white rounded-lg transition-all duration-150 cursor-pointer">
-                                            ثبت
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                        {{-- edit site link end --}}
-                        {{-- edit faq --}}
-                        <div
-                                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/2 left-1/2 transform -translate-x-1/2 lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl w-11/12 form editFaqForm">
-                            <div
-                                    class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
-                            </div>
-                            <div onclick="closeForm()"
-                                 class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                            </div>
-                            <div class="flex flex-row justify-between items-center p-5">
-                                <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
-                                     onclick="openDropdown('faq')">
-                                    <div class="text-sm text-gray-800 font-bold faqQuestion"></div>
-                                    <div class="text-sm text-gray-800 font-bold faqAnswer"></div>
-
-                                </div>
-                                <div class="flex flex-row items-center gap-5">
-
-                                    <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
-                                         onclick="openDropdown('faq')">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                            <path fill="white"
-                                                  d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                        </svg>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <form action="{{ route('FAQ.update') }}" method="post" enctype='multipart/form-data'
-                                  class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editFAQ"
-                                  id="editFaqForm">
-                                @csrf
-                                <input type="hidden" name="FaqId" id="FaqId">
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 lg:gap-10">
-                                    <div class="w-full flex flex-col">
-                                        <label class="text-sm md:text-base" for="question"> سوال :</label>
-                                        <input type="text" name="question" id="question"
-                                               class="py-1 px-3 rounded-md border-1 border-rose-500 outline-none"
-                                               required>
-                                    </div>
-                                    <div class="w-full flex flex-col">
-                                        <label class="text-sm md:text-base" for="answer"> پاسخ :</label>
-                                        <input type="text" name="answer" id="answer"
-                                               class="py-1 px-3 rounded-md border-1 border-[#eb3153] outline-none"
-                                               required>
-                                    </div>
-                                    <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
-                                        <button onclick="updateFaq(event)"
-                                                class="px-8 py-3 text-white rounded-lg bg-[#eb3153] transition-all duration-150 cursor-pointer">
-                                            ثبت
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                        {{-- edit faq end --}}
-
-
-
-                        {{-- edit contactus --}}
-                        <div
-                                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/3 left-1/2 transform -translate-x-1/2 lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl w-11/12 form editContactusForm">
-                            <div
-                                    class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
-                            </div>
-                            <div onclick="closeForm()"
-                                 class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                    <path
-                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                                </svg>
-                            </div>
-                            <div class="flex flex-row justify-between items-center p-5">
-                                <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
-                                     onclick="openDropdown('contactusEdit')">
-                                    <div class="text-sm text-gray-800 font-bold contactusEditKey"></div>
-                                    <div class="text-sm text-gray-800 font-bold contactusEditValue"></div>
-
-                                </div>
-                                <div class="flex flex-row items-center gap-5">
-
-                                    <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
-                                         onclick="openDropdown('contactusEdit')">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                            <path fill="white"
-                                                  d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                        </svg>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <form action="{{ route('pageContacts.update') }}" method="post"
-                                  enctype='multipart/form-data'
-                                  class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editPageContactus"
-                                  id="editContactusForm">
-                                @csrf
-                                <input type="hidden" name="pageContactusId" id="pageContactusId">
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 lg:gap-10">
-                                    <div class="w-full flex flex-col">
-                                        <label class="text-sm md:text-base" for="key"> عنوان آیتم :</label>
-                                        <input type="text" name="editContactusKey" id="editContactusKey"
-                                               class="py-1 px-3 rounded-md border-1 border-red-500 outline-none"
-                                               required>
-                                    </div>
-                                    <div class="w-full flex flex-col">
-                                        <label class="text-sm md:text-base" for="value"> مقدار آیتم :</label>
-                                        <input type="text" name="editContactusValue" id="editContactusValue"
-                                               class="py-1 px-3 rounded-md border-1 border-red-500 outline-none"
-                                               required>
-                                    </div>
-                                    <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
-                                        <button onclick="updateContactus(event)"
-                                                class="px-8 py-3 bg-[#eb3153] text-white rounded-lg transition-all duration-150 cursor-pointer">
-                                            ثبت
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                        {{-- edit contactus end --}}
-                        {{-- edit page Description --}}
-                        <form action="{{ route('PD.update') }}" method="post" enctype='multipart/form-data'
-                              class="w-11/12 lg:w-1/2 absolute bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 form px-5 max-h-[600px] overflow-y-auto [&::webkit-scrollbar]:hidden editDescriptionForm"
-                              id="pdEditForm">
-                            <input type="hidden" name="pdId" id="PDId">
-                            <input type="hidden" name="pdBlockId" id="pdBlockId">
-                            <div
-                                    class="w-full h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg editDescriptionForm z-50">
-                            </div>
-                            @csrf
-                            <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()" class="size-5 cursor-pointer"
-                                 viewBox="0 0 384 512">
-                                <path
-                                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
-                            </svg>
-                            <div class="flex items-start justify-center">
-                                <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
-                                    <div class="flex flex-row justify-between">
-                                        <label class="w-30 text-sm mb-1 mt-2.5 flex">متن</label>
-                                        <div class="flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
-                                             onclick='deletePageDescription()'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-red-500"
-                                                 viewBox="0 0 448 512">
-                                                <path fill="red"
-                                                      d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    <div class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                        <input class="p-6 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
-                                               type="text" name='pdTitle' placeholder="عنوان"
-                                               id="page_description_title_edit">
-                                    </div>
-                                    <div class="text-center mb-4">
-                                        <div class="w-full my-4">
-                                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 parentPDsEdit">
-                                                <label class="w-30 text-sm mb-1 mt-2.5 flex">اندازه متن</label>
-                                                <div class="flex flex-row justify-between">
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                        <span
-                                                                class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
-                                                            است!</span>
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
-                                                                type="text" name='description[0][size]'
-                                                                placeholder="اندازه متن را انتخاب کنید"
-                                                                id="edit_size_input" onclick="addFontSizeEdit()">
-
-                                                    </div>
-                                                </div>
-                                                <label class="w-30 text-sm mb-1 mt-2.5 flex">جهت متن</label>
-                                                <div class="flex flex-row justify-between">
-                                                    <div
-                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
-                                                        <span
-                                                                class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
-                                                            است!</span>
-                                                        <input
-                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
-                                                                type="text" name='description[0][direction]'
-                                                                placeholder="جهت متن را انتخاب کنید"
-                                                                id="edit_direction_input"
-                                                                onclick="addFontDirectionEdit()">
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="w-full text-left flex flex-row justify-end mt-15">
-                                        <button type="submit" onclick="updatePageDescription(event)"
-                                                class="mt-2 bg-[#eb3153] text-white p-3 max-md:p-2 rounded-md transition duration-200 font-medium cursor-pointer">
-                                            ثبت
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
+                            <span class="text-gray-700 font-bold">فروشگاه</span>
+                        </a>
                     </div>
-                    {{-- edit page Description end--}}
-
-
-                    {{--edit faqTitle start --}}
-                    <div class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg invisible opacity-0 transition-all duration-300 absolute fixed top-1/2 left-1/2 transform -translate-x-1/2 lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl form editTitleForm top-0 -translate-y-1/7">
-                        <div class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
-                        </div>
-                        <div onclick="closeForm()"
-                             class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                    <div class="w-full">
+                        <div onclick="addSocialMedia()"
+                                class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
+                                    viewBox="0 0 448 512">
                                 <path
-                                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                                        d="M448 128c0 53-43 96-96 96c-28.9 0-54.8-12.8-72.4-33l-89.7 44.9c1.4 6.5 2.1 13.2 2.1 20.1s-.7 13.6-2.1 20.1L279.6 321c17.6-20.2 43.5-33 72.4-33c53 0 96 43 96 96s-43 96-96 96s-96-43-96-96c0-6.9 .7-13.6 2.1-20.1L168.4 319c-17.6 20.2-43.5 33-72.4 33c-53 0-96-43-96-96s43-96 96-96c28.9 0 54.8 12.8 72.4 33l89.7-44.9c-1.4-6.5-2.1-13.2-2.1-20.1c0-53 43-96 96-96s96 43 96 96zM96 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zM400 128a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM352 432a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/>
                             </svg>
+                            <span class="text-gray-700 font-bold">افزودن شبکه اجتماعی</span>
                         </div>
-                        <div class="flex flex-row justify-between items-center p-5">
-                            <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
-                                 onclick="openDropdown('title')">
-                                <div class="text-sm text-gray-800 font-bold titleText"></div>
-                            </div>
-                            <div class="flex flex-row items-center gap-5">
-                                <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
-                                     onclick="openDropdown('title')">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                        <path fill="white"
-                                              d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                    </svg>
-                                </div>
+                    </div>
+                    <div class="w-full">
+                        <div onclick="addLink()"
+                                class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
+                                    viewBox="0 0 576 512">
+                                <path
+                                        d="M0 256C0 167.6 71.6 96 160 96h72c13.3 0 24 10.7 24 24s-10.7 24-24 24H160C98.1 144 48 194.1 48 256s50.1 112 112 112h72c13.3 0 24 10.7 24 24s-10.7 24-24 24H160C71.6 416 0 344.4 0 256zm576 0c0 88.4-71.6 160-160 160H344c-13.3 0-24-10.7-24-24s10.7-24 24-24h72c61.9 0 112-50.1 112-112s-50.1-112-112-112H344c-13.3 0-24-10.7-24-24s10.7-24 24-24h72c88.4 0 160 71.6 160 160zM184 232H392c13.3 0 24 10.7 24 24s-10.7 24-24 24H184c-13.3 0-24-10.7-24-24s10.7-24 24-24z"/>
+                            </svg>
+                            <span class="text-gray-700 font-bold">افزودن لینک</span>
+                        </div>
+                    </div>
+                    {{-- FAQ --}}
+                    <div class="w-full">
+                        <div onclick="addFaq() "
+                                class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"
+                                    class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300">
+                                <path
+                                        d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
+                            </svg>
+                            <span class="text-gray-700 font-bold">افزودن سوالات متداول</span>
+                        </div>
+                    </div>
+                    {{-- FAQ end --}}
+                    {{-- page contactus --}}
+                    <div class="w-full">
+                        <div onclick="addContactUs()"
+                                class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
+                                    viewBox="0 0 640 512">
+                                <path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0H21.3C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352H378.7C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z"/>
+                            </svg>
+                            <span class="text-gray-700 font-bold">تماس و راه های ارتباطی</span>
+                        </div>
+                    </div>
+                    {{-- page contactus end --}}
+                    {{-- page description --}}
+                    <div class="w-full">
+                        <div onclick="addDescription()"
+                                class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
+                                    viewBox="0 0 448 512">
+                                <path d="M64 96v32c0 17.7-14.3 32-32 32s-32-14.3-32-32V80C0 53.5 21.5 32 48 32H224 400c26.5 0 48 21.5 48 48v48c0 17.7-14.3 32-32 32s-32-14.3-32-32V96H256l0 320h48c17.7 0 32 14.3 32 32s-14.3 32-32 32H144c-17.7 0-32-14.3-32-32s14.3-32 32-32h48l0-320H64z"/>
+                            </svg>
+                            <span class="text-gray-700 font-bold">متن یا توضیح</span>
+                        </div>
+                    </div>
+                    {{-- page description end--}}
+                </div>
+            </div>
 
+
+            {{-- create social media --}}
+            <form action="{{ route('socialAddress.store') }}" method="post"
+                    enctype='multipart/form-data'
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute right-0 top-full form px-5"
+                    id="socialMediaForm">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer" viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-start justify-center">
+                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-5">
+                        <h2 class="text-md font-bold text-center">شبکه های اجتماعی</h2>
+                        <div class="flex flex-col gap-5">
+                            <select name="socialMedia_id" id="socialMedia_id"
+                                    class="text-md createSocialRequire">
+                                @foreach ($socialMedias as $socialMedia)
+                                    <option value="{{ $socialMedia->id }}">{{$socialMedia->title}}</option>
+                                @endforeach
+                            </select>
+                            <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
+                            <div class="flex flex-col gap-2">
+                                <input type="text"
+                                        class="outline-hidden w-full p-3 text-sm createSocialRequire"
+                                        name="username"
+                                        id="username"
+                                        placeholder="نام کاربری را وارد کنید">
+
+                                <div class="flex items-start gap-2 text-xs text-gray-500 leading-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                            class="w-4 h-4 shrink-0 mt-1 text-[#eb3153]"
+                                            viewBox="0 0 512 512"
+                                            fill="currentColor">
+                                        <path d="M256 48a208 208 0 1 0 0 416 208 208 0 1 0 0-416zm0 96a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm-32 88h32v112h-32V232z"/>
+                                    </svg>
+
+                                    <p>
+                                        فقط نام کاربری خود را وارد کنید؛ نیازی به نوشتن @ یا آدرس کامل لینک (از جمله https://) نیست
+                                        <span class="block text-gray-400">
+                                        مثال: AliAhmadi
+                                    </span>
+                                    </p>
+                                </div>
                             </div>
+                            <button class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer"
+                                    onclick="storeSocialmedia(event)">ثبت
+                            </button>
                         </div>
-                        <form action="{{ route('pageBlocks.update') }}" method="post" enctype='multipart/form-data'
-                              class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editTLF"
-                              id="editTitleForm">
-                            @csrf
-                            <input type="hidden" name="blockId" id="blockId">
-                            <div class="grid grid-cols-1 md:grid-cols-1 gap-5 md:gap-5 lg:gap-10">
-                                <div class="w-full flex flex-col">
-                                    <label class="text-sm md:text-base" for="title_input">عنوان :</label>
-                                    <input type="text" name="title" id="title_input"
-                                           class="py-1 px-3 rounded-md border-1 border-[#eb3153] outline-none" required>
-                                </div>
-                                <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
-                                    <button onclick="updateTitle(event)"
-                                            class="px-8 py-3 bg-[#eb3153] text-white rounded-lg transition-all duration-150 cursor-pointer">
-                                        ثبت
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
                     </div>
 
-                    {{--edit faqTitle end --}}
+                </div>
+            </form>
+            {{-- create social media end --}}
+
+            {{-- edit intro product --}}
+            <div
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute right-0 top-full form px-5"
+                    id="introProductEdit">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg">
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer" viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-start justify-center max-h-[550px] overflow-y-auto [&::-webkit-scrollbar]:hidden">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <div class="text-center mb-8">
+                            <h3 class="lg:text-lg font-bold text-gray-800"> معرفی محصول </h3>
+                        </div>
+                        <div class="text-center mb-4">
+                            <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-3 my-4">
+                                <div
+                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
+                                    <label class="text-sm mb-1 mt-2.5 flex">عنوان محصول</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                        <span
+                                                class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                            است!</span>
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                type="text" name='introProTitleEdit'
+                                                id="introProTitleEdit"
+                                                placeholder="عنوان محصول">
+                                    </div>
+                                </div>
+                                <input type="hidden" name="introProIdEdit" id="introProIdEdit">
+                                <div
+                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
+                                    <label class="text-sm mb-1 mt-2.5 flex">دسته محصول</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+
+                                        <select
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                onchange="addCats(this)" name='introProCatEdit'
+                                                id="introProCatEdit" multiple>
+                                            <option value="0" disabled>انتخاب کنید</option>
+                                            @foreach ($introCats as $introCat)
+                                                <option value="{{ $introCat->id }}">{{ $introCat->title }}</option>
+
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="w-full flex flex-row gap-3 itmes-center max-md:gap-1">
+                                    <label class="text-sm mb-1 mt-2.5 flex">نمایش در خانه</label>
+                                    <input type="checkbox" name='show_in_home_pro_edit'
+                                            id="show_in_home_pro_edit">
+                                </div>
+                                <div
+                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
+                                    <label class="text-sm mb-1 mt-2.5 flex">تصویر محصول</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                type="file" name='introProImgEdit' id="introProImgEdit"
+                                                placeholder="تصویر محصول">
+                                    </div>
+                                </div>
+                                <div
+                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
+                                    <label class="text-sm mb-1 mt-2.5 flex">گالری تصاویر محصول</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                type="file" name='introProGalleryEdit'
+                                                id="introProGalleryEdit"
+                                                placeholder="گالری تصاویر محصول" multiple>
+                                    </div>
+                                </div>
+                                <div
+                                        class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 lg:col-span-2">
+                                    <label class="text-sm mb-1 mt-2.5 flex">توضیحات محصول</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                        <textarea
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                name='introProDescriptionEdit'
+                                                id="introProDescriptionEdit"
+                                                placeholder="توضیحات محصول"></textarea>
+                                    </div>
+                                </div>
+                                <div
+                                        class="w-full flex flex-col gap-4 itmes-center max-md:flex-col lg:col-span-2"
+                                        id="featuresEdit">
+                                </div>
+                            </div>
+                            <div class="w-full text-center">
+                                <button type="submit" onclick="addAttributeEdit()"
+                                        class="active:bg-[#0080e5] mt-2 bg-[#03A9F4] text-white p-3 max-md:p-2 rounded-md hover:bg-blue-700 transition duration-200 font-medium cursor-pointer">
+                                    افزودن ویژگی
+                                </button>
+                            </div>
+                            <div class="w-full text-left">
+                                <button type="submit" onclick="updateIntroPro(this)"
+                                        class="active:bg-[#0080e5] mt-2 bg-[#03A9F4] text-white p-3 max-md:p-2 rounded-md hover:bg-blue-700 transition duration-200 font-medium cursor-pointer">
+                                    ثبت
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- edit intro product --}}
+
+
+
+
+
+
+            <form action="{{ route('siteLink.store') }}" method="post" enctype='multipart/form-data'
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-full form px-5 createSiteLink"
+                    id="siteLinkForm">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createSiteLink z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer" viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-start justify-center">
+                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-4">
+                        <h2 class="text-md font-bold text-center">ایجاد لینک</h2>
+                        <div class="flex flex-col gap-5">
+                            <input type="text"
+                                    class="outline-hidden w-full p-3 text-sm createLinkRequire"
+                                    name="title" id="link_title_create" placeholder="عنوان لینک"
+                                    autofocus>
+                            <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
+                            <input type="text"
+                                    class="outline-hidden w-full p-3 text-sm createLinkRequire"
+                                    name="address" id="link_address_create" placeholder="آدرس لینک">
+                            <button class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer"
+                                    onclick="storeLink(event)">ثبت
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            {{-- create link end --}}
+
+
+
+
+
+            {{-- create FAQ --}}
+            <form action="{{ route('FAQ.store') }}" method="post" enctype='multipart/form-data'
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 top-0 right-0 absolute top-full top form px-5 max-h-[450px] lg:max-h-[400px] overflow-y-auto [&::webkit-scrollbar]:hidden createFaq"
+                    id="FaqForm">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createFaq z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-start justify-center">
+                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-4">
+                        <h2 class="text-md font-bold text-center">سوالات متداول</h2>
+                        <div class="w-full flex flex-col justify-center gap-5">
+                            <input type="text"
+                                    class="outline-hidden w-full p-3 text-sm createFaqRequire"
+                                    name="title" id="faq_title_create" placeholder="عنوان" autofocus>
+                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 parentFAQs">
+                                <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
+                                <input type="text"
+                                        class="outline-hidden w-full p-3 text-sm createFaqRequire"
+                                        name="faqs[0][question]" id="question_input" placeholder="سوال">
+                                <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
+                                <input type="text"
+                                        class="outline-hidden w-full p-3 text-sm createFaqRequire"
+                                        name="faqs[0][answer]" id="answer_input" placeholder="پاسخ">
+                            </div>
+                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1"
+                                    id="parentFAQ">
+                            </div>
+                            <div class="w-full flex ">
+                                <button type="button"
+                                        class="w-6/12 py-1 mx-auto bg-[#eb3153] text-sm text-[#fff] rounded-md cursor-pointer"
+                                        onclick="openFAQ()">افزودن سوالات جدید
+                                </button>
+                                <button type="button"
+                                        class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer"
+                                        onclick="storeFaq(event,this)">ثبت
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            {{-- create FAQ end --}}
+            {{-- description create --}}
+            <form action="{{ route('PD.store') }}" method="post" enctype='multipart/form-data'
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-1/5 form px-5 max-h-[600px] overflow-y-auto [&::webkit-scrollbar]:hidden createDescription"
+                    id="PdForm">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createDescription z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-start justify-center">
+                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-4">
+                        <h2 class="text-md font-bold text-center">متن یا توضیحات</h2>
+                        <div class="w-full flex flex-col justify-center gap-5">
+                            <input type="text"
+                                    class="outline-hidden w-full py-3 text-sm createPdRequire"
+                                    name='pdTitle' id="page_description_title_create" placeholder="عنوان"
+                                    autofocus>
+                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 parentPDs">
+                                <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
+                                <input type="text"
+                                        class="outline-hidden w-full py-3 text-sm createPdRequire"
+                                        onclick="addFontSize()" name='description[0][size]'
+                                        id="size_input" placeholder="اندازه متن را انتخاب کنید">
+                                <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
+                                <input type="text"
+                                        class="outline-hidden w-full py-3 text-sm createPdRequire"
+                                        name='description[0][direction]' id="direction_input"
+                                        onclick="addFontDirection()"
+                                        placeholder="جهت متن را انتخاب کنید">
+                            </div>
+
+                            <button onclick="storePageDescription(event,this)"
+                                    class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer">
+                                ثبت
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            {{-- description create end--}}
+
+            {{-- add question faq group --}}
+            <form action="{{ route('FAQ.addQuestion') }}" method="post" enctype='multipart/form-data'
+                    class="w-full bg-white p-5 rounded-lg transition-all duration-300 invisible opacity-0 fixed top-1/2 left-1/2 transform  -translate-y-1/2 z-50 max-w-2xl w-11/12 form addQuestionForm"
+                    id="addQuestionForm">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg addQuestion z-50">
+                </div>
+                @csrf
+                <div onclick="closeForm()"
+                        class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                        <path
+                                d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                    </svg>
+                </div>
+                <div class="flex items-start justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <h3 class="text-center lg:text-lg font-bold text-gray-800 mb-4">افزودن سوال جدید
+                            به گروه</h3>
+                        <input type="hidden" name="block_id" id="add_question_block_id">
+                        <div class="text-center mb-4">
+                            <div class="w-full grid grid-cols-1 gap-3 my-4">
+                                <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
+                                    <label class="w-30 text-sm mb-1 mt-2.5 flex">سوال</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                <span
+                                        class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                    است!</span>
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 addQuestionRequire rounded-md"
+                                                type="text" name='question' id="add_question_input"
+                                                placeholder="سوال">
+                                    </div>
+                                </div>
+                                <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
+                                    <label class="w-30 text-sm mb-1 mt-2.5 flex">پاسخ</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                <span
+                                        class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                    است!</span>
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 addQuestionRequire rounded-md"
+                                                type="text" name='answer' id="add_answer_input"
+                                                placeholder="پاسخ">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-full text-left">
+                                <button type="submit" onclick="addQuestionToGroup(event)"
+                                        class="active:bg-[#0080e5] mt-2 bg-[#03A9F4] text-white p-3 max-md:p-2 rounded-md hover:bg-blue-700 transition duration-200 font-medium cursor-pointer">
+                                    ثبت سوال جدید
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+
+            {{-- add question faq group end --}}
+            {{-- add contactus group --}}
+            <form action="{{ route('pageContacts.addContactus') }}" method="post"
+                    enctype='multipart/form-data'
+                    class="bg-white p-5 rounded-lg transition-all duration-300 invisible opacity-0 fixed top-1/2 transform lg:right-1/2 lg:translate-x-1/3 -translate-y-1/2 z-50 w-11/12 lg:w-2/3 lg:float-end form addContactusForm"
+                    id="addContactusForm">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg addContactus z-50">
+                </div>
+                @csrf
+                <div onclick="closeForm()"
+                        class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                        <path
+                                d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                    </svg>
+                </div>
+                <div class="flex items-start justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <h3 class="text-center lg:text-lg font-bold text-gray-800 mb-4">افزودن راه
+                            ارتباطی جدید به گروه</h3>
+                        <input type="hidden" name="block_id" id="add_contactus_block_id">
+                        <div class="text-center mb-4">
+                            <div class="w-full grid grid-cols-1 gap-3 my-4">
+                                <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
+                                    <label class="w-30 text-sm mb-1 mt-2.5 flex">عنوان آیتم</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                <span
+                                        class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                    است!</span>
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 addContactusRequire rounded-md"
+                                                type="text" name='contactusKey' id="add_key_input"
+                                                placeholder=" عنوان آیتم مانند ایمیل , شماره تلفن , پیامک , تلفن ثابت">
+                                    </div>
+                                </div>
+                                <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1">
+                                    <label class="w-30 text-sm mb-1 mt-2.5 flex">مقدار آیتم</label>
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                <span
+                                        class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                    است!</span>
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 addContactusRequire rounded-md"
+                                                type="text" name='contactusValue' id="add_value_input"
+                                                placeholder="مقدار آیتم">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-full text-left">
+                                <button type="submit" onclick="addContactusToGroup(event)"
+                                        class="active:bg-[#eb3254] mt-2 bg-[#eb3254] text-white p-3 max-md:p-2 rounded-md transition duration-200 font-medium cursor-pointer">
+                                    ثبت راه ارتباطی جدید
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            {{-- add contactus group end--}}
+            {{-- create contactUs --}}
+            <div
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 right-0 form px-5 createContactus"
+                    id="contacts">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createContactus z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-end justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <div class="text-center mb-8">
+                            <h3 class="lg:text-lg font-bold text-gray-800">نوع راه ارتباطی</h3>
+                        </div>
+                        <div class="text-center mb-4">
+                            <div class="w-full">
+                                <div onclick="contactus('phone')"
+                                        class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                    <span class="text-gray-700 font-bold">شماره موبایل</span>
+                                </div>
+                            </div>
+                            <div class="w-full">
+                                <div onclick="contactus('fixPhone')"
+                                        class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+
+                                    <span class="text-gray-700 font-bold">تلفن ثابت</span>
+                                </div>
+                            </div>
+                            <div class="w-full">
+                                <div onclick="contactus('email')"
+                                        class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+
+                                    <span class="text-gray-700 font-bold">ایمیل</span>
+                                </div>
+                            </div>
+                            <div class="w-full">
+                                <div onclick="contactus('message')"
+                                        class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+
+                                    <span class="text-gray-700 font-bold">پیامک</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- create contactUs end --}}
+            {{-- create PD --}}
+            <div
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 form px-5 createPDsize"
+                    id="pageDescriptionSize">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDsize z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-end justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <div class="text-center mb-8">
+                            <h3 class="lg:text-lg font-bold text-gray-800"> اندازه متن </h3>
+                        </div>
+                        <div class="text-center mb-4">
+
+                            <div onclick="sizeCreate('s-txt')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">متن کوچک</span>
+                            </div>
+                            <div onclick="sizeCreate('m-txt')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">متن متوسط</span>
+                            </div>
+                            <div onclick="sizeCreate('l-txt')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">متن بزرگ</span>
+                            </div>
+                            <div onclick="sizeCreate('s-lable')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">عنوان کوچک </span>
+                            </div>
+                            <div onclick="sizeCreate('m-lable')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">عنوان متوسط </span>
+                            </div>
+
+                            <div onclick="sizeCreate('l-lable')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">عنوان بزرگ </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {{-- create PD size end--}}
+
+
+
+            {{-- create PD description --}}
+            <div
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/3 form px-5 createPDdirection"
+                    id="pageDescriptionDirection">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDdirection z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-end justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <div class="text-center mb-8">
+                            <h3 class="lg:text-lg font-bold text-gray-800"> جهت متن </h3>
+                        </div>
+                        <div class="text-center mb-4">
+
+                            <div onclick="directionCreate('rtl')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">راست چین </span>
+                            </div>
+                            <div onclick="directionCreate('center')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">وسط چین</span>
+                            </div>
+                            <div onclick="directionCreate('ltr')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">چپ چین</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {{-- create PD description end--}}
+            {{-- create PD description edit --}}
+            <div
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 right-0 form px-5 createPDdirectionEdit"
+                    id="pageDescriptionDirectionEdit">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDdirectionEdit z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-end justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <div class="text-center mb-8">
+                            <h3 class="lg:text-lg font-bold text-gray-800"> جهت متن </h3>
+                        </div>
+                        <div class="text-center mb-4">
+
+                            <div onclick="directionCreateEdit('rtl')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">راست چین </span>
+                            </div>
+                            <div onclick="directionCreateEdit('center')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">وسط چین</span>
+                            </div>
+                            <div onclick="directionCreateEdit('ltr')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">چپ چین</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {{-- create PD description edit end--}}
+            {{-- create PD description --}}
+            <div
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 right-0 form px-5 createPDdirection"
+                    id="pageDescriptionDirection">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDdirection z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-end justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <div class="text-center mb-8">
+                            <h3 class="lg:text-lg font-bold text-gray-800"> جهت متن </h3>
+                        </div>
+                        <div class="text-center mb-4">
+
+                            <div onclick="directionCreate('rtl')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">راست چین </span>
+                            </div>
+                            <div onclick="directionCreate('center')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">وسط چین</span>
+                            </div>
+                            <div onclick="directionCreate('ltr')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">چپ چین</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {{-- create PD description end--}}
+            {{-- edit PDsize --}}
+            <div
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 form px-5 createPDsizeEdit"
+                    id="pageDescriptionSizeEdit">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDsizeEdit z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-end justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                        <div class="text-center mb-8">
+                            <h3 class="lg:text-lg font-bold text-gray-800"> اندازه متن </h3>
+                        </div>
+                        <div class="text-center mb-4">
+
+                            <div onclick="sizeCreateEdit('s-txt')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">متن کوچک</span>
+                            </div>
+                            <div onclick="sizeCreateEdit('m-txt')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">متن متوسط</span>
+                            </div>
+                            <div onclick="sizeCreateEdit('l-txt')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">متن بزرگ</span>
+                            </div>
+                            <div onclick="sizeCreateEdit('s-lable')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">عنوان کوچک </span>
+                            </div>
+                            <div onclick="sizeCreateEdit('m-lable')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">عنوان متوسط </span>
+                            </div>
+
+                            <div onclick="sizeCreateEdit('l-lable')"
+                                    class="w-full mt-2 p-3 flex flex-row items-center gap-5 hover:ring-2 hover:ring-sky-500 hover:ring-offset-2 hover:bg-sky-200 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-xs">عنوان بزرگ </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            {{-- edit PDsize end--}}
+            {{-- contactus form --}}
+
+            <form action="{{ route('pageContacts.store') }}" method="post" enctype='multipart/form-data'
+                    class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-1/7 form px-5 max-h-[600px] overflow-y-auto [&::webkit-scrollbar]:hidden createPageContactus"
+                    id="pageContactusForm">
+                <div
+                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPageContactus z-50">
+                </div>
+                @csrf
+                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                        class="size-5 cursor-pointer"
+                        viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+                <div class="flex items-start justify-center">
+                    <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+
+                        <div class="text-center mb-4">
+                            <div class="w-full my-4" id="contactusInput">
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        {{-- contactus form end--}}
+        {{-- contactusGroup start --}}
+        <div class="w-1/2 bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/2 right-1/2 form px-5 createContactusGroup"
+                id="contactsGroup">
+            <div
+                    class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createContactusGroup z-50">
+            </div>
+            @csrf
+            <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()" class="size-5 cursor-pointer"
+                    viewBox="0 0 384 512">
+                <path
+                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+            </svg>
+            <div class="flex items-start justify-center">
+                <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                    <div class="text-center mb-8">
+                        <h3 class="lg:text-lg font-bold text-gray-800">نوع راه ارتباطی</h3>
+                    </div>
+                    <div class="text-center mb-4">
+                        <div class="w-full">
+                            <div onclick="contactusGroup('phone', blockId)"
+                                    class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+                                <span class="text-gray-700 font-bold">شماره موبایل</span>
+                            </div>
+                        </div>
+                        <div class="w-full">
+                            <div onclick="contactusGroup('fixPhone',blockId)"
+                                    class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+
+                                <span class="text-gray-700 font-bold">تلفن ثابت</span>
+                            </div>
+                        </div>
+                        <div class="w-full">
+                            <div onclick="contactusGroup('email',blockId)"
+                                    class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+
+                                <span class="text-gray-700 font-bold">ایمیل</span>
+                            </div>
+                        </div>
+                        <div class="w-full">
+                            <div onclick="contactusGroup('message',blockId)"
+                                    class="w-full mt-5 p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer contactElement">
+
+                                <span class="text-gray-700 font-bold">پیامک</span>
+                            </div>
+                        </div>
+
+                    </div>
+
                 </div>
             </div>
         </div>
+        {{-- contactusGroup end --}}
+        {{-- edit social media --}}
+        <div
+                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/2 left-1/2 transform  -translate-y-1/2 z-50 max-w-2xl w-11/12 form editsocialMediaForm">
+            <div
+                    class="w-full absolute h-full top-0 right-0 bg-white flex items-center justify-center rounded-lg">
+            </div>
+            <div onclick="closeForm()"
+                    class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+            </div>
+            <div class="flex flex-row justify-between items-center p-5">
+                <div class="flex flex-row items-center gap-3 lg:gap-5 w-10/12 cursor-pointer"
+                        onclick="openDropdown('media')">
+                    <div class="size-5 socialMediaIcon"></div>
+                    <div class="text-xs text-gray-600 socialLink"></div>
+                </div>
+                <div class="flex flex-row items-center gap-5">
+                    <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                            onclick="openDropdown('media')">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                            <path
+                                    d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                        </svg>
+                    </div>
+                    <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+                            onclick="deleteMedia()">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                            <path
+                                    d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <form action="{{ route('socialAddress.update') }}" method="post"
+                    enctype='multipart/form-data'
+                    class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editSMF">
+                @csrf
+                <input type="hidden" name="id" class="socialAddressId">
+                <div class="w-full socialDiv">
+                    <!-- عنوان شبکه اجتماعی -->
+                    @if (isset($item))
+                        <div class="w-full flex flex-col">
+                            <label class="text-sm md:text-base mb-2" for="username">آدرس شبکه
+                                اجتماعی:</label>
+                            <input type="text" name="username" id="userNameUpdate"
+                                    class="w-full px-3 py-2 outline-none border-1 border-red-500 rounded-lg userName"
+                                    required>
+                        </div>
+                    @endif
+                </div>
+                <div class="text-center mt-8">
+                    <button type="submit" onclick="updateSocial(event)"
+                            class="px-8 py-3 bg-[#eb3153] text-white rounded-lg transition-all duration-150 cursor-pointer">
+                        ثبت
+                    </button>
+                </div>
+            </form>
+        </div>
+        {{-- edit social media end --}}
+
+
+        {{-- edit site link  --}}
+        <div
+                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 top-full fixed top-1/2 left-1/2 transform  -translate-y-1/2 z-50 max-w-2xl form editSiteLinkForm">
+            <div
+                    class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
+            </div>
+            <div onclick="closeForm()"
+                    class="p-3 cursor-pointer absolute -top-14 right-0 !lg:-top-5 !lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+            </div>
+            <div class="flex flex-row justify-between items-center p-5">
+                <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
+                        onclick="openDropdown('link')">
+                    <div class="text-sm text-gray-800 font-bold linkTitle"></div>
+                    {{-- <div class="text-xs text-gray-600 linkAddress"></div> --}}
+                </div>
+                <div class="flex flex-row items-center gap-5">
+
+                    <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                            onclick="openDropdown('link')">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
+                            <path fill="white"
+                                    d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                        </svg>
+                    </div>
+                    <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+                            onclick="deleteLink()">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                            <path
+                                    d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+            <form action="{{ route('siteLink.update') }}" method="post" enctype='multipart/form-data'
+                    class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editSLF"
+                    id="editSiteLinkForm">
+                @csrf
+                <input type="hidden" name="siteLinkId" id="siteLinkId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 lg:gap-10">
+                    <div class="w-full flex flex-col">
+                        <label class="text-sm md:text-base" for="title">عنوان لینک :</label>
+                        <input type="text" name="title" id="title"
+                                class="py-1 px-3 rounded-md border-1 border-red-500 outline-none"
+                                required>
+                    </div>
+                    <div class="w-full flex flex-col">
+                        <label class="text-sm md:text-base" for="address">آدرس لینک :</label>
+                        <input type="text" name="address" dir="ltr" id="address"
+                                class="py-1 px-3 rounded-md border-1 border-red-500 outline-none"
+                                required>
+                    </div>
+                    <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
+                        <button onclick="updateLink(event)"
+                                class="px-8 py-3 bg-[#eb3153] text-white rounded-lg transition-all duration-150 cursor-pointer">
+                            ثبت
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        {{-- edit site link end --}}
+        {{-- edit faq --}}
+        <div
+                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/2 left-1/2 transform  lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl w-11/12 form editFaqForm">
+            <div
+                    class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
+            </div>
+            <div onclick="closeForm()"
+                    class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+            </div>
+            <div class="flex flex-row justify-between items-center p-5">
+                <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
+                        onclick="openDropdown('faq')">
+                    <div class="text-sm text-gray-800 font-bold faqQuestion"></div>
+                    <div class="text-sm text-gray-800 font-bold faqAnswer"></div>
+
+                </div>
+                <div class="flex flex-row items-center gap-5">
+
+                    <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                            onclick="openDropdown('faq')">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                            <path
+                                    d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+            <form action="{{ route('FAQ.update') }}" method="post" enctype='multipart/form-data'
+                    class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editFAQ"
+                    id="editFaqForm">
+                @csrf
+                <input type="hidden" name="FaqId" id="FaqId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 lg:gap-10">
+                    <div class="w-full flex flex-col">
+                        <label class="text-sm md:text-base" for="question"> سوال :</label>
+                        <input type="text" name="question" id="question"
+                                class="py-1 px-3 rounded-md border-1 border-rose-500 outline-none"
+                                required>
+                    </div>
+                    <div class="w-full flex flex-col">
+                        <label class="text-sm md:text-base" for="answer"> پاسخ :</label>
+                        <input type="text" name="answer" id="answer"
+                                class="py-1 px-3 rounded-md border-1 border-[#eb3153] outline-none"
+                                required>
+                    </div>
+                    <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
+                        <button onclick="updateFaq(event)"
+                                class="px-8 py-3 text-white rounded-lg bg-[#eb3153] transition-all duration-150 cursor-pointer">
+                            ثبت
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        {{-- edit faq end --}}
+
+        {{-- edit contactus --}}
+        <div
+                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/3 left-1/2 transform  lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl w-11/12 form editContactusForm">
+            <div
+                    class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
+            </div>
+            <div onclick="closeForm()"
+                    class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+            </div>
+            <div class="flex flex-row justify-between items-center p-5">
+                <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
+                        onclick="openDropdown('contactusEdit')">
+                    <div class="text-sm text-gray-800 font-bold contactusEditKey"></div>
+                    <div class="text-sm text-gray-800 font-bold contactusEditValue"></div>
+
+                </div>
+                <div class="flex flex-row items-center gap-5">
+
+                    <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                            onclick="openDropdown('contactusEdit')">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
+                            <path fill="white"
+                                    d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+            <form action="{{ route('pageContacts.update') }}" method="post"
+                    enctype='multipart/form-data'
+                    class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editPageContactus"
+                    id="editContactusForm">
+                @csrf
+                <input type="hidden" name="pageContactusId" id="pageContactusId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 lg:gap-10">
+                    <div class="w-full flex flex-col">
+                        <label class="text-sm md:text-base" for="key"> عنوان آیتم :</label>
+                        <input type="text" name="editContactusKey" id="editContactusKey"
+                                class="py-1 px-3 rounded-md border-1 border-red-500 outline-none"
+                                required>
+                    </div>
+                    <div class="w-full flex flex-col">
+                        <label class="text-sm md:text-base" for="value"> مقدار آیتم :</label>
+                        <input type="text" name="editContactusValue" id="editContactusValue"
+                                class="py-1 px-3 rounded-md border-1 border-red-500 outline-none"
+                                required>
+                    </div>
+                    <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
+                        <button onclick="updateContactus(event)"
+                                class="px-8 py-3 bg-[#eb3153] text-white rounded-lg transition-all duration-150 cursor-pointer">
+                            ثبت
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        {{-- edit contactus end --}}
+        {{-- edit page Description --}}
+        <form action="{{ route('PD.update') }}" method="post" enctype='multipart/form-data'
+                class="w-11/12 lg:w-1/2 absolute bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 form px-5 max-h-[600px] overflow-y-auto [&::webkit-scrollbar]:hidden editDescriptionForm"
+                id="pdEditForm">
+            <input type="hidden" name="pdId" id="PDId">
+            <input type="hidden" name="pdBlockId" id="pdBlockId">
+            <div
+                    class="w-full h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg editDescriptionForm z-50">
+            </div>
+            @csrf
+            <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()" class="size-5 cursor-pointer"
+                    viewBox="0 0 384 512">
+                <path
+                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+            </svg>
+            <div class="flex items-start justify-center">
+                <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                    <div class="flex flex-row justify-between">
+                        <label class="w-30 text-sm mb-1 mt-2.5 flex">متن</label>
+                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+                                onclick='deletePageDescription()'>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                    viewBox="0 0 448 512">
+                                <path fill="red"
+                                        d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                        <input class="p-6 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                type="text" name='pdTitle' placeholder="عنوان"
+                                id="page_description_title_edit">
+                    </div>
+                    <div class="text-center mb-4">
+                        <div class="w-full my-4">
+                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 parentPDsEdit">
+                                <label class="w-30 text-sm mb-1 mt-2.5 flex">اندازه متن</label>
+                                <div class="flex flex-row justify-between">
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                        <span
+                                                class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                            است!</span>
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                type="text" name='description[0][size]'
+                                                placeholder="اندازه متن را انتخاب کنید"
+                                                id="edit_size_input" onclick="addFontSizeEdit()">
+
+                                    </div>
+                                </div>
+                                <label class="w-30 text-sm mb-1 mt-2.5 flex">جهت متن</label>
+                                <div class="flex flex-row justify-between">
+                                    <div
+                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                        <span
+                                                class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                            است!</span>
+                                        <input
+                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                type="text" name='description[0][direction]'
+                                                placeholder="جهت متن را انتخاب کنید"
+                                                id="edit_direction_input"
+                                                onclick="addFontDirectionEdit()">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full text-left flex flex-row justify-end mt-15">
+                        <button type="submit" onclick="updatePageDescription(event)"
+                                class="mt-2 bg-[#eb3153] text-white p-3 max-md:p-2 rounded-md transition duration-200 font-medium cursor-pointer">
+                            ثبت
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    
+        {{-- edit page Description end--}}
+
+
+        {{--edit faqTitle start --}}
+        <div class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg invisible opacity-0 transition-all duration-300 absolute fixed top-1/2 left-1/2 transform  lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl form editTitleForm top-0 -translate-y-1/7">
+            <div class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
+            </div>
+            <div onclick="closeForm()"
+                class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                    <path
+                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                </svg>
+            </div>
+            <div class="flex flex-row justify-between items-center p-5">
+                <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
+                    onclick="openDropdown('title')">
+                    <div class="text-sm text-gray-800 font-bold titleText"></div>
+                </div>
+                <div class="flex flex-row items-center gap-5">
+                    <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                        onclick="openDropdown('title')">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
+                            <path fill="white"
+                                d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+            <form action="{{ route('pageBlocks.update') }}" method="post" enctype='multipart/form-data'
+                class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editTLF"
+                id="editTitleForm">
+                @csrf
+                <input type="hidden" name="blockId" id="blockId">
+                <div class="grid grid-cols-1 md:grid-cols-1 gap-5 md:gap-5 lg:gap-10">
+                    <div class="w-full flex flex-col">
+                        <label class="text-sm md:text-base" for="title_input">عنوان :</label>
+                        <input type="text" name="title" id="title_input"
+                            class="py-1 px-3 rounded-md border-1 border-[#eb3153] outline-none" required>
+                    </div>
+                    <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
+                        <button onclick="updateTitle(event)"
+                                class="px-8 py-3 bg-[#eb3153] text-white rounded-lg transition-all duration-150 cursor-pointer">
+                            ثبت
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        {{--edit faqTitle end --}}
     </div>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+/* Edit popups: centered without shifting beyond the left edge. */
+#introProductEdit,
+#pageDescriptionDirectionEdit,
+#pageDescriptionSizeEdit,
+#pdEditForm,
+.editsocialMediaForm,
+.editSiteLinkForm,
+.editFaqForm,
+.editContactusForm,
+.editDescriptionForm,
+.editTitleForm {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    /* width: 100vw !important; */
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    transform: translate(-50%, -50%) !important;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    z-index: 10000;
+}
+
+@media (min-width: 1024px) {
+    #introProductEdit,
+    #pageDescriptionDirectionEdit,
+    #pageDescriptionSizeEdit,
+    #pdEditForm,
+    .editsocialMediaForm,
+    .editSiteLinkForm,
+    .editFaqForm,
+    .editContactusForm,
+    .editDescriptionForm,
+    .editTitleForm {
+        width: calc(100vw - 265px) !important;
+        max-width: calc(100vw - 265px) !important;
+    }
+}
+</style>
+
     <script>
 
         let socialMedia_id = document.querySelector('#socialMedia_id')
@@ -2309,19 +2144,19 @@
                                             data-view-link-id="${data.id}">${data.title}</span>
                                     </div>
                                     <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                        <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                              onclick='editLink("${data.id}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
                                                  viewBox="0 0 512 512">
-                                                <path fill="white"
+                                                <path
                                                       d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                             </svg>
                                         </div>
-                                        <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                              onclick='deleteLinkList(this, "${data.id}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
                                                  viewBox="0 0 448 512">
-                                                <path fill="white"
+                                                <path
                                                       d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                             </svg>
                                         </div>
@@ -2411,27 +2246,27 @@
 
 
                     <div class="flex flex-row-reverse items-center gap-2">
-                        <div class="p-1.5 rounded-md bg-blue-500 hover:bg-blue-600 cursor-pointer"
+                        <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
                                 onclick='addQuestionToBlock("${response.block.id}", this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
                                     viewBox="0 0 448 512">
-                                <path fill="white"
+                                <path
                                         d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
                             </svg>
                         </div>
-                        <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                 onclick='editTitle("${response.block.id}", this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
                                     viewBox="0 0 512 512">
-                                <path fill="white"
+                                <path
                                         d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                             </svg>
                         </div>
-                        <div class="p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                 onclick='deleteTitle("${response.block.id}",this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
                                     viewBox="0 0 448 512">
-                                <path fill="white"
+                                <path
                                         d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                             </svg>
                         </div>
@@ -2458,16 +2293,16 @@
                                 </div>
                             </div>
                             <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                     onclick='editFaq("${data.id}")'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                        <path fill="white" d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                        <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                     </svg>
                                 </div>
-                                <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                     onclick='deleteFAQ(this, "${data.id}")'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                        <path fill="white" d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                        <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                     </svg>
                                 </div>
                             </div>
@@ -2671,17 +2506,17 @@
                         </div>
                     </div>
                     <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                        <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                             onclick='editFaq("${data.id}")'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                <path fill="white"
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                <path
                                     d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z" />
                             </svg>
                         </div>
-                        <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                             onclick='deleteFAQ(this, "${data.id}")'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                <path fill="white"
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                <path
                                     d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
                             </svg>
                         </div>
@@ -3111,10 +2946,10 @@
                             <!-- دکمه ویرایش -->
                             <a
                                 onclick='editSocial("${datas.address.id}", "${datas.socialMedia.id}")'
-                                class="p-1.5 rounded-full bg-zinc-300 cursor-pointer w-full flex justify-center items-center">
+                                class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group">
 
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    class="size-4 fill-zinc-500 hover:fill-green-500"
+                                    class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
                                     viewBox="0 0 512 512">
                                     <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                 </svg>
@@ -3123,10 +2958,10 @@
                             <!-- دکمه حذف -->
                             <a
                                 onclick='deleteMediaList(this, "${datas.address.id}")'
-                                class="p-1.5 rounded-full bg-zinc-300 cursor-pointer w-full flex justify-center items-center">
+                                class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group">
 
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    class="size-4 fill-zinc-500 hover:fill-red-500"
+                                    class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
                                     viewBox="0 0 448 512">
                                     <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                 </svg>
@@ -3397,22 +3232,22 @@
                         ${response.block.title}
                     </h3>
                     <div class="flex flex-row-reverse items-center gap-2">
-                        <div class="p-1.5 rounded-md bg-blue-500 hover:bg-blue-600 cursor-pointer"
+                        <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
                             onclick='addContactusToBlock("${response.block.id}", this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                <path fill="white" d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                <path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
                             </svg>
                         </div>
-                        <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                             onclick='editTitle("${response.block.id}", this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                <path fill="white" d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                             </svg>
                         </div>
-                        <div class="p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                             onclick='deleteTitle("${response.block.id}",this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                <path fill="white" d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                             </svg>
                         </div>
                     </div>
@@ -3439,16 +3274,16 @@
                                 </div>
                             </div>
                             <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                     onclick='editpageContactus("${data.id}")'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                        <path fill="white" d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                        <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                     </svg>
                                 </div>
-                                <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                     onclick='deletePageContactus(this, "${data.id}")'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                        <path fill="white" d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                        <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                     </svg>
                                 </div>
                             </div>
@@ -3522,7 +3357,7 @@
             addContactusForm.classList.add('top-1/2');
             addContactusForm.classList.add('-translate-y-1/2');
             addContactusForm.classList.remove('top-full');
-            addContactusForm.classList.remove('-translate-x-1/2');
+            addContactusForm.classList.remove('');
             addContactusForm.classList.add('w-2/3');
 
             addContactusForm.classList.add('mr-4');
@@ -3591,7 +3426,7 @@
                                     <div class="w-full lg:w-8/9 contactusBox">
                                         <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
                                             <div class="flex flex-row items-center gap-2" onclick='editpageContactus("${data.id}")'>
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-5 rounded-md">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300">
                                                     <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
                                                 </svg>
                                                 <span class="font-bold text-gray-800 viewContactus" data-view-pc-id="${data.id}">${data.key}</span>
@@ -3607,17 +3442,17 @@
                                         </div>
                                     </div>
                                     <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                        <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                             onclick='editpageContactus("${data.id}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
-                                                <path fill="white"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                                <path
                                                     d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z" />
                                             </svg>
                                         </div>
-                                        <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
                                             onclick='deletePageContactus(this, "${data.id}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 448 512">
-                                                <path fill="white"
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                                <path
                                                     d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
                                             </svg>
                                         </div>
@@ -4125,6 +3960,301 @@
 
 
         </script>
+
+
+    {{-- پنجره ویرایش پروفایل؛ خارج از ساختار کارت و در انتهای صفحه --}}
+    <div id="pup_up_edit_profile"
+                         class="fixed inset-0 z-999999 w-full h-dvh
+                        bg-gray-950/50 backdrop-blur-sm
+                        flex items-center justify-center
+                        p-3 sm:p-5
+                        opacity-0 invisible pointer-events-none
+                        transition-all duration-300">
+    
+                        <div class="w-full max-w-md max-h-[calc(100dvh-200px)] overflow-y-auto
+                            bg-white rounded-2xl sm:rounded-3xl
+                            shadow-2xl
+                            flex flex-col
+                            scale-95 transition-transform duration-300"
+                             id="pup_up_edit_profile_box">
+    
+                            <!-- هدر -->
+                            <div class="flex items-center justify-between px-4 sm:px-6 py-4
+                                border-b border-gray-100 shrink-0">
+    
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-gray-800">
+                                        ویرایش صفحه
+                                    </h3>
+                                    <p class="text-xs text-gray-400 mt-1">
+                                        اطلاعات ظاهری صفحه خود را مدیریت کنید
+                                    </p>
+                                </div>
+    
+                                <button
+                                        type="button"
+                                        onclick="pup_up_edit('close')"
+                                        aria-label="بستن"
+                                        class="size-11 rounded-xl bg-gray-50 border border-gray-100
+                                   flex items-center justify-center
+                                   text-gray-500 hover:bg-red-50 hover:text-red-500
+                                   transition-all active:scale-95">
+    
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 384 512"
+                                         class="size-4 fill-current">
+                                        <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                                    </svg>
+                                </button>
+                            </div>
+    
+                            <!-- محتوای قابل اسکرول -->
+                            <div class="p-4 sm:p-6 overflow-y-auto">
+    
+                                <!-- آپلود تصاویر -->
+                                <div class="mb-6">
+                                    <div class="mb-3">
+                                        <h4 class="text-sm font-bold text-gray-800">
+                                            تصاویر صفحه
+                                        </h4>
+                                        <p class="text-xs text-gray-400 mt-1">
+                                            تصاویر کاور و لوگوی کسب‌وکارت را انتخاب کن
+                                        </p>
+                                    </div>
+    
+                                    <div class="grid grid-cols-1 gap-3">
+    
+                                        <div class="p-3 rounded-xl border border-gray-200 bg-gray-50/70">
+                                            <label for="cover_image"
+                                                   class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                        <span class="size-8 rounded-lg bg-pink-100 text-[#eb3153]
+                                                     flex items-center justify-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 512 512"
+                                                 class="size-4 fill-current">
+                                                <path d="M464 64H48C21.5 64 0 85.5 0 112v288c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48zM48 112h416v288H48V112zm64 240l80-96 64 72 48-56 96 112H80l32-32z"/>
+                                            </svg>
+                                        </span>
+                                                عکس کاور صفحه
+                                            </label>
+    
+                                            <input type="file" name="cover_image" id="cover_image"
+                                                   accept="image/*"
+                                                   class="w-full text-xs text-gray-600
+                                                  file:ml-2 file:py-2.5 file:px-3
+                                                  file:rounded-lg file:border-0
+                                                  file:bg-white file:text-gray-700
+                                                  file:font-medium file:shadow-sm
+                                                  hover:file:bg-pink-50
+                                                  cursor-pointer">
+                                        </div>
+    
+                                        <div class="p-3 rounded-xl border border-gray-200 bg-gray-50/70">
+                                            <label for="logo_image"
+                                                   class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                        <span class="size-8 rounded-lg bg-pink-100 text-[#eb3153]
+                                                     flex items-center justify-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 512 512"
+                                                 class="size-4 fill-current">
+                                                <path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm0 96a80 80 0 1 1 0 160 80 80 0 0 1 0-160zm0 352c-70.7 0-133.3-35.5-170.7-89.6C104.4 308.6 175.2 272 256 272s151.6 36.6 170.7 86.4C389.3 412.5 326.7 448 256 448z"/>
+                                            </svg>
+                                        </span>
+                                                لوگوی صفحه
+                                            </label>
+    
+                                            <input type="file" name="logo_image" id="logo_image"
+                                                   accept="image/*"
+                                                   class="w-full text-xs text-gray-600
+                                                  file:ml-2 file:py-2.5 file:px-3
+                                                  file:rounded-lg file:border-0
+                                                  file:bg-white file:text-gray-700
+                                                  file:font-medium file:shadow-sm
+                                                  hover:file:bg-pink-50
+                                                  cursor-pointer">
+                                        </div>
+    
+                                    </div>
+                                </div>
+    
+                                <!-- نام صفحه -->
+                                <div class="mb-5 pt-5 border-t border-gray-100">
+    
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <label for="titleInput"
+                                               class="text-sm font-semibold text-gray-700">
+                                            نام صفحه
+                                        </label>
+    
+                                        <div class="relative group">
+                                            <button type="button"
+                                                    aria-label="راهنمای نام صفحه"
+                                                    class="size-8 flex items-center justify-center rounded-full
+                                                   text-gray-400 hover:bg-pink-50 hover:text-[#eb3153]">
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                     viewBox="0 0 24 24" class="size-4">
+                                                    <circle cx="12" cy="12" r="10"
+                                                            fill="none" stroke="currentColor" stroke-width="1.7"/>
+                                                    <path d="M12 11v5m0-8h.01"
+                                                          stroke="currentColor" stroke-width="2"
+                                                          stroke-linecap="round"/>
+                                                </svg>
+                                            </button>
+    
+                                            <div class="absolute bottom-full right-0 mb-1 w-56 p-3
+                                                bg-gray-800 text-white text-xs leading-6
+                                                rounded-xl opacity-0 invisible
+                                                group-hover:opacity-100 group-hover:visible
+                                                transition-all duration-200 z-50 shadow-lg
+                                                pointer-events-none">
+                                                این نام به‌عنوان عنوان اصلی صفحه نمایش داده می‌شود.
+                                            </div>
+                                        </div>
+                                    </div>
+    
+                                    <div class="flex items-center px-3 py-3.5 rounded-xl
+                                        bg-gray-50 border border-gray-200
+                                        focus-within:bg-white focus-within:border-[#eb3153]
+                                        focus-within:ring-4 focus-within:ring-pink-100
+                                        transition-all">
+                                        <input
+                                                type="text"
+                                                name="title"
+                                                id="titleInput"
+                                                class="w-full outline-none bg-transparent text-sm text-gray-700"
+                                                value="{{ $page->title }}"
+                                                placeholder="مثلاً: فروشگاه شهرپشم">
+                                    </div>
+                                </div>
+    
+                                <!-- عنوان فرعی -->
+                                <div class="mb-2 pt-5 border-t border-gray-100">
+    
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <label for="subTitleInput"
+                                               class="text-sm font-semibold text-gray-700">
+                                            عنوان فرعی صفحه
+                                        </label>
+    
+                                        <div class="relative group">
+                                            <button type="button"
+                                                    aria-label="راهنمای عنوان فرعی"
+                                                    class="size-8 flex items-center justify-center rounded-full
+                                                   text-gray-400 hover:bg-pink-50 hover:text-[#eb3153]">
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                     viewBox="0 0 24 24" class="size-4">
+                                                    <circle cx="12" cy="12" r="10"
+                                                            fill="none" stroke="currentColor" stroke-width="1.7"/>
+                                                    <path d="M12 11v5m0-8h.01"
+                                                          stroke="currentColor" stroke-width="2"
+                                                          stroke-linecap="round"/>
+                                                </svg>
+                                            </button>
+    
+                                            <div class="absolute bottom-full right-0 mb-1 w-56 p-3
+                                                bg-gray-800 text-white text-xs leading-6
+                                                rounded-xl opacity-0 invisible
+                                                group-hover:opacity-100 group-hover:visible
+                                                transition-all duration-200 z-50 shadow-lg
+                                                pointer-events-none">
+                                                این متن به‌عنوان زیرعنوان اصلی صفحه نمایش داده می‌شود.
+                                            </div>
+                                        </div>
+                                    </div>
+    
+                                    <div class="flex items-center px-3 py-3.5 rounded-xl
+                                        bg-gray-50 border border-gray-200
+                                        focus-within:bg-white focus-within:border-[#eb3153]
+                                        focus-within:ring-4 focus-within:ring-pink-100
+                                        transition-all">
+                                        <input
+                                                type="text"
+                                                name="subTitle"
+                                                id="subTitleInput"
+                                                class="w-full outline-none bg-transparent text-sm text-gray-700"
+                                                value="{{ $page->subTitle }}"
+                                                placeholder="مثلاً: توضیح کوتاهی درباره کسب‌وکار شما...">
+                                    </div>
+                                </div>
+    
+                                <input type="hidden" id="page_id" value="{{ $page->id }}">
+    
+                            </div>
+    
+                            <!-- فوتر ثابت -->
+                            <div class="px-4 sm:px-6 py-4 border-t border-gray-100
+                                bg-white shrink-0">
+                                <div class="flex gap-3">
+    
+                                    <button
+                                            type="button"
+                                            onclick="pup_up_edit('close')"
+                                            class="flex-1 min-h-12 rounded-xl border border-gray-200
+                                       text-gray-600 text-sm font-medium
+                                       hover:bg-gray-50 transition-all active:scale-95">
+                                        انصراف
+                                    </button>
+    
+                                    <button
+                                            type="button"
+                                            onclick="saveAllChanges()"
+                                            class="flex-[1.5] min-h-12 rounded-xl
+                                       bg-[#eb3153] text-white text-sm font-bold
+                                       shadow-lg shadow-pink-200
+                                       hover:bg-[#d92347] transition-all
+                                       active:scale-95">
+                                        ثبت تغییرات
+                                    </button>
+    
+                                </div>
+                            </div>
+    
+                        </div>
+                    </div>
+
+    <script>
+                    let pup_up_edit_profile = document.getElementById('pup_up_edit_profile');
+    
+                    function pup_up_edit(view) {
+                        const modalBox = document.getElementById('pup_up_edit_profile_box');
+    
+                        if (view === 'oppen') {
+                            pup_up_edit_profile.classList.remove(
+                                'opacity-0',
+                                'invisible',
+                                'pointer-events-none'
+                            );
+    
+                            modalBox.classList.remove('scale-95');
+                            modalBox.classList.add('scale-100');
+                        }
+    
+                        if (view === 'close') {
+                            pup_up_edit_profile.classList.add(
+                                'opacity-0',
+                                'invisible',
+                                'pointer-events-none'
+                            );
+    
+                            modalBox.classList.remove('scale-100');
+                            modalBox.classList.add('scale-95');
+                        }
+                    }
+    
+                    // بستن پنجره با کلیک روی فضای بیرون
+                    pup_up_edit_profile.addEventListener('click', function(event) {
+                        if (event.target === pup_up_edit_profile) {
+                            pup_up_edit('close');
+                        }
+                    });
+    
+                    // بستن پنجره با کلید Escape
+                    document.addEventListener('keydown', function(event) {
+                        if (event.key === 'Escape') {
+                            pup_up_edit('close');
+                        }
+                    });
+                </script>
     @endisset
     <script src="{{ asset('assets/js/block.js') }}"></script>
 @endsection

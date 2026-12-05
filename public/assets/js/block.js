@@ -1,43 +1,43 @@
 (function () {
     'use strict';
 
-// plus icon
+    // plus icon
     let block = document.getElementById('block')
 
 
-// create link and create socialmedia div
+    // create link and create socialmedia div
     let group = document.getElementById('group')
 
 
-// create socialmedia form
+    // create socialmedia form
     let socialMediaForm = document.getElementById('socialMediaForm')
 
 
-// link form
+    // link form
     let siteLinkForm = document.querySelector('.createSiteLink')
 
-// Faq form
+    // Faq form
     let faqForm = document.querySelector('.createFaq')
 
-// edit socialmedia div
+    // edit socialmedia div
     let editSocialM = document.querySelector('.editsocialMediaForm')
 
-//qrcode
+    //qrcode
     let qrcode = document.getElementById('qrcode_card')
 
-//
+    //
     let groupContactus = document.getElementById('contacts')
 
 
     let contactusInput = document.getElementById('contactusInput')
 
-//contactus
+    //contactus
     let contactusDiv = document.querySelector('.createContactus')
-// description form
+    // description form
     let pdForm = document.querySelector('.createDescription')
-// description form edit
+    // description form edit
     let pdeForm = document.getElementById('pdEditForm')
-//contactus form
+    //contactus form
     let contactusForm = document.querySelector('.createPageContactus')
 
 
@@ -211,9 +211,9 @@
                 </div>
 
                 ${field.hasExtra
-            ? '<div class="w-full flex flex-col gap-3 items-center max-md:flex-col max-md:gap-1" id="parentContactus"></div>'
-            : ''
-        }
+                ? '<div class="w-full flex flex-col gap-3 items-center max-md:flex-col max-md:gap-1" id="parentContactus"></div>'
+                : ''
+            }
 
                 <button
                     type="button"
@@ -244,79 +244,79 @@
         chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
-// function sizeCreate(state){
-//     let size_input = document.getElementById('size_input')
-//     let createPDsize = document.querySelector('#pageDescriptionSize')
-//     if(state=="s-txt"){
-//         size_input.setAttribute('data-size' , 'text-16')
-//         size_input.value = "متن کوچک"
-//         createPDsize.classList.add('invisible')
-//         createPDsize.classList.add('opacity-0')
-//     }
-//     if(state=="m-txt"){
-//         size_input.setAttribute('data-size' , 'text-20')
-//         size_input.value = "متن متوسط"
-//         createPDsize.classList.add('invisible')
-//         createPDsize.classList.add('opacity-0')
-//     }
-//     if(state=="l-txt"){
-//         size_input.setAttribute('data-size' , 'text-24')
-//         size_input.value = "متن بزرگ"
-//         createPDsize.classList.add('invisible')
-//         createPDsize.classList.add('opacity-0')
-//     }
-//     if(state=="s-lable"){
-//         size_input.setAttribute('data-size' , 'font-xs')
-//         size_input.value = "عنوان کوچک"
-//         createPDsize.classList.add('invisible')
-//         createPDsize.classList.add('opacity-0')
-//     }
-//     if(state=="m-lable"){
-//         size_input.setAttribute('data-size' , 'font-semibold')
-//         size_input.value = "عنوان متوسط"
-//         createPDsize.classList.add('invisible')
-//         createPDsize.classList.add('opacity-0')
-//     }
-//     if(state=="l-lable"){
-//         size_input.setAttribute('data-size' , 'font-bold')
-//         size_input.value = "عنوان بزرگ"
-//         createPDsize.classList.add('invisible')
-//         createPDsize.classList.add('opacity-0')
-//     }
-//     pdForm.classList.remove('invisible')
-//     pdForm.classList.remove('opacity-0')
-//     pdForm.classList.remove('top-full')
-//     pdForm.classList.add('top-0')
-//     pdForm.classList.add('-translate-y-1/4')
-// }
+    // function sizeCreate(state){
+    //     let size_input = document.getElementById('size_input')
+    //     let createPDsize = document.querySelector('#pageDescriptionSize')
+    //     if(state=="s-txt"){
+    //         size_input.setAttribute('data-size' , 'text-16')
+    //         size_input.value = "متن کوچک"
+    //         createPDsize.classList.add('invisible')
+    //         createPDsize.classList.add('opacity-0')
+    //     }
+    //     if(state=="m-txt"){
+    //         size_input.setAttribute('data-size' , 'text-20')
+    //         size_input.value = "متن متوسط"
+    //         createPDsize.classList.add('invisible')
+    //         createPDsize.classList.add('opacity-0')
+    //     }
+    //     if(state=="l-txt"){
+    //         size_input.setAttribute('data-size' , 'text-24')
+    //         size_input.value = "متن بزرگ"
+    //         createPDsize.classList.add('invisible')
+    //         createPDsize.classList.add('opacity-0')
+    //     }
+    //     if(state=="s-lable"){
+    //         size_input.setAttribute('data-size' , 'font-xs')
+    //         size_input.value = "عنوان کوچک"
+    //         createPDsize.classList.add('invisible')
+    //         createPDsize.classList.add('opacity-0')
+    //     }
+    //     if(state=="m-lable"){
+    //         size_input.setAttribute('data-size' , 'font-semibold')
+    //         size_input.value = "عنوان متوسط"
+    //         createPDsize.classList.add('invisible')
+    //         createPDsize.classList.add('opacity-0')
+    //     }
+    //     if(state=="l-lable"){
+    //         size_input.setAttribute('data-size' , 'font-bold')
+    //         size_input.value = "عنوان بزرگ"
+    //         createPDsize.classList.add('invisible')
+    //         createPDsize.classList.add('opacity-0')
+    //     }
+    //     pdForm.classList.remove('invisible')
+    //     pdForm.classList.remove('opacity-0')
+    //     pdForm.classList.remove('top-full')
+    //     pdForm.classList.add('top-0')
+    //     pdForm.classList.add('-translate-y-1/4')
+    // }
 
-// function directionCreate(state){
-//     let direction_input = document.getElementById('direction_input')
-//     let createPDdirection = document.querySelector('#pageDescriptionDirection')
-//     if(state=="rtl"){
-//         direction_input.setAttribute('data-direction' , 'text-right')
-//         direction_input.value = "راست چین"
-//         createPDdirection.classList.add('invisible')
-//         createPDdirection.classList.add('opacity-0')
-//     }
-//     if(state=="center"){
-//         direction_input.setAttribute('data-direction' , 'text-center')
-//         direction_input.value = "وسط چین"
-//         createPDdirection.classList.add('invisible')
-//         createPDdirection.classList.add('opacity-0')
-//     }
-//     if(state=="ltr"){
-//         direction_input.setAttribute('data-direction' , 'text-left')
-//         direction_input.value = "چپ چین"
-//         createPDdirection.classList.add('invisible')
-//         createPDdirection.classList.add('opacity-0')
-//     }
-//     pdForm.classList.remove('invisible')
-//     pdForm.classList.remove('opacity-0')
-//     pdForm.classList.remove('top-full')
-//     pdForm.classList.add('top-0')
-//     pdForm.classList.add('-translate-y-1/4')
-// }
+    // function directionCreate(state){
+    //     let direction_input = document.getElementById('direction_input')
+    //     let createPDdirection = document.querySelector('#pageDescriptionDirection')
+    //     if(state=="rtl"){
+    //         direction_input.setAttribute('data-direction' , 'text-right')
+    //         direction_input.value = "راست چین"
+    //         createPDdirection.classList.add('invisible')
+    //         createPDdirection.classList.add('opacity-0')
+    //     }
+    //     if(state=="center"){
+    //         direction_input.setAttribute('data-direction' , 'text-center')
+    //         direction_input.value = "وسط چین"
+    //         createPDdirection.classList.add('invisible')
+    //         createPDdirection.classList.add('opacity-0')
+    //     }
+    //     if(state=="ltr"){
+    //         direction_input.setAttribute('data-direction' , 'text-left')
+    //         direction_input.value = "چپ چین"
+    //         createPDdirection.classList.add('invisible')
+    //         createPDdirection.classList.add('opacity-0')
+    //     }
+    //     pdForm.classList.remove('invisible')
+    //     pdForm.classList.remove('opacity-0')
+    //     pdForm.classList.remove('top-full')
+    //     pdForm.classList.add('top-0')
+    //     pdForm.classList.add('-translate-y-1/4')
+    // }
     function sizeCreate(state) {
         const size_input = document.getElementById('size_input');
         const createPDsize = document.querySelector('#pageDescriptionSize');
@@ -405,7 +405,7 @@
     }
 
 
-// edit page description
+    // edit page description
     let pdEditForm = document.getElementById('pdEditForm')
 
     function addFontSizeEdit() {
@@ -503,9 +503,9 @@
         pdeForm.classList.remove('opacity-0')
     }
 
-// function sizeCreateEdit(state){
-//     ...
-// }
+    // function sizeCreateEdit(state){
+    //     ...
+    // }
 
 
 
