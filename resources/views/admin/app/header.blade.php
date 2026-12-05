@@ -4,7 +4,7 @@
 @endphp
 
 <header dir="rtl"
-    class="sticky top-0 z-[1000] w-full lg:w-[calc(100%-265px)] float-left bg-white/95 backdrop-blur-xl border-b border-slate-100">
+    class="sticky top-0 z-[2147483647] w-full lg:w-[calc(100%-265px)] float-left bg-white/95 backdrop-blur-xl border-b border-slate-100">
 
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
 
@@ -335,10 +335,12 @@
 {{-- پس‌زمینه منو --}}
 
 {{-- Mobile Admin Menu --}}
-<div id="menuBlock" dir="rtl" onclick="if(event.target === this) hamburgerMenu('close')"
-    class="fixed inset-0 z-[9998] invisible opacity-0
-            bg-[#142033]/50 backdrop-blur-sm
-            transition-all duration-300">
+<div id="menuBlock"
+    dir="rtl"
+    onclick="if(event.target === this) hamburgerMenu('close')"
+    class="fixed inset-0 z-[2147483647] invisible opacity-0
+       bg-[#142033]/50 backdrop-blur-sm
+       transition-all duration-300">
 
     <aside id="menuList"
         class="absolute top-0 right-0 h-full w-[88%] max-w-[370px]
@@ -877,41 +879,10 @@
             {{-- Account --}}
             <div class="mt-8 pt-6 border-t border-slate-200">
 
-                <p class="text-[11px] font-bold text-slate-400
-                          px-3 mb-3">
-                    حساب کاربری
-                </p>
-
                 @if (Auth::check())
                     <div class="bg-white rounded-2xl p-2
                                 border border-slate-100">
 
-                        <a href="{{ route('user.profile') }}"
-                            class="flex items-center gap-3 p-3 rounded-xl
-                                  text-sm text-slate-600
-                                  hover:bg-orange-50 hover:text-[#FF9018]
-                                  transition">
-                            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor"
-                                stroke-width="1.8">
-                                <circle cx="12" cy="8" r="4" />
-                                <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-                            </svg>
-                            پروفایل من
-                        </a>
-
-                        <a href="{{ route('user.setting') }}"
-                            class="flex items-center gap-3 p-3 rounded-xl
-                                  text-sm text-slate-600
-                                  hover:bg-orange-50 hover:text-[#FF9018]
-                                  transition">
-                            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor"
-                                stroke-width="1.8">
-                                <circle cx="12" cy="12" r="3" />
-                                <path
-                                    d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.8-.6a8 8 0 0 1-1.5.9l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.5-.9l-1.8.6-1.5-2.6 1.5-1.2a8 8 0 0 1 0-1.8l-1.5-1.2 1.5-2.6 1.8.6a8 8 0 0 1 1.5-.9l.3-1.9h3l.3 1.9a8 8 0 0 1 1.5.9l1.8-.6 1.5 2.6-1.5 1.2a8 8 0 0 1 0 1.8z" />
-                            </svg>
-                            تنظیمات حساب
-                        </a>
 
                         <a href="{{ route('user.logout') }}"
                             class="flex items-center gap-3 p-3 rounded-xl
@@ -950,3 +921,13 @@
 
     </aside>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const menuBlock = document.getElementById('menuBlock');
+
+        if (menuBlock && menuBlock.parentElement !== document.body) {
+            document.body.appendChild(menuBlock);
+        }
+    });
+</script>
