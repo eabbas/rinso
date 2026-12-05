@@ -124,7 +124,7 @@ function loadDatas(datas) {
 
     pages.forEach(data => {
         let a = document.createElement('a')
-        a.href = url+data.user_name
+        a.href = url+data.social_qr_codes.slug
         a.classList = `block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-[#ff9018] hover:shadow-md transition`
         let html = `
             <div class="h-28 relative bg-slate-100">

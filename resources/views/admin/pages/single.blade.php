@@ -1,712 +1,69 @@
 @extends('admin.app.panel')
 
 @section('title')
-رینسو | {{ $page->title }}
+    رینسو | {{ $page->title }}
 @endsection
 @section('content')
-<style>
-    .ellipsis-2 {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    /* =========================================================
-           RINSO — SaaS dashboard visual layer
-           Palette: deep navy + warm orange, inspired by the brand mark
-           ========================================================= */
-    .rinso-page {
-        --rinso-navy: #101d38;
-        --rinso-navy-deep: #091329;
-        --rinso-navy-soft: #e9edf5;
-        --rinso-orange: #ff9418;
-        --rinso-orange-soft: #fff2df;
-        --rinso-ink: #172238;
-        --rinso-muted: #7b8495;
-        --rinso-line: #e8ebf1;
-        --rinso-surface: #ffffff;
-        --rinso-canvas: #f4f6fa;
-        max-width: 1120px;
-        color: var(--rinso-ink);
-        direction: rtl;
-    }
-
-    .rinso-page,
-    .rinso-page * {
-        box-sizing: border-box;
-    }
-
-    .rinso-shell {
-        padding: clamp(16px, 3vw, 30px) !important;
-        /* margin-top: 20px !important; */
-        background: var(--rinso-canvas) !important;
-        border: 1px solid var(--rinso-line);
-        border-radius: 24px !important;
-        box-shadow: 0 18px 55px rgba(16, 29, 56, .07);
-        gap: 22px;
-    }
-
-    .rinso-page h2,
-    .rinso-page h3 {
-        color: var(--rinso-ink);
-        letter-spacing: -.25px;
-    }
-
-    .rinso-page h3 {
-        font-size: 14px !important;
-        font-weight: 800 !important;
-        text-align: right !important;
-        margin: 0 0 12px;
-    }
-
-    /* Top actions */
-    .rinso-shell>.w-full.flex.flex-row.justify-between {
-        padding: 0 0 18px !important;
-        border-bottom: 1px solid var(--rinso-line);
-    }
-
-    .rinso-page [onclick*="qrCard"],
-    .rinso-page a[href*="pages.edit"],
-    .rinso-page a[href*="client.loadPage"] {
-        min-width: 42px;
-        min-height: 42px;
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        color: var(--rinso-navy) !important;
-        background: #fff !important;
-        border: 1px solid var(--rinso-line);
-        border-radius: 13px !important;
-        box-shadow: 0 3px 10px rgba(16, 29, 56, .04);
-        transition: .2s ease;
-    }
-
-    .rinso-page [onclick*="qrCard"]:hover,
-    .rinso-page a[href*="pages.edit"]:hover,
-    .rinso-page a[href*="client.loadPage"]:hover {
-        color: var(--rinso-orange) !important;
-        border-color: rgba(255, 148, 24, .55);
-        transform: translateY(-2px);
-    }
-
-    .rinso-page svg {
-        transition: fill .2s ease, transform .2s ease;
-    }
-
-    /* Main sections */
-    .rinso-page #socialLinks,
-    .rinso-page #siteLinks,
-    .rinso-page #faq,
-    .rinso-page #pc,
-    .rinso-page #pd,
-    .rinso-page>.rinso-shell>.w-full.mt-5.lg\:mt-10 {
-        min-width: 0;
-    }
-
-    .rinso-page #socialLinks>div,
-    .rinso-page #siteLinks>div,
-    .rinso-page #faq>div,
-    .rinso-page #pc>div,
-    .rinso-page #pd>div {
-        padding: 17px !important;
-        margin: 0 0 12px;
-        background: var(--rinso-surface);
-        border: 1px solid var(--rinso-line);
-        border-radius: 18px;
-        box-shadow: 0 5px 18px rgba(16, 29, 56, .035);
-        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
-    }
-
-    .rinso-page #socialLinks>div:hover,
-    .rinso-page #siteLinks>div:hover,
-    .rinso-page #faq>div:hover,
-    .rinso-page #pc>div:hover {
-        border-color: #d8deea;
-        box-shadow: 0 10px 25px rgba(16, 29, 56, .07);
-    }
-
-    .rinso-page #socialLinks .editSocial,
-    .rinso-page #siteLinks .editLink {
-        min-height: 54px;
-        padding: 12px 18px !important;
-        border: 1px solid var(--rinso-line) !important;
-        border-radius: 14px !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
-    }
-
-    .rinso-page #socialLinks .editSocial span,
-    .rinso-page #siteLinks .editLink span {
-        font-size: 13px;
-        font-weight: 750 !important;
-    }
-
-    .rinso-page #siteLinks .editLink {
-        background: #f7f8fb !important;
-    }
-
-    .rinso-page #socialLinks .editSocial:hover,
-    .rinso-page #siteLinks .editLink:hover {
-        transform: translateY(-2px);
-        border-color: rgba(255, 148, 24, .65) !important;
-    }
-
-    /* Small edit / delete actions */
-    .rinso-page [onclick*="editSocial"],
-    .rinso-page [onclick*="deleteMediaList"],
-    .rinso-page [onclick*="editLink"],
-    .rinso-page [onclick*="deleteLinkList"],
-    .rinso-page [onclick*="editTitle"],
-    .rinso-page [onclick*="deleteTitle"],
-    .rinso-page [onclick*="addQuestionToBlock"] {
-        transition: transform .18s ease, filter .18s ease;
-    }
-
-    .rinso-page [onclick*="editSocial"]:hover,
-    .rinso-page [onclick*="deleteMediaList"]:hover,
-    .rinso-page [onclick*="editLink"]:hover,
-    .rinso-page [onclick*="deleteLinkList"]:hover,
-    .rinso-page [onclick*="editTitle"]:hover,
-    .rinso-page [onclick*="deleteTitle"]:hover,
-    .rinso-page [onclick*="addQuestionToBlock"]:hover {
-        transform: translateY(-2px);
-        filter: brightness(.96);
-    }
-
-    .rinso-page .bg-green-500 {
-        background-color: var(--rinso-navy) !important;
-    }
-
-    .rinso-page .hover\:bg-green-600:hover {
-        background-color: var(--rinso-navy-deep) !important;
-    }
-
-    .rinso-page .bg-blue-500,
-    .rinso-page .bg-\[\#03A9F4\] {
-        background-color: var(--rinso-orange) !important;
-    }
-
-    .rinso-page .hover\:bg-blue-600:hover,
-    .rinso-page .hover\:bg-blue-700:hover {
-        background-color: #e98208 !important;
-    }
-
-    /* FAQ and contact cards */
-    .rinso-page .faqBox,
-    .rinso-page .contactusBox {
-        min-width: 0;
-    }
-
-    .rinso-page .faqBox>div:first-child,
-    .rinso-page .contactusBox>div:first-child {
-        border: 1px solid #e8eaf0 !important;
-        border-radius: 14px !important;
-        background: #f8f9fc !important;
-        padding: 13px 16px !important;
-    }
-
-    .rinso-page .faqBox .bg-fuchsia-100,
-    .rinso-page .contactusBox .bg-fuchsia-100,
-    .rinso-page .faqBox .bg-fuchsia-100 *,
-    .rinso-page .contactusBox .bg-fuchsia-100 * {
-        background-color: #f8f9fc;
-    }
-
-    .rinso-page .faqBox .max-h-0,
-    .rinso-page .contactusBox .max-h-0 {
-        border-radius: 0 0 14px 14px;
-    }
-
-    /* Floating add button */
-    .rinso-page [onclick="addBlock('open')"] {
-        width: 58px;
-        height: 58px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(145deg, var(--rinso-orange), #f58200) !important;
-        border: 4px solid #fff;
-        box-shadow: 0 10px 28px rgba(255, 148, 24, .35);
-        transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .rinso-page [onclick="addBlock('open')"]:hover {
-        transform: translateY(-4px) rotate(90deg);
-        box-shadow: 0 14px 32px rgba(255, 148, 24, .42);
-    }
-
-    /* Dialogs, drawers and forms */
-    .rinso-page #block,
-    .rinso-page #qrcode_card {
-        backdrop-filter: blur(7px);
-        background: rgba(9, 19, 41, .62) !important;
-    }
-
-    .rinso-page #group,
-    .rinso-page .form,
-    .rinso-page #socialMediaForm,
-    .rinso-page #siteLinkForm,
-    .rinso-page #FaqForm {
-        border: 1px solid rgba(232, 235, 241, .9);
-        border-radius: 22px !important;
-        box-shadow: 0 24px 80px rgba(5, 13, 30, .22);
-        overflow: hidden;
-    }
-
-    .rinso-page #group {
-        background: #fff !important;
-    }
-
-    .rinso-page #group>div {
-        min-height: 58px;
-        border-color: var(--rinso-line) !important;
-        transition: background .2s ease;
-    }
-
-    .rinso-page #group>div:hover {
-        background: var(--rinso-orange-soft);
-    }
-
-    .rinso-page .form {
-        background: #fff !important;
-        padding: 22px !important;
-    }
-
-    .rinso-page .form h2,
-    .rinso-page .form h3 {
-        color: var(--rinso-navy) !important;
-        font-size: 16px !important;
-        font-weight: 800 !important;
-    }
-
-    .rinso-page .form input:not([type="checkbox"]):not([type="radio"]),
-    .rinso-page .form textarea,
-    .rinso-page .form select,
-    .rinso-page #group input,
-    .rinso-page #group textarea,
-    .rinso-page #group select {
-        width: 100%;
-        min-height: 46px;
-        padding: 11px 14px !important;
-        color: var(--rinso-ink) !important;
-        background: #f7f8fb !important;
-        border: 1px solid #e5e8ef !important;
-        border-radius: 12px !important;
-        outline: none !important;
-        transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-
-    .rinso-page .form input:focus,
-    .rinso-page .form textarea:focus,
-    .rinso-page .form select:focus {
-        background: #fff !important;
-        border-color: var(--rinso-orange) !important;
-        box-shadow: 0 0 0 4px rgba(255, 148, 24, .13) !important;
-    }
-
-    .rinso-page .form button,
-    .rinso-page .form input[type="submit"],
-    .rinso-page #group button {
-        min-height: 44px;
-        padding: 10px 22px !important;
-        color: #fff !important;
-        background: var(--rinso-navy) !important;
-        border: 0 !important;
-        border-radius: 12px !important;
-        font-weight: 750;
-        cursor: pointer;
-        transition: transform .2s ease, background .2s ease;
-    }
-
-    .rinso-page .form button:hover,
-    .rinso-page .form input[type="submit"]:hover,
-    .rinso-page #group button:hover {
-        background: var(--rinso-navy-deep) !important;
-        transform: translateY(-1px);
-    }
-
-    .rinso-page .form button.bg-\[\#eb3153\],
-    .rinso-page .form .bg-\[\#eb3153\] {
-        background: var(--rinso-orange) !important;
-    }
-
-    .rinso-page #qrcode_card>div>div {
-        padding: 22px !important;
-        border-radius: 22px !important;
-        box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
-    }
-
-    /* Product editor and rich content blocks */
-    .rinso-page #introProductEdit,
-    .rinso-page #siteLinkForm,
-    .rinso-page #FaqForm {
-        background: #fff !important;
-    }
-
-    .rinso-page .rounded-2xl.p-3,
-    .rinso-page .bg-white.rounded-2xl {
-        border: 1px solid var(--rinso-line);
-        border-radius: 16px !important;
-    }
-
-    .rinso-page .text-red-500 {
-        color: #d94848 !important;
-    }
-
-    /* Scrollbars */
-    .rinso-page *::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-    }
-
-    .rinso-page *::-webkit-scrollbar-thumb {
-        background: #cbd1dc;
-        border-radius: 20px;
-    }
-
-    .rinso-page *::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    /* Responsive polish */
-    @media (max-width: 1023px) {
-        .rinso-page {
-            width: 100% !important;
-        }
-
-        .rinso-shell {
-            /* margin-top: 10px !important; */
-            padding: 14px !important;
-            border-radius: 18px !important;
-        }
-
-        .rinso-page #socialLinks>div,
-        .rinso-page #siteLinks>div,
-        .rinso-page #faq>div,
-        .rinso-page #pc>div,
-        .rinso-page #pd>div {
-            padding: 13px !important;
-            border-radius: 15px;
-        }
-
-        .rinso-page [onclick="addBlock('open')"] {
-            width: 54px;
-            height: 54px;
-            bottom: 22px !important;
-            right: 18px !important;
-        }
-
-        .rinso-page .form {
-            max-height: calc(100dvh - 28px);
-            overflow-y: auto;
-            padding: 16px !important;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-        .rinso-page *,
-        .rinso-page *::before,
-        .rinso-page *::after {
-            scroll-behavior: auto !important;
-            transition-duration: .01ms !important;
-            animation-duration: .01ms !important;
-        }
-    }
-
-    /* RINSO — Unified action buttons */
-
-    .rinso-page .rinso-action-btn {
-        width: 42px !important;
-        min-width: 42px !important;
-        height: 42px !important;
-        min-height: 42px !important;
-        padding: 0 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex: 0 0 42px !important;
-        border: 1px solid transparent !important;
-        border-radius: 13px !important;
-        cursor: pointer !important;
-        transition: .2s ease !important;
-        box-shadow: 0 3px 10px rgba(16, 29, 56, .08) !important;
-    }
-
-    .rinso-page .rinso-action-btn svg {
-        width: 17px !important;
-        height: 17px !important;
-        fill: currentColor !important;
-    }
-
-    .rinso-page .rinso-action-edit {
-        color: white !important;
-        background: #142342 !important;
-    }
-
-    .rinso-page .rinso-action-edit:hover {
-        color: #142342 !important;
-        background: #ffad43 !important;
-        transform: translateY(-2px);
-    }
-
-    .rinso-page .rinso-action-delete {
-        color: #c24135 !important;
-        background: #fff0ee !important;
-        border-color: #ffded9 !important;
-    }
-
-    .rinso-page .rinso-action-delete:hover {
-        color: white !important;
-        background: #d94b40 !important;
-        transform: translateY(-2px);
-    }
-
-    /* Modal design */
-
-    .rinso-page .form {
-        border: 1px solid #e8ebf1 !important;
-        box-shadow: 0 24px 80px rgba(9, 19, 41, .24) !important;
-        overflow: visible !important;
-    }
-
-    /* Close buttons */
-
-    .rinso-page .form>svg[onclick*="closeForm"],
-    .rinso-page .form>[onclick*="closeForm"] {
-        position: absolute !important;
-        top: 14px !important;
-        left: 14px !important;
-        right: auto !important;
-        z-index: 100 !important;
-        width: 38px !important;
-        height: 38px !important;
-        min-width: 38px !important;
-        min-height: 38px !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        padding: 10px !important;
-        color: #142342 !important;
-        fill: #142342 !important;
-        background: #f1f3f7 !important;
-        border: 1px solid #e1e5ed !important;
-        border-radius: 12px !important;
-        cursor: pointer !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        box-shadow: 0 3px 12px rgba(16, 29, 56, .10) !important;
-    }
-
-    .rinso-page .form>svg[onclick*="closeForm"] path {
-        fill: currentColor !important;
-    }
-
-    .rinso-page .form>svg[onclick*="closeForm"]:hover,
-    .rinso-page .form>[onclick*="closeForm"]:hover {
-        color: white !important;
-        fill: white !important;
-        background: #d94b40 !important;
-        transform: rotate(90deg);
-    }
-
-    @media(max-width:640px) {
-
-        .rinso-page .form>svg[onclick*="closeForm"],
-        .rinso-page .form>[onclick*="closeForm"] {
-            top: -14px !important;
-            right: 10px !important;
-            width: 36px !important;
-            height: 36px !important;
-        }
-    }
-
-
-
-    /* =========================================================
-           RINSO — compact and consistent item actions
-           Shared by social links and website links (RTL)
-           ========================================================= */
-    .rinso-page #socialLinks>div>.relative,
-    .rinso-page #siteLinks>div>.mt-3.relative {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 10px !important;
-        min-width: 0;
-    }
-
-    .rinso-page #socialLinks .editSocial,
-    .rinso-page #siteLinks .editLink {
-        flex: 1 1 auto !important;
-        width: auto !important;
-        min-width: 0;
-        min-height: 42px !important;
-        padding: 10px 14px !important;
-        border-radius: 12px !important;
-        justify-content: center !important;
-        box-shadow: none !important;
-    }
-
-    .rinso-page #socialLinks .absolute.-top-2.left-0,
-    .rinso-page #siteLinks .w-full.lg\:w-1\/9 {
-        position: static !important;
-        inset: auto !important;
-        width: auto !important;
-        min-width: max-content;
-        flex: 0 0 auto !important;
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 6px !important;
-        margin: 0 !important;
-    }
-
-    .rinso-page #socialLinks .absolute.-top-2.left-0>a,
-    .rinso-page #siteLinks .w-full.lg\:w-1\/9>div {
-        width: 32px !important;
-        min-width: 32px !important;
-        height: 32px !important;
-        min-height: 32px !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex: 0 0 32px !important;
-        border: 1px solid #e7eaf0 !important;
-        border-radius: 9px !important;
-        background: #f5f6f9 !important;
-        box-shadow: none !important;
-        cursor: pointer;
-        transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
-    }
-
-    .rinso-page #socialLinks .absolute.-top-2.left-0>a:first-child,
-    .rinso-page #siteLinks .w-full.lg\:w-1\/9>div:first-child {
-        color: var(--rinso-navy) !important;
-    }
-
-    .rinso-page #socialLinks .absolute.-top-2.left-0>a:last-child,
-    .rinso-page #siteLinks .w-full.lg\:w-1\/9>div:last-child {
-        color: #c2413b !important;
-    }
-
-    .rinso-page #socialLinks .absolute.-top-2.left-0>a:hover,
-    .rinso-page #siteLinks .w-full.lg\:w-1\/9>div:hover {
-        background: var(--rinso-orange-soft) !important;
-        border-color: rgba(255, 148, 24, .55) !important;
-        transform: translateY(-1px);
-    }
-
-    .rinso-page #socialLinks .absolute.-top-2.left-0 svg,
-    .rinso-page #siteLinks .w-full.lg\:w-1\/9 svg {
-        width: 14px !important;
-        height: 14px !important;
-        fill: currentColor !important;
-    }
-
-    @media (max-width: 640px) {
-
-        .rinso-page #socialLinks>div>.relative,
-        .rinso-page #siteLinks>div>.mt-3.relative {
-            gap: 8px !important;
-        }
-
-        .rinso-page #socialLinks .editSocial,
-        .rinso-page #siteLinks .editLink {
-            min-height: 40px !important;
-            padding: 8px 10px !important;
-        }
-
-        .rinso-page #socialLinks .absolute.-top-2.left-0>a,
-        .rinso-page #siteLinks .w-full.lg\:w-1\/9>div {
-            width: 30px !important;
-            min-width: 30px !important;
-            height: 30px !important;
-            min-height: 30px !important;
-            flex-basis: 30px !important;
-        }
-    }
-</style>
-<div class="rinso-page w-full lg:w-2/3 mx-auto relative">
-    <div class="rinso-shell w-full p-5 bg-white flex flex-col pb-40 relative rounded-lg">
-        <div class="w-full flex flex-row justify-end items-center gap-3 pb-5">
-           
-           
-            <div>
-                <a href="{{ route('client.loadPage', [$page->social_qr_codes->slug]) }}" class="group inline-flex items-center justify-center p-2 rounded-md bg-gray-200 cursor-pointer transition-all duration-700 ease-in-out hover:bg-gray-300 active:bg-gray-400 active:rounded-full active:scale-95">
-
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                        class="size-4 transition-transform duration-700 ease-in-out
-                                group-active:scale-95 group-active:-translate-y-0.5"
-                        viewBox="0 0 576 512">
-
-                        <path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z" />
-                    </svg>
-                </a>
-
-            </div>
-             <div>
-                {{-- page qr code --}}
-                <div class="w-full h-dvh fixed top-0 right-0 z-999 bg-black/50 invisible opacity-0 transition-all duration-300"
-                    id="qrcode_card">
-                    <div
-                        class="relative w-full lg:w-[calc(100%-265px)] h-full float-end flex items-center justify-center">
-                        @if (isset($page->social_qr_codes->qr_path))
-                        <div class="w-2/3 lg:w-1/4 mx-auto bg-white rounded-lg p-5 relative">
-                            <div class="absolute -top-3 -right-3 bg-white rounded-full p-2 cursor-pointer"
-                                onclick="qrCard('close')">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                    <path
-                                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
-                                </svg>
-                            </div>
-                            <img src="{{ asset('storage/' . $page->social_qr_codes->qr_path) }}" class="w-full"
-                                alt="">
-                            <div class="lg:w-full mx-auto bg-gray-300 rounded-lg p-2 mt-2 flex items-center justify-center cursor-pointer"
-                                onclick='copyText({{ $page->id }} , "{{ $page->social_qr_codes->page_path }}")'>
-                                کپی لینک
-                            </div>
+    <div class="w-full max-w-[1120px] mx-auto relative text-[#172238] [direction:rtl] [&_h2]:text-[#172238] [&_h3]:text-[#172238] [&_h3]:text-sm [&_h3]:font-extrabold [&_h3]:text-right [&_h3]:mb-3 [&_.rinso-action-btn]:inline-flex [&_.rinso-action-btn]:items-center [&_.rinso-action-btn]:justify-center [&_.rinso-action-btn]:size-11 [&_.rinso-action-btn]:min-w-11 [&_.rinso-action-btn]:rounded-xl [&_.rinso-action-btn]:p-0 [&_.rinso-action-btn]:cursor-pointer [&_.rinso-action-btn_svg]:size-[17px] [&_.rinso-action-edit]:bg-[#101d38] [&_.rinso-action-edit]:text-white [&_.rinso-action-delete]:bg-[#fff0ee] [&_.rinso-action-delete]:text-[#bd3d36] [&_.rinso-action-delete]:border [&_.rinso-action-delete]:border-[#ffded9] [&_.faqBox]:w-full [&_.faqBox]:min-w-0 [&_.contactusBox]:w-full [&_.contactusBox]:min-w-0 [&_.faqBox>div:first-child]:rounded-[13px] [&_.faqBox>div:first-child]:border [&_.faqBox>div:first-child]:border-[#e8ebf1] [&_.faqBox>div:first-child]:bg-[#f8f9fc] [&_.faqBox>div:first-child]:px-3.5 [&_.faqBox>div:first-child]:py-3 [&_.contactusBox>div:first-child]:rounded-[13px] [&_.contactusBox>div:first-child]:border [&_.contactusBox>div:first-child]:border-[#e8ebf1] [&_.contactusBox>div:first-child]:bg-[#f8f9fc] [&_.contactusBox>div:first-child]:px-3.5 [&_.contactusBox>div:first-child]:py-3 [&_.form]:max-w-full [&_.form]:overflow-x-hidden [&_.form]:overflow-y-auto [&_.form]:overscroll-contain [&_.form]:rounded-[18px] [&_.form]:border [&_.form]:border-[#e8ebf1] [&_.form]:bg-white [&_.form]:p-5 [&_.form]:shadow-[0_20px_60px_#09132930] [&_.form]:max-h-[calc(100dvh-200px)] [&_.form_h2]:text-[#101d38] [&_.form_h2]:text-base [&_.form_h2]:font-extrabold [&_.form_h3]:text-[#101d38] [&_.form_h3]:text-base [&_.form_h3]:font-extrabold [&_.form_button]:min-h-11 [&_.form_button]:rounded-[11px] [&_.form_button]:bg-[#101d38] [&_.form_button]:px-[18px] [&_.form_button]:py-2.5 [&_.form_button]:font-bold [&_.form_button]:text-white [&_.form_button:hover]:bg-[#091329] [&_#group_button]:min-h-11 [&_#group_button]:rounded-[11px] [&_#group_button]:bg-[#101d38] [&_#group_button]:px-[18px] [&_#group_button]:py-2.5 [&_#group_button]:font-bold [&_#group_button]:text-white [&_#group]:max-w-full [&_#group]:overflow-x-hidden [&_#group]:rounded-[18px] [&_#group]:border [&_#group]:border-[#e8ebf1] [&_#group]:bg-white [&_#group]:shadow-[0_20px_60px_#09132930] [&_#group>div]:min-h-[54px] [&_#group>div]:border-[#e8ebf1] [&_#block]:z-[10000] [&_#block]:overflow-y-auto [&_#block]:overscroll-contain [&_#block]:bg-[#091329a8] [&_#block]:p-3 [&_#block]:backdrop-blur-md [&_#qrcode_card]:z-[10000] [&_#qrcode_card]:overflow-y-auto [&_#qrcode_card]:overscroll-contain [&_#qrcode_card]:bg-[#091329a8] [&_#qrcode_card]:p-3 [&_#qrcode_card]:backdrop-blur-md [&_#block>div]:min-h-full [&_#block>div]:items-center [&_#qrcode_card>div]:min-h-full [&_#qrcode_card>div]:items-center [&_#qrcode_card>div>div]:w-full [&_#qrcode_card>div>div]:max-w-[360px] [&_#qrcode_card>div>div]:rounded-[18px] [&_#qrcode_card>div>div]:p-[18px] [&_#qrcode_card>div>div]:shadow-[0_20px_60px_#0003] [&_button]:touch-manipulation [&_a]:touch-manipulation [&_[onclick]]:touch-manipulation [&_button:focus-visible]:outline [&_button:focus-visible]:outline-[3px] [&_button:focus-visible]:outline-[#ff941866] [&_button:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline [&_a:focus-visible]:outline-[3px] [&_a:focus-visible]:outline-[#ff941866] [&_a:focus-visible]:outline-offset-2 max-lg:w-full max-lg:[&_.form]:p-4 max-lg:[&_.rinso-shell]:mt-2.5 max-lg:[&_.rinso-shell]:rounded-[17px] max-lg:[&_.rinso-shell]:gap-5 max-lg:[&_.rinso-shell]:p-5 max-lg:[&_.form]:max-h-[calc(100dvh-200px)] max-lg:[&_#group]:w-full max-lg:[&_#group]:max-h-[calc(100dvh-200px)] max-lg:[&_#group]:overflow-y-auto max-lg:[&_#block>div]:w-full max-lg:[&_#block>div]:float-none max-lg:[&_#block>div]:justify-center max-lg:[&_#qrcode_card>div]:w-full max-lg:[&_#qrcode_card>div]:float-none max-lg:[&_#qrcode_card>div]:justify-center max-[640px]:[&_.rinso-shell]:gap-3.5 max-[640px]:[&_.rinso-shell]:p-[11px] max-[640px]:[&_.rinso-shell>.w-full.flex.flex-row.justify-between]:flex-wrap max-[640px]:[&_.rinso-shell>.w-full.flex.flex-row.justify-between]:items-center max-[640px]:[&_.form]:w-[calc(100vw-20px)] max-[640px]:[&_.form]:max-w-[560px] max-[640px]:[&_.form]:max-h-[calc(100dvh-20px)] max-[640px]:[&_.form]:rounded-[15px] max-[640px]:[&_.form]:p-3.5 max-[640px]:[&_#group]:w-full max-[640px]:[&_#qrcode_card>div>div]:max-w-[340px] max-[640px]:[&_#pup_up_edit_profile_box]:max-h-[calc(100dvh-200px)] [motion-reduce_*]:transition-none">
+        <div class="rinso-shell w-full mt-4 sm:mt-5 p-3 sm:p-5 bg-[#f4f6fa] flex flex-col gap-5 pb-40 rounded-[22px] border border-[#e8ebf1] shadow-[0_14px_40px_#101d3810]">
+            <div class="w-full flex flex-row justify-between items-center gap-3 pb-5">
+                <div>
+                    {{-- page qr code --}}
+                    <div class="w-full h-dvh fixed top-0 right-0 z-999 bg-black/50 invisible opacity-0 transition-all duration-300"
+                         id="qrcode_card">
+                        <div
+                                class=" w-full lg:w-[calc(100%-265px)] h-full float-end flex items-center justify-center">
+                            @if (isset($page->social_qr_codes->qr_path))
+                                <div class="w-2/3 lg:w-1/4 mx-auto bg-white rounded-lg p-5 relative">
+                                    <div class="absolute -top-3 -right-3 bg-white rounded-full p-2 cursor-pointer"
+                                         onclick="qrCard('close')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                                            <path
+                                                    d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                                        </svg>
+                                    </div>
+                                    <img src="{{ asset('storage/' . $page->social_qr_codes->qr_path) }}" class="w-full"
+                                         alt="">
+                                    <div class="lg:w-full mx-auto bg-gray-300 rounded-lg p-2 mt-2 flex items-center justify-center cursor-pointer"
+                                         onclick='copyText({{ $page->id }} , "{{ $page->social_qr_codes->page_path }}")'>
+                                        کپی لینک
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                         @endif
                     </div>
                 </div>
-                {{-- page qr code end --}}
-                <div class="inline-block p-2 rounded-md bg-gray-200 cursor-pointer" onclick="qrCard('open')">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4" id="Layer_1" data-name="Layer 1"
-                        viewBox="0 0 24 24">
-                        <path
-                            d="m4,11h7v-7h-7v7Zm2-5h3v3h-3v-3Zm14-2h-7v7h7v-7Zm-2,5h-3v-3h3v3Zm-14,11h7v-7h-7v7Zm2-5h3v3h-3v-3Zm-3,7h4v2H3c-1.654,0-3-1.346-3-3v-4h2v4c0,.551.449,1,1,1Zm19-5h2v4c0,1.654-1.346,3-3,3h-4v-2h4c.551,0,1-.449,1-1v-4Zm2-14v4h-2V3c0-.551-.449-1-1-1h-4V0h4c1.654,0,3,1.346,3,3ZM2,7H0V3C0,1.346,1.346,0,3,0h4v2H3c-.551,0-1,.449-1,1v4Zm11,10h3v3h-3v-3Zm4-1v-3h3v3h-3Zm-4-3h3v3h-3v-3Z" />
-                    </svg>
-                </div>
-            </div>
-             <div>
-                <a href="{{ route('pages.edit', [$page]) }}"
-                    class="group inline-flex items-center justify-center p-2 rounded-md bg-gray-200 cursor-pointer
+                <div>
+                    <a href="{{ route('pages.edit', [$page]) }}"
+                       class="group inline-flex items-center justify-center p-2 rounded-md bg-gray-200 cursor-pointer
                             transition-all duration-300 ease-in-out
                             active:bg-gray-400 active:rounded-full active:scale-90">
 
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                        class="size-4 transition-transform duration-500 ease-in-out
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="size-4 transition-transform duration-500 ease-in-out
                                 group-active:scale-90"
-                        viewBox="0 0 512 512">
-                        <path
-                            d="M256 0c17 0 33.6 1.7 49.8 4.8c7.9 1.5 21.8 6.1 29.4 20.1c2 3.7 3.6 7.6 4.6 11.8l9.3 38.5C350.5 81 360.3 86.7 366 85l38-11.2c4-1.2 8.1-1.8 12.2-1.9c16.1-.5 27 9.4 32.3 15.4c22.1 25.1 39.1 54.6 49.9 86.3c2.6 7.6 5.6 21.8-2.7 35.4c-2.2 3.6-4.9 7-8 10L459 246.3c-4.2 4-4.2 15.5 0 19.5l28.7 27.3c3.1 3 5.8 6.4 8 10c8.2 13.6 5.2 27.8 2.7 35.4c-10.8 31.7-27.8 61.1-49.9 86.3c-5.3 6-16.3 15.9-32.3 15.4c-4.1-.1-8.2-.8-12.2-1.9L366 427c-5.7-1.7-15.5 4-16.9 9.8l-9.3 38.5c-1 4.2-2.6 8.2-4.6 11.8c-7.7 14-21.6 18.5-29.4 20.1C289.6 510.3 273 512 256 512s-33.6-1.7-49.8-4.8c-7.9-1.5-21.8-6.1-29.4-20.1c-2-3.7-3.6-7.6-4.6-11.8l-9.3-38.5c-1.4-5.8-11.2-11.5-16.9-9.8l-38 11.2c-4 1.2-8.1 1.8-12.2 1.9c-16.1 .5-27-9.4-32.3-15.4c-22-25.1-39.1-54.6-49.9-86.3c-2.6-7.6-5.6-21.8 2.7-35.4c2.2-3.6 4.9-7 8-10L53 265.7c4.2-4 4.2-15.5 0-19.5L24.2 218.9c-3.1-3-5.8-6.4-8-10C8 195.3 11 181.1 13.6 173.6c10.8-31.7 27.8-61.1 49.9-86.3c5.3-6 16.3-15.9 32.3-15.4c4.1 .1 8.2 .8 12.2 1.9L146 85c5.7 1.7 15.5-4 16.9-9.8l9.3-38.5c1-4.2 2.6-8.2 4.6-11.8c7.7-14 21.6-18.5 29.4-20.1C222.4 1.7 239 0 256 0zM218.1 51.4l-8.5 35.1c-7.8 32.3-45.3 53.9-77.2 44.6L97.9 120.9c-16.5 19.3-29.5 41.7-38 65.7l26.2 24.9c24 22.8 24 66.2 0 89L59.9 325.4c8.5 24 21.5 46.4 38 65.7l34.6-10.2c31.8-9.4 69.4 12.3 77.2 44.6l8.5 35.1c24.6 4.5 51.3 4.5 75.9 0l8.5-35.1c7.8-32.3 45.3-53.9 77.2-44.6l34.6 10.2c16.5-19.3 29.5-41.7 38-65.7l-26.2-24.9c-24-22.8-24-66.2 0-89l26.2-24.9c-8.5-24-21.5-46.4-38-65.7l-34.6-10.2c-31.8-9.4-69.4-12.3-77.2-44.6l-8.5-35.1c-24.6-4.5-51.3-4.5-75.9 0zM208 256a48 48 0 1 0 96 0 48 48 0 1 0 -96 0zm48 96a96 96 0 1 1 0-192 96 96 0 0 1 0 192z" />
-                    </svg>
-                </a>
-            </div>
-        </div>
-        <div class="p-3 lg:p-5 rounded-full bg-black !bottom-21 right-3 lg:-right-10 fixed lg:absolute cursor-pointer z-444"
-            onclick="addBlock('open')">
-            <svg xmlns="http://www.w3.org/2000/svg" class="size-6 lg:size-10" viewBox="0 0 448 512">
-                <path fill="white"
-                    d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z" />
-            </svg>
-        </div>
-        @include('admin.pages.editInfo')
-        <div class="w-full mt-5 lg:mt-10 flex flex-col gap-3">
+                             viewBox="0 0 512 512">
+                            <path
+                                    d="M256 0c17 0 33.6 1.7 49.8 4.8c7.9 1.5 21.8 6.1 29.4 20.1c2 3.7 3.6 7.6 4.6 11.8l9.3 38.5C350.5 81 360.3 86.7 366 85l38-11.2c4-1.2 8.1-1.8 12.2-1.9c16.1-.5 27 9.4 32.3 15.4c22.1 25.1 39.1 54.6 49.9 86.3c2.6 7.6 5.6 21.8-2.7 35.4c-2.2 3.6-4.9 7-8 10L459 246.3c-4.2 4-4.2 15.5 0 19.5l28.7 27.3c3.1 3 5.8 6.4 8 10c8.2 13.6 5.2 27.8 2.7 35.4c-10.8 31.7-27.8 61.1-49.9 86.3c-5.3 6-16.3 15.9-32.3 15.4c-4.1-.1-8.2-.8-12.2-1.9L366 427c-5.7-1.7-15.5 4-16.9 9.8l-9.3 38.5c-1 4.2-2.6 8.2-4.6 11.8c-7.7 14-21.6 18.5-29.4 20.1C289.6 510.3 273 512 256 512s-33.6-1.7-49.8-4.8c-7.9-1.5-21.8-6.1-29.4-20.1c-2-3.7-3.6-7.6-4.6-11.8l-9.3-38.5c-1.4-5.8-11.2-11.5-16.9-9.8l-38 11.2c-4 1.2-8.1 1.8-12.2 1.9c-16.1 .5-27-9.4-32.3-15.4c-22-25.1-39.1-54.6-49.9-86.3c-2.6-7.6-5.6-21.8 2.7-35.4c2.2-3.6 4.9-7 8-10L53 265.7c4.2-4 4.2-15.5 0-19.5L24.2 218.9c-3.1-3-5.8-6.4-8-10C8 195.3 11 181.1 13.6 173.6c10.8-31.7 27.8-61.1 49.9-86.3c5.3-6 16.3-15.9 32.3-15.4c4.1 .1 8.2 .8 12.2 1.9L146 85c5.7 1.7 15.5-4 16.9-9.8l9.3-38.5c1-4.2 2.6-8.2 4.6-11.8c7.7-14 21.6-18.5 29.4-20.1C222.4 1.7 239 0 256 0zM218.1 51.4l-8.5 35.1c-7.8 32.3-45.3 53.9-77.2 44.6L97.9 120.9c-16.5 19.3-29.5 41.7-38 65.7l26.2 24.9c24 22.8 24 66.2 0 89L59.9 325.4c8.5 24 21.5 46.4 38 65.7l34.6-10.2c31.8-9.4 69.4 12.3 77.2 44.6l8.5 35.1c24.6 4.5 51.3 4.5 75.9 0l8.5-35.1c7.8-32.3 45.3-53.9 77.2-44.6l34.6 10.2c16.5-19.3 29.5-41.7 38-65.7l-26.2-24.9c-24-22.8-24-66.2 0-89l26.2-24.9c-8.5-24-21.5-46.4-38-65.7l-34.6-10.2c-31.8-9.4-69.4-12.3-77.2-44.6l-8.5-35.1c-24.6-4.5-51.3-4.5-75.9 0zM208 256a48 48 0 1 0 96 0 48 48 0 1 0 -96 0zm48 96a96 96 0 1 1 0-192 96 96 0 0 1 0 192z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div>
+                    <a href="{{ route('client.loadPage', [$page->social_qr_codes->slug]) }}"
+                       class="group inline-flex items-center justify-center p-2 rounded-md bg-gray-200 cursor-pointer
+           transition-all duration-700 ease-in-out
+           hover:bg-gray-300
+           active:bg-gray-400 active:rounded-full active:scale-95">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="size-4 transition-transform duration-700 ease-in-out
+               group-active:scale-95 group-active:-translate-y-0.5"
+                             viewBox="0 0 576 512">
+
+                            <path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/>
+                        </svg>
+                    </a>
 
             <div class="w-full flex flex-col gap-3">
                 @if (count($page->introPros))
@@ -723,76 +80,496 @@
                 </div>
                 @endif
             </div>
-        </div>
-        <div class="w-full mt-5 lg:mt-10 flex flex-col gap-3">
-            <div class="w-full flex flex-col gap-3" id="socialLinks">
-                @if (count($page->socialAddresses))
-                @foreach ($page->socialAddresses as $item)
-                <div class="lg:py-2">
-                    <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center">
-                        ورود به {{ $item->socialMedia->title }}
-                    </h3>
-                    <div class=" relative mt-3 relative flex flex-col lg:flex-row gap-3">
-                        <div class="w-full flex flex-row justify-center items-center gap-3 py-3 border-1 border-gray-400 bg-[{{ $item->socialMedia->color }}] rounded-full cursor-pointer editSocial relative transition-all duration-300"
-                            data-social-id="{{ $item->id }}"
-                            onclick='editSocial("{{ $item->id }}", "{{ $item->socialMedia->id }}")'>
-                            <img src="{{ asset('storage/' . $item->socialMedia->icon_path) }}"
-                                class="size-5 rounded-md" alt="">
-                            <span class="font-bold text-gray-800">{{ $item->socialMedia->title }}</span>
+            <div onclick="addBlock('open')"
+                 class="fixed bottom-22 right-6 lg:left-auto lg:right-[287px]
+            z-50 size-[58px] rounded-full
+            flex items-center justify-center cursor-pointer
+            bg-gradient-to-br from-[#ff9418] to-[#f58200]
+            border-4 border-white
+            shadow-[0_10px_28px_rgba(255,148,24,0.35)]
+            hover:-translate-y-1 hover:rotate-90
+            hover:shadow-[0_14px_32px_rgba(255,148,24,0.42)]
+            active:scale-95
+            transition-all duration-200 touch-manipulation">
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-6 pointer-events-none" viewBox="0 0 448 512">
+                    <path fill="white"
+                          d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+                </svg>
+            </div>
+
+            <div class="relative z-10 p-2 sm:p-3 border border-dashed border-zinc-300 rounded-2xl bg-white shadow-sm">
+
+
+                <!-- دکمه ویرایش -->
+                <button
+                        type="button"
+                        onclick="pup_up_edit('oppen')"
+                        aria-label="ویرایش اطلاعات صفحه"
+                        class="absolute top-2 right-2 z-40 size-11 rounded-xl
+           bg-white border border-gray-200 shadow-md
+           flex items-center justify-center
+           text-[#eb3153] hover:bg-[#eb3153] hover:text-white
+           transition-all duration-300 active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                         class="size-5 fill-current pointer-events-none">
+                        <path d="M395.8 39.6c9.4-9.4 24.6-9.4 33.9 0l42.6 42.6c9.4 9.4 9.4 24.6 0 33.9L417.6 171 341 94.4l54.8-54.8zM318.4 117L395 193.6 159.6 428.9c-7.6 7.6-16.9 13.1-27.2 16.1L39.6 472.4l27.3-92.8c3-10.3 8.6-19.6 16.1-27.2L318.4 117zM452.4 17c-21.9-21.9-57.3-21.9-79.2 0L60.4 329.7c-11.4 11.4-19.7 25.4-24.2 40.8L.7 491.5c-1.7 5.6-.1 11.7 4 15.8s10.2 5.7 15.8 4l121-35.6c15.4-4.5 29.4-12.9 40.8-24.2L495 138.8c21.9-21.9 21.9-57.3 0-79.2L452.4 17z"/>
+                    </svg>
+                </button>
+
+                <!-- پنجره ویرایش -->
+                <div id="pup_up_edit_profile"
+                     class="fixed inset-0 z-999999 w-full h-dvh
+                    bg-gray-950/50 backdrop-blur-sm
+                    flex items-center justify-center
+                    p-3 sm:p-5
+                    opacity-0 invisible pointer-events-none
+                    transition-all duration-300">
+
+                    <div class="w-full max-w-md max-h-[calc(100dvh-200px)] overflow-y-auto
+                        bg-white rounded-2xl sm:rounded-3xl
+                        shadow-2xl
+                        flex flex-col
+                        scale-95 transition-transform duration-300"
+                         id="pup_up_edit_profile_box">
+
+                        <!-- هدر -->
+                        <div class="flex items-center justify-between px-4 sm:px-6 py-4
+                            border-b border-gray-100 shrink-0">
+
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-gray-800">
+                                    ویرایش صفحه
+                                </h3>
+                                <p class="text-xs text-gray-400 mt-1">
+                                    اطلاعات ظاهری صفحه خود را مدیریت کنید
+                                </p>
+                            </div>
+
+                            <button
+                                    type="button"
+                                    onclick="pup_up_edit('close')"
+                                    aria-label="بستن"
+                                    class="size-11 rounded-xl bg-gray-50 border border-gray-100
+                               flex items-center justify-center
+                               text-gray-500 hover:bg-red-50 hover:text-red-500
+                               transition-all active:scale-95">
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     viewBox="0 0 384 512"
+                                     class="size-4 fill-current">
+                                    <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                                </svg>
+                            </button>
                         </div>
-                        <div class="absolute -top-2 left-0 w-8 flex flex-col items-center gap-3">
-                            <a onclick='editSocial("{{ $item->id }}", "{{ $item->socialMedia->id }}")'
-                                class="p-1.5 rounded-full bg-zinc-300  cursor-pointer w-full flex justify-center items-center">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    class="size-4 fill-zinc-500 hover:fill-green-500"
-                                    viewBox="0 0 512 512">
-                                    <path fill=""
-                                        d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z" />
-                                </svg>
-                            </a>
-                            <a onclick='deleteMediaList(this, "{{ $item->id }}")'
-                                class="p-1.5 rounded-full bg-zinc-300  cursor-pointer w-full flex justify-center items-center">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    class="size-4 fill-zinc-500 hover:fill-red-500"
-                                    viewBox="0 0 448 512">
-                                    <path fill=""
-                                        d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
-                                </svg>
-                            </a>
+
+                        <!-- محتوای قابل اسکرول -->
+                        <div class="p-4 sm:p-6 overflow-y-auto">
+
+                            <!-- آپلود تصاویر -->
+                            <div class="mb-6">
+                                <div class="mb-3">
+                                    <h4 class="text-sm font-bold text-gray-800">
+                                        تصاویر صفحه
+                                    </h4>
+                                    <p class="text-xs text-gray-400 mt-1">
+                                        تصاویر کاور و لوگوی کسب‌وکارت را انتخاب کن
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-1 gap-3">
+
+                                    <div class="p-3 rounded-xl border border-gray-200 bg-gray-50/70">
+                                        <label for="cover_image"
+                                               class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                    <span class="size-8 rounded-lg bg-pink-100 text-[#eb3153]
+                                                 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 512 512"
+                                             class="size-4 fill-current">
+                                            <path d="M464 64H48C21.5 64 0 85.5 0 112v288c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48zM48 112h416v288H48V112zm64 240l80-96 64 72 48-56 96 112H80l32-32z"/>
+                                        </svg>
+                                    </span>
+                                            عکس کاور صفحه
+                                        </label>
+
+                                        <input type="file" name="cover_image" id="cover_image"
+                                               accept="image/*"
+                                               class="w-full text-xs text-gray-600
+                                              file:ml-2 file:py-2.5 file:px-3
+                                              file:rounded-lg file:border-0
+                                              file:bg-white file:text-gray-700
+                                              file:font-medium file:shadow-sm
+                                              hover:file:bg-pink-50
+                                              cursor-pointer">
+                                    </div>
+
+                                    <div class="p-3 rounded-xl border border-gray-200 bg-gray-50/70">
+                                        <label for="logo_image"
+                                               class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                                    <span class="size-8 rounded-lg bg-pink-100 text-[#eb3153]
+                                                 flex items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 512 512"
+                                             class="size-4 fill-current">
+                                            <path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm0 96a80 80 0 1 1 0 160 80 80 0 0 1 0-160zm0 352c-70.7 0-133.3-35.5-170.7-89.6C104.4 308.6 175.2 272 256 272s151.6 36.6 170.7 86.4C389.3 412.5 326.7 448 256 448z"/>
+                                        </svg>
+                                    </span>
+                                            لوگوی صفحه
+                                        </label>
+
+                                        <input type="file" name="logo_image" id="logo_image"
+                                               accept="image/*"
+                                               class="w-full text-xs text-gray-600
+                                              file:ml-2 file:py-2.5 file:px-3
+                                              file:rounded-lg file:border-0
+                                              file:bg-white file:text-gray-700
+                                              file:font-medium file:shadow-sm
+                                              hover:file:bg-pink-50
+                                              cursor-pointer">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- نام صفحه -->
+                            <div class="mb-5 pt-5 border-t border-gray-100">
+
+                                <div class="flex items-center gap-2 mb-2">
+                                    <label for="titleInput"
+                                           class="text-sm font-semibold text-gray-700">
+                                        نام صفحه
+                                    </label>
+
+                                    <div class="relative group">
+                                        <button type="button"
+                                                aria-label="راهنمای نام صفحه"
+                                                class="size-8 flex items-center justify-center rounded-full
+                                               text-gray-400 hover:bg-pink-50 hover:text-[#eb3153]">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24" class="size-4">
+                                                <circle cx="12" cy="12" r="10"
+                                                        fill="none" stroke="currentColor" stroke-width="1.7"/>
+                                                <path d="M12 11v5m0-8h.01"
+                                                      stroke="currentColor" stroke-width="2"
+                                                      stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
+
+                                        <div class="absolute bottom-full right-0 mb-1 w-56 p-3
+                                            bg-gray-800 text-white text-xs leading-6
+                                            rounded-xl opacity-0 invisible
+                                            group-hover:opacity-100 group-hover:visible
+                                            transition-all duration-200 z-50 shadow-lg
+                                            pointer-events-none">
+                                            این نام به‌عنوان عنوان اصلی صفحه نمایش داده می‌شود.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center px-3 py-3.5 rounded-xl
+                                    bg-gray-50 border border-gray-200
+                                    focus-within:bg-white focus-within:border-[#eb3153]
+                                    focus-within:ring-4 focus-within:ring-pink-100
+                                    transition-all">
+                                    <input
+                                            type="text"
+                                            name="title"
+                                            id="titleInput"
+                                            class="w-full outline-none bg-transparent text-sm text-gray-700"
+                                            value="{{ $page->title }}"
+                                            placeholder="مثلاً: فروشگاه شهرپشم">
+                                </div>
+                            </div>
+
+                            <!-- عنوان فرعی -->
+                            <div class="mb-2 pt-5 border-t border-gray-100">
+
+                                <div class="flex items-center gap-2 mb-2">
+                                    <label for="subTitleInput"
+                                           class="text-sm font-semibold text-gray-700">
+                                        عنوان فرعی صفحه
+                                    </label>
+
+                                    <div class="relative group">
+                                        <button type="button"
+                                                aria-label="راهنمای عنوان فرعی"
+                                                class="size-8 flex items-center justify-center rounded-full
+                                               text-gray-400 hover:bg-pink-50 hover:text-[#eb3153]">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 viewBox="0 0 24 24" class="size-4">
+                                                <circle cx="12" cy="12" r="10"
+                                                        fill="none" stroke="currentColor" stroke-width="1.7"/>
+                                                <path d="M12 11v5m0-8h.01"
+                                                      stroke="currentColor" stroke-width="2"
+                                                      stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
+
+                                        <div class="absolute bottom-full right-0 mb-1 w-56 p-3
+                                            bg-gray-800 text-white text-xs leading-6
+                                            rounded-xl opacity-0 invisible
+                                            group-hover:opacity-100 group-hover:visible
+                                            transition-all duration-200 z-50 shadow-lg
+                                            pointer-events-none">
+                                            این متن به‌عنوان زیرعنوان اصلی صفحه نمایش داده می‌شود.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center px-3 py-3.5 rounded-xl
+                                    bg-gray-50 border border-gray-200
+                                    focus-within:bg-white focus-within:border-[#eb3153]
+                                    focus-within:ring-4 focus-within:ring-pink-100
+                                    transition-all">
+                                    <input
+                                            type="text"
+                                            name="subTitle"
+                                            id="subTitleInput"
+                                            class="w-full outline-none bg-transparent text-sm text-gray-700"
+                                            value="{{ $page->subTitle }}"
+                                            placeholder="مثلاً: توضیح کوتاهی درباره کسب‌وکار شما...">
+                                </div>
+                            </div>
+
+                            <input type="hidden" id="page_id" value="{{ $page->id }}">
+
+                        </div>
+
+                        <!-- فوتر ثابت -->
+                        <div class="px-4 sm:px-6 py-4 border-t border-gray-100
+                            bg-white shrink-0">
+                            <div class="flex gap-3">
+
+                                <button
+                                        type="button"
+                                        onclick="pup_up_edit('close')"
+                                        class="flex-1 min-h-12 rounded-xl border border-gray-200
+                                   text-gray-600 text-sm font-medium
+                                   hover:bg-gray-50 transition-all active:scale-95">
+                                    انصراف
+                                </button>
+
+                                <button
+                                        type="button"
+                                        onclick="saveAllChanges()"
+                                        class="flex-[1.5] min-h-12 rounded-xl
+                                   bg-[#eb3153] text-white text-sm font-bold
+                                   shadow-lg shadow-pink-200
+                                   hover:bg-[#d92347] transition-all
+                                   active:scale-95">
+                                    ثبت تغییرات
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <!-- کاور صفحه -->
+                <div class="overflow-hidden rounded-xl">
+                    <img
+                            class="w-full h-[130px] sm:h-[160px] lg:h-[200px] object-cover"
+                            id="pageCover"
+                            src="{{ $page->cover_path ? asset('storage/' . $page->cover_path) : asset('assets/img/bg-page.jpg')}}"
+                            alt="">
+                </div>
+
+                <!-- اطلاعات صفحه -->
+                <div class="flex flex-col items-center justify-end w-full h-[100px] px-3 text-center">
+                    <h2 class="text-base lg:text-lg font-bold text-gray-800"
+                        id="pageTitle">
+                        {{ $page->title }}
+                    </h2>
+
+                    <span class="block text-sm text-gray-500 mt-1"
+                          id="pageSubTitle">
+            {{ $page->subTitle }}
+        </span>
+                </div>
+
+                <!-- لوگو -->
+                <img
+                        src="{{ $page->logo_path ? asset('storage/' . $page->logo_path) : asset('assets/img/user.png') }}"
+                        id="pageLogo"
+                        class="size-20 lg:size-30 rounded-full absolute inset-1/2
+               translate-x-1/2 -translate-y-1/5 object-cover
+               border-4 border-white shadow-md"
+                        alt="">
+
+            </div>
+
+            <script>
+                let pup_up_edit_profile = document.getElementById('pup_up_edit_profile');
+
+                function pup_up_edit(view) {
+                    const modalBox = document.getElementById('pup_up_edit_profile_box');
+
+                    if (view === 'oppen') {
+                        pup_up_edit_profile.classList.remove(
+                            'opacity-0',
+                            'invisible',
+                            'pointer-events-none'
+                        );
+
+                        modalBox.classList.remove('scale-95');
+                        modalBox.classList.add('scale-100');
+                    }
+
+                    if (view === 'close') {
+                        pup_up_edit_profile.classList.add(
+                            'opacity-0',
+                            'invisible',
+                            'pointer-events-none'
+                        );
+
+                        modalBox.classList.remove('scale-100');
+                        modalBox.classList.add('scale-95');
+                    }
+                }
+
+                // بستن پنجره با کلیک روی فضای بیرون
+                pup_up_edit_profile.addEventListener('click', function(event) {
+                    if (event.target === pup_up_edit_profile) {
+                        pup_up_edit('close');
+                    }
+                });
+
+                // بستن پنجره با کلید Escape
+                document.addEventListener('keydown', function(event) {
+                    if (event.key === 'Escape') {
+                        pup_up_edit('close');
+                    }
+                });
+            </script>
+
+            <div class="w-full mt-5 lg:mt-10 flex flex-col gap-3">
+
+                <div class="w-full flex flex-col gap-3">
+                    @if (count($page->introPros))
+                        <div class="lg:py-2">
+                            <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center">
+                                محصولات
+                            </h3>
+                            <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
+                                <a href="{{ route('pages.proList', [$page->id]) }}"
+                                   class="w-full flex flex-row justify-center items-center gap-3 py-3 border-1 border-gray-400 bg-blue-900/10 rounded-full cursor-pointer editSocial relative transition-all duration-300">
+                                    <span class="font-bold text-gray-800">مشاهده محصولات</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
                 @endforeach
                 @endif
             </div>
-            <div class="w-full flex flex-col gap-3" id="siteLinks">
-                @if (count($page->siteLinks))
-                @foreach ($page->siteLinks as $siteLink)
-                <div class="lg:py-2">
-                    <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center viewLinkTitle"
-                        data-view-link-id="{{ $siteLink->id }}">
-                        ورود به {{ $siteLink->title }}
-                    </h3>
-                    <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
-                        <div class="w-full lg:w-8/9 flex flex-row justify-center items-center gap-3 py-3 border-1 border-gray-400 bg-gray-200 rounded-full cursor-pointer editLink relative transition-all duration-300"
-                            onclick='editLink("{{ $siteLink->id }}")' data-site-id="{{ $siteLink->id }}">
-                            <img src="{{ asset('assets/img/link-simple.svg') }}" class="size-5 rounded-md"
-                                alt="">
-                            <span class="font-bold text-gray-800 viewLinkTitle"
-                                data-view-link-id="{{ $siteLink->id }}">{{ $siteLink->title }}</span>
-                        </div>
-                        <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                            <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
-                                onclick='editLink("{{ $siteLink->id }}")'>
-                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-zinc-500 hover:fill-green-500" viewBox="0 0 512 512">
-                                    <path fill="" d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"></path>
-                                </svg>
+            <div class="w-full mt-5 lg:mt-10 flex flex-col gap-3">
+                <div class="w-full flex flex-col gap-3" id="socialLinks">
+                    @if (count($page->socialAddresses))
+                        @foreach ($page->socialAddresses as $item)
+                            <div class="lg:py-2">
+                                <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center">
+                                    ورود به {{ $item->socialMedia->title }}
+                                </h3>
+
+                                <div class="relative mt-3 flex flex-row items-center gap-2">
+
+                                    {{-- بلاک شبکه اجتماعی --}}
+                                    <div class="flex-1 min-w-0 flex flex-row justify-center items-center gap-3 py-3 border border-gray-400 bg-[{{ $item->socialMedia->color }}] rounded-full cursor-pointer editSocial relative transition-all duration-300"
+                                         data-social-id="{{ $item->id }}"
+                                         onclick='editSocial("{{ $item->id }}", "{{ $item->socialMedia->id }}")'>
+
+                                        <img src="{{ asset('storage/' . $item->socialMedia->icon_path) }}"
+                                             class="size-5 rounded-md" alt="">
+
+                                        <span class="font-bold text-gray-800">
+                {{ $item->socialMedia->title }}
+            </span>
+                                    </div>
+
+                                    {{-- دکمه‌های ویرایش و حذف --}}
+                                    <div class="shrink-0 flex flex-row items-center gap-2">
+
+                                        <a onclick='editSocial("{{ $item->id }}", "{{ $item->socialMedia->id }}")'
+                                           class="size-5 lg:size-9 rounded-full bg-zinc-300 cursor-pointer flex justify-center items-center">
+
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 class="size-4 fill-white hover:fill-green-500 transition-colors"
+                                                 viewBox="0 0 512 512">
+                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                            </svg>
+                                        </a>
+
+                                        <a onclick='deleteMediaList(this, "{{ $item->id }}")'
+                                           class="size-5 lg:size-9 rounded-full bg-zinc-300 cursor-pointer flex justify-center items-center">
+
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 class="size-4 fill-zinc-500 hover:fill-red-500 transition-colors"
+                                                 viewBox="0 0 448 512">
+                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                            </svg>
+                                        </a>
+
+                                    </div>
+                                </div>
                             </div>
-                            <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
-                                onclick='deleteLinkList(this, "{{ $siteLink->id }}")'>
-                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-zinc-500 hover:fill-red-500" viewBox="0 0 448 512">
-                                    <path fill="" d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"></path>
-                                </svg>
+                        @endforeach
+                    @endif
+                </div>
+                <div class="w-full flex flex-col gap-3" id="siteLinks">
+                    @if (count($page->siteLinks))
+                        @foreach ($page->siteLinks as $siteLink)
+                            <div class="lg:py-2">
+                                <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center viewLinkTitle"
+                                    data-view-link-id="{{ $siteLink->id }}">
+                                    ورود به {{ $siteLink->title }}
+                                </h3>
+
+                                <div class="mt-3 relative flex flex-row items-center gap-2">
+
+                                    {{-- بلاک لینک --}}
+                                    <div class="flex-1 min-w-0 flex flex-row justify-center items-center gap-3 py-3 border border-gray-400 bg-gray-200 rounded-full cursor-pointer editLink relative transition-all duration-300"
+                                         onclick='editLink("{{ $siteLink->id }}")'
+                                         data-site-id="{{ $siteLink->id }}">
+
+                                        <img src="{{ asset('assets/img/link-simple.svg') }}"
+                                             class="size-5 rounded-md shrink-0" alt="">
+
+                                        <span class="font-bold text-gray-800 viewLinkTitle truncate"
+                                              data-view-link-id="{{ $siteLink->id }}">
+                {{ $siteLink->title }}
+            </span>
+                                    </div>
+
+                                    {{-- دکمه‌های ویرایش و حذف --}}
+                                    <div class="shrink-0 flex flex-row items-center gap-2">
+
+                                        {{-- ویرایش --}}
+                                        <div class="size-7 lg:size-9 flex justify-center items-center rounded-full bg-green-500 hover:bg-green-600 cursor-pointer transition-colors"
+                                             onclick='editLink("{{ $siteLink->id }}")'>
+
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 class="size-3 lg:size-4 fill-white"
+                                                 viewBox="0 0 512 512">
+                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                            </svg>
+                                        </div>
+
+                                        {{-- حذف --}}
+                                        <div class="size-7 lg:size-9 flex justify-center items-center rounded-full bg-red-500 hover:bg-red-600 cursor-pointer transition-colors"
+                                             onclick='deleteLinkList(this, "{{ $siteLink->id }}")'>
+
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                 class="size-3 lg:size-4 fill-zink-500"
+                                                 viewBox="0 0 448 512">
+                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                            </svg>
+                                        </div>
+
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -851,19 +628,75 @@
                                     <span class="font-bold text-gray-800 viewFAQ"
                                         data-view-FAQ-id="{{ $FAQ->id }}">{{ $FAQ->question }}</span>
                                 </div>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    class="size-4 transition-all duration-200 cursor-pointer"
-                                    viewBox="0 0 448 512">
-                                    <path fill="black"
-                                        d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
-                                </svg>
-                            </div>
-                            <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                                <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
-                                    <p class="text-gray-700 font-bold">{{ $FAQ->answer }}</p>
-                                </div>
-                            </div>
-                        </div>
+                            @endif
+                        @endforeach
+                    @endif
+                </div>
+                {{-- Faq end --}}
+                {{-- contactus start --}}
+                <div class="w-full flex flex-col gap-3" id="pc">
+                    @if (count($page->page_blocks) > 0)
+                        @foreach($page->page_blocks as $page_block)
+                            @if($page_block->type == "pageContactus")
+                                <div class="lg:py-2">
+                                    <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
+                                        onclick='editTitle("{{ $page_block->id }}")'
+                                        data-block-id="{{ $page_block->id }}">
+                                        {{ $page_block->title }}
+                                    </h3>
+                                    <div class="flex flex-row-reverse items-center gap-2">
+                                        <div class="p-1.5 rounded-md bg-blue-500 hover:bg-blue-600 cursor-pointer"
+                                             onclick='addContactusToBlock("{{ $page_block->id }}", this)'>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                                 viewBox="0 0 448 512">
+                                                <path fill="white"
+                                                      d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
+                                             onclick='editTitle("{{ $page_block->id }}")'>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                                 viewBox="0 0 512 512">
+                                                <path fill="white"
+                                                      d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                             onclick='deleteTitle("{{ $page_block->id }}", this)'>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4"
+                                                 viewBox="0 0 448 512">
+                                                <path fill="white"
+                                                      d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    {{-- @dd($page_block->page_contactuses) --}}
+                                    @foreach ($page_block->page_contactuses as $PC)
+                                        <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
+                                            <div class="w-full lg:w-8/9 contactusBox">
+                                                <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
+                                                    <div class="flex flex-row items-center gap-2"
+                                                         onclick='editpageContactus("{{ $PC->id }}")'>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"
+                                                             class="size-5 rounded-md">
+                                                            <path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0H21.3C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352H378.7C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z"/>
+                                                        </svg>
+                                                        <span class="font-bold text-gray-800 viewContactus"
+                                                              data-view-pc-id="{{ $PC->id }}">{{ $PC->key }}</span>
+                                                    </div>
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                         class="size-4 transition-all duration-200 cursor-pointer"
+                                                         viewBox="0 0 448 512">
+                                                        <path fill="black"
+                                                              d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                                    <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
+                                                        <p class="text-gray-700 font-bold">{{ $PC->value }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
 
                         <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
                             <div class="w-full flex flex-row justify-center items-center p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
@@ -1004,44 +837,45 @@
             {{-- page description end--}}
 
 
-            <div class="w-full h-dvh bg-black/50 fixed top-0 right-0 z-9999 transition-all duration-300 invisible opacity-0"
-                id="block">
-                <div class="w-full lg:w-[calc(100%-265px)] float-left h-dvh flex justify-center items-center">
-                    <div class="w-11/12 lg:w-2/3 mx-auto relative">
-                        <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 scale-95 opacity-0"
-                            id="group">
-                            <div class="w-full flex flex-row items-center gap-5 py-2.5 border-b border-gray-300 px-5 cursor-pointer"
-                                onclick="addBlock('close')">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                    <path
-                                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
-                                </svg>
-                                <span class="text-gray-700 font-bold">افزودن بلوک جدید</span>
-                            </div>
-                            <div
-                                class="w-full overflow-y-auto max-h-[420px] px-5 py-3 flex flex-col gap-3"
-                                style="scrollbar-width: thin;">
-                                <div class="w-full">
-                                    <a href="{{ route('pages.proList', [$page->id]) }}"
-                                        class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
-                                        <svg class="size-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                            width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                            <path stroke="currentColor" stroke-linecap="round"
-                                                stroke-linejoin="round" stroke-width="2"
-                                                d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312" />
-                                        </svg>
-                                        <span class="text-gray-700 font-bold">فروشگاه</span>
-                                    </a>
+                <div class="fixed inset-0 w-screen h-dvh overflow-hidden bg-black/50 z-[9999] transition-all duration-300 invisible opacity-0"
+                     id="block">
+                    <div class="w-full lg:w-[calc(100%-265px)] float-left h-dvh flex justify-center items-center">
+                        <div class="w-11/12 lg:w-2/3 mx-auto relative">
+                            <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 scale-95 opacity-0"
+                                 id="group">
+                                <div class="w-full flex flex-row items-center gap-5 py-2.5 border-b border-gray-300 px-5 cursor-pointer"
+                                     onclick="addBlock('close')">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                                        <path
+                                                d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                                    </svg>
+                                    <span class="text-gray-700 font-bold">افزودن بلوک جدید</span>
                                 </div>
-                                <div class="w-full">
-                                    <div onclick="addSocialMedia()"
-                                        class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-5"
-                                            viewBox="0 0 448 512">
-                                            <path
-                                                d="M448 128c0 53-43 96-96 96c-28.9 0-54.8-12.8-72.4-33l-89.7 44.9c1.4 6.5 2.1 13.2 2.1 20.1s-.7 13.6-2.1 20.1L279.6 321c17.6-20.2 43.5-33 72.4-33c53 0 96 43 96 96s-43 96-96 96s-96-43-96-96c0-6.9 .7-13.6 2.1-20.1L168.4 319c-17.6 20.2-43.5 33-72.4 33c-53 0-96-43-96-96s43-96 96-96c28.9 0 54.8 12.8 72.4 33l89.7-44.9c-1.4-6.5-2.1-13.2-2.1-20.1c0-53 43-96 96-96s96 43 96 96zM96 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zM400 128a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM352 432a48 48 0 1 0 0-96 48 48 0 1 0 0 96z" />
-                                        </svg>
-                                        <span class="text-gray-700 font-bold">افزودن شبکه اجتماعی</span>
+                                <div
+                                        class="w-full overflow-y-auto max-h-[420px] px-5 py-3 flex flex-col gap-3"
+                                >
+                                    <div class="w-full">
+                                        <a href="{{ route('pages.proList', [$page->id]) }}"
+                                           class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
+                                            <svg class="size-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                                 width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                                <path stroke="currentColor" stroke-linecap="round"
+                                                      stroke-linejoin="round" stroke-width="2"
+                                                      d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"/>
+                                            </svg>
+                                            <span class="text-gray-700 font-bold">فروشگاه</span>
+                                        </a>
+                                    </div>
+                                    <div class="w-full">
+                                        <div onclick="addSocialMedia()"
+                                             class="w-full p-5 border-1 border-gray-400 flex flex-row items-center gap-5 hover:ring-2 hover:ring-[#eb3254] hover:ring-offset-2 hover:bg-[#eb3254]/20 rounded-lg transition-all duration-150 cursor-pointer">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5"
+                                                 viewBox="0 0 448 512">
+                                                <path
+                                                        d="M448 128c0 53-43 96-96 96c-28.9 0-54.8-12.8-72.4-33l-89.7 44.9c1.4 6.5 2.1 13.2 2.1 20.1s-.7 13.6-2.1 20.1L279.6 321c17.6-20.2 43.5-33 72.4-33c53 0 96 43 96 96s-43 96-96 96s-96-43-96-96c0-6.9 .7-13.6 2.1-20.1L168.4 319c-17.6 20.2-43.5 33-72.4 33c-53 0-96-43-96-96s43-96 96-96c28.9 0 54.8 12.8 72.4 33l89.7-44.9c-1.4-6.5-2.1-13.2-2.1-20.1c0-53 43-96 96-96s96 43 96 96zM96 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zM400 128a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM352 432a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/>
+                                            </svg>
+                                            <span class="text-gray-700 font-bold">افزودن شبکه اجتماعی</span>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="w-full">
@@ -1096,57 +930,58 @@
                         </div>
 
 
-                        {{-- create social media --}}
-                        <form action="{{ route('socialAddress.store') }}" method="post"
-                            enctype='multipart/form-data'
-                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute right-0 top-full form px-5"
-                            id="socialMediaForm">
-                            <div
-                                class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg">
-                            </div>
-                            @csrf
-                            <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
-                                class="size-5 cursor-pointer" viewBox="0 0 384 512">
-                                <path
-                                    d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
-                            </svg>
-                            <div class="flex items-start justify-center">
-                                <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-5">
-                                    <h2 class="text-md font-bold text-center">شبکه های اجتماعی</h2>
-                                    <div class="flex flex-col gap-5">
-                                        <select name="socialMedia_id" id="socialMedia_id"
-                                            class="text-md createSocialRequire">
-                                            @foreach ($socialMedias as $socialMedia)
-                                            <option value="{{ $socialMedia->id }}">{{$socialMedia->title}}</option>
-                                            @endforeach
-                                        </select>
-                                        <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
-                                        <div class="flex flex-col gap-2">
-                                            <input type="text"
-                                                class="outline-hidden w-full p-3 text-sm createSocialRequire"
-                                                name="username"
-                                                id="username"
-                                                placeholder="نام کاربری را وارد کنید">
+                            {{-- create social media --}}
+                            <form action="{{ route('socialAddress.store') }}" method="post"
+                                  enctype='multipart/form-data'
+                                  class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute right-0 top-full form px-5"
+                                  id="socialMediaForm">
+                                <div
+                                        class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg">
+                                </div>
+                                @csrf
+                                <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()"
+                                     class="size-5 cursor-pointer" viewBox="0 0 384 512">
+                                    <path
+                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                                </svg>
+                                <div class="flex items-start justify-center">
+                                    <div class="w-11/12 p-4 bg-[#fff] rounded-lg flex flex-col gap-5">
+                                        <h2 class="text-md font-bold text-center">شبکه های اجتماعی</h2>
+                                        <div class="flex flex-col gap-5">
+                                            <select name="socialMedia_id" id="socialMedia_id"
+                                                    class="text-md createSocialRequire">
+                                                @foreach ($socialMedias as $socialMedia)
+                                                    <option value="{{ $socialMedia->id }}">{{$socialMedia->title}}</option>
+                                                @endforeach
+                                            </select>
+                                            <span class="w-full h-[1px] bg-[#e4e6eb] rounded-2xl"></span>
+                                            <div class="flex flex-col gap-2">
+                                                <input type="text"
+                                                       class="outline-hidden w-full p-3 text-sm createSocialRequire"
+                                                       name="username"
+                                                       id="username"
+                                                       placeholder="نام کاربری را وارد کنید">
 
-                                            <div class="flex items-start gap-2 text-xs text-gray-500 leading-6">
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                    class="w-4 h-4 shrink-0 mt-1 text-[#eb3153]"
-                                                    viewBox="0 0 512 512"
-                                                    fill="currentColor">
-                                                    <path d="M256 48a208 208 0 1 0 0 416 208 208 0 1 0 0-416zm0 96a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm-32 88h32v112h-32V232z" />
-                                                </svg>
+                                                <div class="flex items-start gap-2 text-xs text-gray-500 leading-6">
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                         class="w-4 h-4 shrink-0 mt-1 text-[#eb3153]"
+                                                         viewBox="0 0 512 512"
+                                                         fill="currentColor">
+                                                        <path d="M256 48a208 208 0 1 0 0 416 208 208 0 1 0 0-416zm0 96a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm-32 88h32v112h-32V232z"/>
+                                                    </svg>
 
-                                                <p>
-                                                    فقط نام کاربری خود را وارد کنید؛ نیازی به نوشتن @ یا آدرس کامل لینک (از جمله https://) نیست
-                                                    <span class="block text-gray-400">
+                                                    <p>
+                                                        فقط نام کاربری خود را وارد کنید؛ نیازی به نوشتن @ یا آدرس کامل لینک (از جمله https://) نیست
+                                                        <span class="block text-gray-400">
                                                         مثال: AliAhmadi
                                                     </span>
-                                                </p>
+                                                    </p>
+                                                </div>
                                             </div>
+                                            <button class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer"
+                                                    onclick="storeSocialmedia(event)">ثبت
+                                            </button>
                                         </div>
-                                        <button class="w-3/12 py-1 mx-auto bg-[#eb3153] text-md text-[#fff] rounded-md cursor-pointer"
-                                            onclick="storeSocialmedia(event)">ثبت
-                                        </button>
                                     </div>
                                 </div>
 
@@ -1276,6 +1111,8 @@
 
 
 
+
+
                         <form action="{{ route('siteLink.store') }}" method="post" enctype='multipart/form-data'
                             class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-full form px-5 createSiteLink"
                             id="siteLinkForm">
@@ -1309,6 +1146,7 @@
                         </form>
 
                         {{-- create link end --}}
+
 
 
 
@@ -1899,20 +1737,16 @@
                     <div
                         class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/2 left-1/2 transform -translate-x-1/2 lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl w-11/12 form editsocialMediaForm">
                         <div
-                            class="w-full absolute h-full top-0 right-0 bg-white flex items-center justify-center rounded-lg">
-                        </div>
-                        <div onclick="closeForm()"
-                            class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                <path
-                                    d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
-                            </svg>
-                        </div>
-                        <div class="flex flex-row justify-between items-center p-5">
-                            <div class="flex flex-row items-center gap-3 lg:gap-5 w-10/12 cursor-pointer"
-                                onclick="openDropdown('media')">
-                                <div class="size-5 socialMediaIcon"></div>
-                                <div class="text-xs text-gray-600 socialLink"></div>
+                                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 max-w-2xl w-11/12 form editsocialMediaForm">
+                            <div
+                                    class="w-full absolute h-full top-0 right-0 bg-white flex items-center justify-center rounded-lg">
+                            </div>
+                            <div onclick="closeForm()"
+                                 class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                                    <path
+                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                                </svg>
                             </div>
                             <div class="flex flex-row items-center gap-5">
                                 <div class="p-1.5 rounded-md bg-green-500 hover:bg-green-600 cursor-pointer"
@@ -1963,20 +1797,16 @@
                     <div
                         class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 top-full fixed top-1/2 left-1/2 transform -translate-x-1/2 lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl form editSiteLinkForm">
                         <div
-                            class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
-                        </div>
-                        <div onclick="closeForm()"
-                            class="p-3 cursor-pointer absolute -top-14 right-0 !lg:-top-5 !lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
-                                <path
-                                    d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
-                            </svg>
-                        </div>
-                        <div class="flex flex-row justify-between items-center p-5">
-                            <div class="flex flex-row items-center gap-5 w-10/12 cursor-pointer"
-                                onclick="openDropdown('link')">
-                                <div class="text-sm text-gray-800 font-bold linkTitle"></div>
-                                {{-- <div class="text-xs text-gray-600 linkAddress"></div> --}}
+                                class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 top-full fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 max-w-2xl form editSiteLinkForm">
+                            <div
+                                    class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
+                            </div>
+                            <div onclick="closeForm()"
+                                 class="p-3 cursor-pointer absolute -top-14 right-0 !lg:-top-5 !lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 384 512">
+                                    <path
+                                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                                </svg>
                             </div>
                             <div class="flex flex-row items-center gap-5">
 
@@ -2061,25 +1891,73 @@
                             class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out editFAQ"
                             id="editFaqForm">
                             @csrf
-                            <input type="hidden" name="FaqId" id="FaqId">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-5 lg:gap-10">
-                                <div class="w-full flex flex-col">
-                                    <label class="text-sm md:text-base" for="question"> سوال :</label>
-                                    <input type="text" name="question" id="question"
-                                        class="py-1 px-3 rounded-md border-1 border-rose-500 outline-none"
-                                        required>
-                                </div>
-                                <div class="w-full flex flex-col">
-                                    <label class="text-sm md:text-base" for="answer"> پاسخ :</label>
-                                    <input type="text" name="answer" id="answer"
-                                        class="py-1 px-3 rounded-md border-1 border-[#eb3153] outline-none"
-                                        required>
-                                </div>
-                                <div class="md:text-left text-center md:px-12 mt-5 lg:mt-10">
-                                    <button onclick="updateFaq(event)"
-                                        class="px-8 py-3 text-white rounded-lg bg-[#eb3153] transition-all duration-150 cursor-pointer">
-                                        ثبت
-                                    </button>
+                            <svg xmlns="http://www.w3.org/2000/svg" onclick="closeForm()" class="size-5 cursor-pointer"
+                                 viewBox="0 0 384 512">
+                                <path
+                                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"/>
+                            </svg>
+                            <div class="flex items-start justify-center">
+                                <div class="bg-white rounded-2xl p-3 w-full lg:w-3/4">
+                                    <div class="flex flex-row justify-between">
+                                        <label class="w-30 text-sm mb-1 mt-2.5 flex">متن</label>
+                                        <div class="flex flex-row justify-center items-center p-1.5 rounded-md bg-red-500 hover:bg-red-600 cursor-pointer"
+                                             onclick='deletePageDescription()'>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-red-500"
+                                                 viewBox="0 0 448 512">
+                                                <path fill="red"
+                                                      d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                        <input class="p-6 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                               type="text" name='pdTitle' placeholder="عنوان"
+                                               id="page_description_title_edit">
+                                    </div>
+                                    <div class="text-center mb-4">
+                                        <div class="w-full my-4">
+                                            <div class="w-full flex flex-col gap-3 itmes-center max-md:flex-col max-md:gap-1 parentPDsEdit">
+                                                <label class="w-30 text-sm mb-1 mt-2.5 flex">اندازه متن</label>
+                                                <div class="flex flex-row justify-between">
+                                                    <div
+                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                                        <span
+                                                                class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                                            است!</span>
+                                                        <input
+                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                                type="text" name='description[0][size]'
+                                                                placeholder="اندازه متن را انتخاب کنید"
+                                                                id="edit_size_input" onclick="addFontSizeEdit()">
+
+                                                    </div>
+                                                </div>
+                                                <label class="w-30 text-sm mb-1 mt-2.5 flex">جهت متن</label>
+                                                <div class="flex flex-row justify-between">
+                                                    <div
+                                                            class="rounded-lg focus:border-none focus:outline-none focus:bg-[#F1F1F4] bg-[#F9F9F9] text-[#99A1B7] w-full flex relative">
+                                                        <span
+                                                                class="absolute -bottom-5 right-3 opacity-0 text-xs text-red-500">الزامی
+                                                            است!</span>
+                                                        <input
+                                                                class="p-4 w-full focus:outline-none text-sm font-bold mr-2 rounded-md"
+                                                                type="text" name='description[0][direction]'
+                                                                placeholder="جهت متن را انتخاب کنید"
+                                                                id="edit_direction_input"
+                                                                onclick="addFontDirectionEdit()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-full text-left flex flex-row justify-end mt-15">
+                                        <button type="submit" onclick="updatePageDescription(event)"
+                                                class="mt-2 bg-[#eb3153] text-white p-3 max-md:p-2 rounded-md transition duration-200 font-medium cursor-pointer">
+                                            ثبت
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -2088,11 +1966,9 @@
 
 
 
-                    {{-- edit contactus --}}
-                    <div
-                        class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-full fixed top-1/3 left-1/2 transform -translate-x-1/2 lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl w-11/12 form editContactusForm">
-                        <div
-                            class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
+                    {{--edit faqTitle start --}}
+                    <div class="w-11/12 bg-white p-1.5 lg:p-5 rounded-lg invisible opacity-0 transition-all duration-300 absolute fixed top-1/2 left-1/2 transform -translate-x-1/2 lg:-translate-x-2/3 -translate-y-1/2 z-50 max-w-2xl form editTitleForm top-0 -translate-y-1/7">
+                        <div class="w-full absolute h-full top-0 right-0 bg-white hidden items-center justify-center rounded-lg">
                         </div>
                         <div onclick="closeForm()"
                             class="p-3 cursor-pointer absolute -top-14 right-0 lg:-top-5 lg:-right-5 rounded-full bg-rose-100 hover:bg-rose-300">
@@ -2285,94 +2161,94 @@
             </div>
         </div>
     </div>
-</div>
-<script>
-    let socialMedia_id = document.querySelector('#socialMedia_id')
-    let userName = document.querySelector('.userName')
-    let editsocialMediaForm = document.querySelector('.editsocialMediaForm')
-    let editSiteLinkForm = document.querySelector('.editSiteLinkForm')
-    let editFaqForm = document.querySelector('.editFaqForm')
-    let socialAddressId = document.querySelector('.socialAddressId')
-    let socialLink = document.querySelector('.socialLink')
-    let socialMediaIcon = document.querySelector('.socialMediaIcon')
-    let editSocialSection = document.querySelectorAll('.editSocial')
-    let userNameUpdate = document.getElementById('userNameUpdate')
+    <script>
 
-    let userNameCreate = document.getElementById('username')
-    let socialMedia_id_create = document.getElementById('socialMedia_id')
-    let storeSocialForm = document.getElementById('socialMediaForm')
-    let socialLinks = document.getElementById('socialLinks') // append what sociala media create
+        let socialMedia_id = document.querySelector('#socialMedia_id')
+        let userName = document.querySelector('.userName')
+        let editsocialMediaForm = document.querySelector('.editsocialMediaForm')
+        let editSiteLinkForm = document.querySelector('.editSiteLinkForm')
+        let editFaqForm = document.querySelector('.editFaqForm')
+        let socialAddressId = document.querySelector('.socialAddressId')
+        let socialLink = document.querySelector('.socialLink')
+        let socialMediaIcon = document.querySelector('.socialMediaIcon')
+        let editSocialSection = document.querySelectorAll('.editSocial')
+        let userNameUpdate = document.getElementById('userNameUpdate')
 
-    // deleteLink() method deficient
-    let linkSection = document.getElementById('linkSection')
-    let linkTitle = document.querySelector('.linkTitle')
-    // let linkAddress = document.querySelector('.linkAddress')
-    let link_title_input = document.getElementById('title')
-    let link_address_input = document.getElementById('address')
-    let siteLinkId = document.getElementById('siteLinkId')
-    // let icon_path = document.getElementById('icon_path')
+        let userNameCreate = document.getElementById('username')
+        let socialMedia_id_create = document.getElementById('socialMedia_id')
+        let storeSocialForm = document.getElementById('socialMediaForm')
+        let socialLinks = document.getElementById('socialLinks') // append what sociala media create
 
-    let link_title_create = document.getElementById('link_title_create')
-    let link_address_create = document.getElementById('link_address_create')
-    // let link_icon_path_create = document.getElementById('link_icon_path_create')
-    let siteLinks = document.getElementById('siteLinks')
-    let createSiteLink = document.querySelector('.createSiteLink')
+        // deleteLink() method deficient
+        let linkSection = document.getElementById('linkSection')
+        let linkTitle = document.querySelector('.linkTitle')
+        // let linkAddress = document.querySelector('.linkAddress')
+        let link_title_input = document.getElementById('title')
+        let link_address_input = document.getElementById('address')
+        let siteLinkId = document.getElementById('siteLinkId')
+        // let icon_path = document.getElementById('icon_path')
 
-
-
-    //FAQ
-    let faq = document.getElementById('faq')
-    let createFaq = document.querySelector('.createFaq')
-    let faqAnswer = document.querySelector('.faqAnswer')
-    let faqQuestion = document.querySelector('.faqQuestion')
-    let contactusEditKey = document.querySelector('.contactusEditKey')
-    let contactusEditValue = document.querySelector('.contactusEditValue')
-    // let question_create=document.getElementById('question_create')
-    // let answer_create=document.getElementById('answer_create')
-    let question_input = document.getElementById('question')
-    let answer_input = document.getElementById('answer')
-    let edit_key_input = document.getElementById('editContactusKey')
-    let edit_value_input = document.getElementById('editContactusValue')
-    let FaqId = document.getElementById('FaqId')
-    let pageContactusId = document.getElementById('pageContactusId')
-    let parentFAQ = document.getElementById('parentFAQ')
-    // let parentContactus = document.getElementById('parentContactus')
-    let faqTitle = document.getElementById('faq_title_create')
-
-    let editTitleForm = document.querySelector('.editTitleForm')
-    let titleText = document.querySelector('.titleText')
-    let title_input = document.getElementById('title_input')
-    let blockId = document.getElementById('blockId')
-    // contactus
-    let viewContactus = document.getElementById('viewContactus')
-    let createPageContactus = document.querySelector('.createPageContactus')
-    let PC = document.getElementById('pc')
-
-    let createDescription = document.querySelector('.createDescription')
-
-    let globalElement = ""
-    // let faqTitle = document.getElementById('faq_title_create')
+        let link_title_create = document.getElementById('link_title_create')
+        let link_address_create = document.getElementById('link_address_create')
+        // let link_icon_path_create = document.getElementById('link_icon_path_create')
+        let siteLinks = document.getElementById('siteLinks')
+        let createSiteLink = document.querySelector('.createSiteLink')
 
 
 
-    // باز و بسته شدن سوالات FAQ
-    faq.addEventListener('click', function(e) {
+        //FAQ
+        let faq = document.getElementById('faq')
+        let createFaq = document.querySelector('.createFaq')
+        let faqAnswer = document.querySelector('.faqAnswer')
+        let faqQuestion = document.querySelector('.faqQuestion')
+        let contactusEditKey = document.querySelector('.contactusEditKey')
+        let contactusEditValue = document.querySelector('.contactusEditValue')
+        // let question_create=document.getElementById('question_create')
+        // let answer_create=document.getElementById('answer_create')
+        let question_input = document.getElementById('question')
+        let answer_input = document.getElementById('answer')
+        let edit_key_input = document.getElementById('editContactusKey')
+        let edit_value_input = document.getElementById('editContactusValue')
+        let FaqId = document.getElementById('FaqId')
+        let pageContactusId = document.getElementById('pageContactusId')
+        let parentFAQ = document.getElementById('parentFAQ')
+        // let parentContactus = document.getElementById('parentContactus')
+        let faqTitle = document.getElementById('faq_title_create')
 
-        let header = e.target.closest('.faqBox > div:first-child');
+        let editTitleForm = document.querySelector('.editTitleForm')
+        let titleText = document.querySelector('.titleText')
+        let title_input = document.getElementById('title_input')
+        let blockId = document.getElementById('blockId')
+        // contactus
+        let viewContactus = document.getElementById('viewContactus')
+        let createPageContactus = document.querySelector('.createPageContactus')
+        let PC = document.getElementById('pc')
 
-        if (!header) return;
+        let createDescription = document.querySelector('.createDescription')
 
-        let currentBox = header.parentElement;
-        let answer = currentBox.children[1];
+        let globalElement = ""
+        // let faqTitle = document.getElementById('faq_title_create')
 
-        if (answer.classList.contains('max-h-0')) {
 
-            faq.querySelectorAll('.faqBox').forEach(function(item) {
-                item.children[1].classList.add('max-h-0');
-                item.children[1].classList.remove('max-h-[500px]');
-                item.children[0].children[1].classList.remove('rotate-180');
-                item.children[0].children[1].classList.add('rotate-0');
-            });
+
+        // باز و بسته شدن سوالات FAQ
+        faq.addEventListener('click', function (e) {
+
+            let header = e.target.closest('.faqBox > div:first-child');
+
+            if (!header) return;
+
+            let currentBox = header.parentElement;
+            let answer = currentBox.children[1];
+
+            if (answer.classList.contains('max-h-0')) {
+
+                faq.querySelectorAll('.faqBox').forEach(function (item) {
+                    item.children[1].classList.add('max-h-0');
+                    item.children[1].classList.remove('max-h-[500px]');
+                    item.children[0].children[1].classList.remove('rotate-180');
+                    item.children[0].children[1].classList.add('rotate-0');
+                });
 
             answer.classList.remove('max-h-0');
             answer.classList.add('max-h-[500px]');
@@ -2380,11 +2256,14 @@
 
         } else {
 
-            answer.classList.add('max-h-0');
-            answer.classList.remove('max-h-[500px]');
-            header.children[1].classList.remove('rotate-180');
-        }
-    });
+                answer.classList.add('max-h-0');
+                answer.classList.remove('max-h-[500px]');
+                header.children[1].classList.remove('rotate-180');
+            }
+        });
+
+        // باز و بسته شدن راه های ارتباطی
+        PC.addEventListener('click', function (e) {
 
     // باز و بسته شدن راه های ارتباطی
     PC.addEventListener('click', function(e) {
@@ -2567,12 +2446,35 @@
                                 
                             </div>
                         `
-                    div.innerHTML = element
-                    siteLinks.appendChild(div)
-                    closeForm()
-                },
-                error: function() {
-                    alert('خطا در ارسال داده ها')
+                        div.innerHTML = element
+                        siteLinks.appendChild(div)
+                        closeForm()
+                    },
+                    error: function () {
+                        alert('خطا در ارسال داده ها')
+                    }
+                })
+            }
+        }
+
+        // storeFaq
+        function storeFaq(e, el) {
+            let question_input = document.getElementById('question_input')
+            let answer_input = document.getElementById('answer_input')
+            let faq_title_create = document.getElementById('faq_title_create')
+            let array = [];
+            let errorText = ""
+            e.preventDefault()
+            let createFaqRequire = document.querySelectorAll('.createFaqRequire')
+            let parentFAQs = document.querySelectorAll('.parentFAQs')
+            let flag = true
+
+            createFaqRequire.forEach((item) => {
+                if (item.value == "") {
+                    item.classList.add('border-1')
+                    item.classList.add('border-red-500')
+                    item.parentElement.children[0].classList.remove('opacity-0')
+                    flag = false
                 }
             })
         }
@@ -2818,6 +2720,7 @@
 
 
 
+
     let currentBlock = ""
 
     function addQuestionToBlock(blockId, el) {
@@ -2926,39 +2829,59 @@
             </div>
             `
 
-                div.innerHTML = element
-                currentBlock.appendChild(div)
-                // let faqBox = document.querySelectorAll(".faqBox")
-                // faqBox.forEach(faq => {
-                //     faq.children[0].addEventListener('click', () => {
-                //         if (faq.children[1].classList.contains('max-h-0')) {
-                //             faqBox.forEach((item) => {
-                //                 item.children[1].classList.remove('max-h-[500px]')
-                //                 item.children[1].classList.add('max-h-0')
-                //                 item.children[0].children[1].classList.remove('rotate-180')
-                //                 item.children[0].children[1].classList.add('rotate-0')
-                //             })
-                //             faq.children[1].classList.remove('max-h-0')
-                //             faq.children[1].classList.add('max-h-[500px]')
-                //             faq.children[0].children[1].classList.remove('rotate-0')
-                //             faq.children[0].children[1].classList.add('rotate-180')
-                //         } else {
-                //             faq.children[1].classList.remove('max-h-[500px]')
-                //             faq.children[1].classList.add('max-h-0')
-                //             faq.children[0].children[1].classList.remove('rotate-180')
-                //             faq.children[0].children[1].classList.add('rotate-0')
-                //         }
-                //     })
-                // })
-                closeForm()
-            },
-            error: function() {
-                alert('خطا در ارسال داده ها');
-                addQuestionForm.children[0].classList.remove('flex')
-                addQuestionForm.children[0].classList.add('hidden')
-            }
-        });
-    }
+                    div.innerHTML = element
+                    currentBlock.appendChild(div)
+                    // let faqBox = document.querySelectorAll(".faqBox")
+                    // faqBox.forEach(faq => {
+                    //     faq.children[0].addEventListener('click', () => {
+                    //         if (faq.children[1].classList.contains('max-h-0')) {
+                    //             faqBox.forEach((item) => {
+                    //                 item.children[1].classList.remove('max-h-[500px]')
+                    //                 item.children[1].classList.add('max-h-0')
+                    //                 item.children[0].children[1].classList.remove('rotate-180')
+                    //                 item.children[0].children[1].classList.add('rotate-0')
+                    //             })
+                    //             faq.children[1].classList.remove('max-h-0')
+                    //             faq.children[1].classList.add('max-h-[500px]')
+                    //             faq.children[0].children[1].classList.remove('rotate-0')
+                    //             faq.children[0].children[1].classList.add('rotate-180')
+                    //         } else {
+                    //             faq.children[1].classList.remove('max-h-[500px]')
+                    //             faq.children[1].classList.add('max-h-0')
+                    //             faq.children[0].children[1].classList.remove('rotate-180')
+                    //             faq.children[0].children[1].classList.add('rotate-0')
+                    //         }
+                    //     })
+                    // })
+                    closeForm()
+                },
+                error: function () {
+                    alert('خطا در ارسال داده ها');
+                    addQuestionForm.children[0].classList.remove('flex')
+                    addQuestionForm.children[0].classList.add('hidden')
+                }
+            });
+        }
+
+
+
+        let restaurant = document.getElementById('restaurant')
+        let restaurantList = document.getElementById('careerList')
+        let restaurantTitle = document.getElementById('restaurantTitle')
+        let restaurantType = document.getElementById('restaurantType')
+        let restaurantQrCount = document.getElementById('restaurantQrCount')
+        let restaurantPhone = document.getElementById('restaurantPhone')
+
+        function createRestaurant() {
+            restaurant.classList.remove('invisible')
+            restaurant.classList.remove('opacity-0')
+            block.classList.remove('invisible')
+            block.classList.remove('opacity-0')
+            group.classList.add('scale-95')
+            group.classList.add('opacity-0')
+            group.classList.add('invisible')
+        }
+
 
 
 
@@ -2969,15 +2892,14 @@
     let restaurantQrCount = document.getElementById('restaurantQrCount')
     let restaurantPhone = document.getElementById('restaurantPhone')
 
-    function createRestaurant() {
-        restaurant.classList.remove('invisible')
-        restaurant.classList.remove('opacity-0')
-        block.classList.remove('invisible')
-        block.classList.remove('opacity-0')
-        group.classList.add('scale-95')
-        group.classList.add('opacity-0')
-        group.classList.add('invisible')
-    }
+            $.ajax({
+                url: "{{ route('pageBlocks.edit') }}",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    'id': id
+                },
+                success: function (data) {
 
 
 
@@ -3263,63 +3185,65 @@
 
     // storeSocial
 
-    function storeSocialmedia(ev) {
-        ev.preventDefault();
+        // storeSocial
 
-        if (userNameCreate.value.trim() === "") {
-            userNameCreate.classList.add('border-1', 'border-red-500');
-            userNameCreate.parentElement.children[0].classList.remove('opacity-0');
-            return;
-        }
+        function storeSocialmedia(ev) {
+            ev.preventDefault();
 
-        const loader = storeSocialForm.children[0];
+            if (userNameCreate.value.trim() === "") {
+                userNameCreate.classList.add('border-1', 'border-red-500');
+                userNameCreate.parentElement.children[0].classList.remove('opacity-0');
+                return;
+            }
 
-        loader.classList.remove('hidden');
-        loader.classList.add('flex');
-        loader.innerHTML = `
+            const loader = storeSocialForm.children[0];
+
+            loader.classList.remove('hidden');
+            loader.classList.add('flex');
+            loader.innerHTML = `
             <div class="size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin"></div>
         `;
 
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': "{{ csrf_token() }}"
-            }
-        });
-
-        $.ajax({
-            url: "{{ route('socialAddress.store') }}",
-            type: 'POST',
-            dataType: 'json',
-            data: {
-                socialMedia_id: socialMedia_id_create.value,
-                page_id: "{{ $page->id }}",
-                userName: userNameCreate.value
-            },
-
-            success: function(datas) {
-
-                // بستن لودر
-                loader.classList.remove('flex');
-                loader.classList.add('hidden');
-
-                // پاک کردن فرم
-                userNameCreate.value = "";
-
-                // انتخاب اولین گزینه معتبر سلکت
-                if (socialMedia_id_create.options.length > 0) {
-                    socialMedia_id_create.selectedIndex = 0;
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
                 }
+            });
 
-                closeForm();
+            $.ajax({
+                url: "{{ route('socialAddress.store') }}",
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    socialMedia_id: socialMedia_id_create.value,
+                    page_id: "{{ $page->id }}",
+                    userName: userNameCreate.value
+                },
 
-                // ساخت مسیر آیکون
-                const iconPath = "{{ asset('storage') }}/" + datas.socialMedia.icon_path;
+                success: function (datas) {
 
-                // ساخت آیتم جدید
-                const div = document.createElement('div');
-                div.className = "lg:py-2";
+                    // بستن لودر
+                    loader.classList.remove('flex');
+                    loader.classList.add('hidden');
 
-                div.innerHTML = `
+                    // پاک کردن فرم
+                    userNameCreate.value = "";
+
+                    // انتخاب اولین گزینه معتبر سلکت
+                    if (socialMedia_id_create.options.length > 0) {
+                        socialMedia_id_create.selectedIndex = 0;
+                    }
+
+                    closeForm();
+
+                    // ساخت مسیر آیکون
+                    const iconPath = "{{ asset('storage') }}/" + datas.socialMedia.icon_path;
+
+                    // ساخت آیتم جدید
+                    const div = document.createElement('div');
+                    div.className = "lg:py-2";
+
+                    div.innerHTML = `
                     <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center">
                         ورود به ${datas.socialMedia.title}
                     </h3>
@@ -3372,19 +3296,19 @@
                     </div>
                 `;
 
-                // اضافه کردن به لیست شبکه‌های اجتماعی
-                socialLinks.appendChild(div);
-            },
+                    // اضافه کردن به لیست شبکه‌های اجتماعی
+                    socialLinks.appendChild(div);
+                },
 
-            error: function(xhr) {
-                loader.classList.remove('flex');
-                loader.classList.add('hidden');
+                error: function (xhr) {
+                    loader.classList.remove('flex');
+                    loader.classList.add('hidden');
 
-                alert('خطا در ارسال داده ها');
-                console.error(xhr.responseText);
-            }
-        });
-    }
+                    alert('خطا در ارسال داده ها');
+                    console.error(xhr.responseText);
+                }
+            });
+        }
 
     // editSocial
     function editSocial(id, socialId) {
@@ -3473,28 +3397,29 @@
         })
     }
 
-    // deleteSocial
-    function deleteMediaList(el, id) {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': "{{ csrf_token() }}"
-            }
-        })
-        $.ajax({
-            url: `{{ route('socialAddress.delete') }}`,
-            type: 'POST',
-            dataType: 'json',
-            data: {
-                'social_address_id': id
-            },
-            success: function(datas) {
-                el.parentElement.parentElement.parentElement.remove()
-            },
-            error: function() {
-                alert('خطا در بارگیری اطلاعات')
-            }
-        })
-    }
+        // deleteSocial
+        function deleteMediaList(el, id) {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                }
+            })
+            $.ajax({
+                url: `{{ route('socialAddress.delete') }}`,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    'social_address_id': id
+                },
+                success: function (datas) {
+                    el.parentElement.parentElement.parentElement.remove()
+                },
+                error: function () {
+                    alert('خطا در بارگیری اطلاعات')
+                }
+            })
+        }
+
 
 
 
@@ -3567,26 +3492,26 @@
         el.parentElement.parentElement.remove()
     }
 
-    // storeContactus
-    function storePageContactus(e, el) {
-        let key_input = document.getElementById('key_input')
-        let value_input = document.getElementById('value_input')
+        // storeContactus
+        function storePageContactus(e, el) {
+            let key_input = document.getElementById('key_input')
+            let value_input = document.getElementById('value_input')
 
-        let array = [];
-        let errorText = ""
-        e.preventDefault()
-        let createPageContactusRequire = document.querySelectorAll('.createPageContactusRequire')
-        let parentPageContacts = document.querySelectorAll('.parentPageContacts')
-        let flag = true
+            let array = [];
+            let errorText = ""
+            e.preventDefault()
+            let createPageContactusRequire = document.querySelectorAll('.createPageContactusRequire')
+            let parentPageContacts = document.querySelectorAll('.parentPageContacts')
+            let flag = true
 
-        createPageContactusRequire.forEach((item) => {
-            if (item.value == "") {
-                item.classList.add('border-1')
-                item.classList.add('border-red-500')
-                item.parentElement.children[0].classList.remove('opacity-0')
-                flag = false
-            }
-        })
+            createPageContactusRequire.forEach((item) => {
+                if (item.value == "") {
+                    item.classList.add('border-1')
+                    item.classList.add('border-red-500')
+                    item.parentElement.children[0].classList.remove('opacity-0')
+                    flag = false
+                }
+            })
 
         parentPageContacts.forEach((contactus) => {
             let datas = [contactus.children[1].value, contactus.children[3].value]
@@ -3620,13 +3545,27 @@
                     createPageContactus.children[0].classList.remove('flex')
                     createPageContactus.children[0].classList.add('hidden')
 
+                $.ajax({
+                    url: "{{ route('pageContacts.store') }}",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
 
-                    key_input.value = ""
-                    value_input.value = ""
+                        'datas': array,
+                        'page_id': "{{ $page->id }}",
+                    },
+                    success: function (response) {
+                        console.log(response.block.title)
+                        createPageContactus.children[0].classList.remove('flex')
+                        createPageContactus.children[0].classList.add('hidden')
 
-                    let mainDiv = document.createElement('div')
-                    mainDiv.className = "lg:py-2"
-                    let element = `
+
+                        key_input.value = ""
+                        value_input.value = ""
+
+                        let mainDiv = document.createElement('div')
+                        mainDiv.className = "lg:py-2"
+                        let element = `
                     <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
                         onclick='editTitle("${response.block.id}")'
                         data-block-id="${response.block.id}">
@@ -3753,43 +3692,43 @@
         });
 
 
-        addContactusForm.classList.remove('invisible');
-        addContactusForm.classList.remove('opacity-0');
-        addContactusForm.classList.add('top-1/2');
-        addContactusForm.classList.add('-translate-y-1/2');
-        addContactusForm.classList.remove('top-full');
-        addContactusForm.classList.remove('-translate-x-1/2');
-        addContactusForm.classList.add('w-2/3');
+            addContactusForm.classList.remove('invisible');
+            addContactusForm.classList.remove('opacity-0');
+            addContactusForm.classList.add('top-1/2');
+            addContactusForm.classList.add('-translate-y-1/2');
+            addContactusForm.classList.remove('top-full');
+            addContactusForm.classList.remove('-translate-x-1/2');
+            addContactusForm.classList.add('w-2/3');
+
+            addContactusForm.classList.add('mr-4');
 
         addContactusForm.classList.add('mr-4');
 
 
-    }
-
-    // add contactus to group
-    function addContactusToGroup(e) {
-        e.preventDefault();
-        let addContactusRequire = document.querySelectorAll('.addContactusRequire')
-        let flag = true
-        addContactusRequire.forEach((item) => {
-            if (item.value == "") {
-                item.classList.add('border-1')
-                item.classList.add('border-red-500')
-                item.parentElement.children[0].classList.remove('opacity-0')
-                flag = false
-            }
-        })
-        if (flag) {
+        // add contactus to group
+        function addContactusToGroup(e) {
+            e.preventDefault();
+            let addContactusRequire = document.querySelectorAll('.addContactusRequire')
+            let flag = true
+            addContactusRequire.forEach((item) => {
+                if (item.value == "") {
+                    item.classList.add('border-1')
+                    item.classList.add('border-red-500')
+                    item.parentElement.children[0].classList.remove('opacity-0')
+                    flag = false
+                }
+            })
+            if(flag){
 
 
-            let keyContactus = document.getElementById('add_key_input').value;
-            let valueContactus = document.getElementById('add_value_input').value;
-            let blockId = document.getElementById('add_contactus_block_id').value;
-            let addContactusForm = document.getElementById('addContactusForm')
-            let pcSection = document.getElementById('pc')
-            addContactusForm.children[0].classList.remove('hidden')
-            addContactusForm.children[0].classList.add('flex')
-            addContactusForm.children[0].innerHTML = `
+                let keyContactus = document.getElementById('add_key_input').value;
+                let valueContactus = document.getElementById('add_value_input').value;
+                let blockId = document.getElementById('add_contactus_block_id').value;
+                let addContactusForm = document.getElementById('addContactusForm')
+                let pcSection = document.getElementById('pc')
+                addContactusForm.children[0].classList.remove('hidden')
+                addContactusForm.children[0].classList.add('flex')
+                addContactusForm.children[0].innerHTML = `
                     <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
                 `;
 
@@ -3862,8 +3801,19 @@
                             </div>
                             `
 
-                    div.innerHTML = element
-                    currentContactusBlock.appendChild(div)
+                        div.innerHTML = element
+                        currentContactusBlock.appendChild(div)
+
+                        closeForm()
+                    },
+                    error: function () {
+                        alert('خطا در ارسال داده ها');
+                        addContactusForm.children[0].classList.remove('flex')
+                        addContactusForm.children[0].classList.add('hidden')
+                    }
+                });
+            }
+        }
 
                     closeForm()
                 },
@@ -3961,21 +3911,23 @@
         editContactusForm.children[0].innerHTML = `
                 <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
             `
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': "{{ csrf_token() }}"
-            }
-        })
-        $.ajax({
-            url: "{{ route('pageContacts.update') }}",
-            type: "POST",
-            dataType: "json",
-            data: {
-                'id': pageContactusId.value,
-                'key': edit_key_input.value,
-                'value': edit_value_input.value,
-                'page_id': "{{ $page->id }}"
-            },
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                }
+            })
+            $.ajax({
+                url: "{{ route('pageContacts.update') }}",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    'id': pageContactusId.value,
+                    'key': edit_key_input.value,
+                    'value': edit_value_input.value,
+                    'page_id': "{{ $page->id }}"
+                },
+
+                success: function (data) {
 
             success: function(data) {
 
@@ -3985,7 +3937,8 @@
                 edit_key_input.value = data.key;
                 edit_value_input.value = data.value;
 
-                document.querySelectorAll('.viewContactus').forEach((element) => {
+                        let contactId = element.getAttribute('data-view-pc-id') ||
+                            element.getAttribute('data-view-cp-id');
 
                     let contactId = element.getAttribute('data-view-pc-id') ||
                         element.getAttribute('data-view-cp-id');
@@ -4061,6 +4014,71 @@
                     <div class="loading-bar"></div>
                     </div>
                     `
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                    }
+                })
+
+                $.ajax({
+                    url: "{{ route('PD.store') }}",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        'description': page_description_title_create.value,
+                        'datas': array[0],
+                        'page_id': "{{ $page->id }}",
+                    },
+                    success: function (response) {
+                        console.log(response)
+                        console.log(response.descriptionStyle[0] + ' store style')
+                        console.log(response.descriptionStyle[1] + ' store style')
+                        createDescription.children[0].classList.remove('flex')
+                        createDescription.children[0].classList.add('hidden')
+                        page_description_title_create.value = ""
+                        size_input.value = ""
+                        direction_input.value = ""
+                        parentPDs.innerHTML = ""
+
+                        let mainDiv = document.createElement('div')
+                        mainDiv.className = "lg:py-2"
+                        let element = `
+                            <div class="text-gray-800 ${response.descriptionStyle[0]} ${response.descriptionStyle[1]} cursor-pointer viewDescriptionPage" onclick='editDescription("${response.description.id}" ,"${response.descriptionStyle[0]}" ,"${response.descriptionStyle[1]}" , "${response.block.id}" , this)' data-view-pd-id="${response.description.id}">${response.description.description}</div>
+                        `
+                        mainDiv.innerHTML = element
+                        pd.appendChild(mainDiv)
+                        closeForm()
+                    }
+                })
+            }
+
+        }
+
+
+
+        // edit description
+        let editDescriptionForm = document.querySelector('.editDescriptionForm')
+        let edit_size_input = document.getElementById('edit_size_input')
+        let edit_direction_input = document.getElementById('edit_direction_input')
+        let page_description_title_edit = document.getElementById('page_description_title_edit')
+        let PDId = document.getElementById('PDId')
+        let pdBlockId = document.getElementById('pdBlockId')
+        function editDescription(pdId, textStyle, directionStyle, pdBlockIdValue, el) {
+            console.log(textStyle)
+            console.log(directionStyle)
+            editDescriptionForm.classList.remove('invisible')
+            editDescriptionForm.classList.remove('opacity-0')
+            editDescriptionForm.children[0].classList.remove('hidden')
+            editDescriptionForm.children[0].classList.add('flex')
+            // pdEditForm.classList.remove('top-full')
+            // pdEditForm.classList.remove('top-0')
+            pdBlockId.value = pdBlockIdValue
+            globalElement = el
+            block.classList.remove('invisible')
+            block.classList.remove('opacity-0')
+            editDescriptionForm.children[0].innerHTML = `
+                <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
+            `
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': "{{ csrf_token() }}"
@@ -4146,97 +4164,42 @@
                     edit_size_input.setAttribute('data-size-edit', data.descriptionStyle[0])
                     edit_size_input.value = "متن کوچک"
                 }
-                if (data.descriptionStyle[0] == "text-20") {
-                    edit_size_input.setAttribute('data-size-edit', data.descriptionStyle[0])
-                    edit_size_input.value = "متن متوسط"
-                }
-                if (data.descriptionStyle[0] == "text-24") {
-                    edit_size_input.setAttribute('data-size-edit', data.descriptionStyle[0])
-                    edit_size_input.value = "متن بزرگ"
-                }
-                if (data.descriptionStyle[0] == "font-xs") {
-                    edit_size_input.setAttribute('data-size-edit', data.descriptionStyle[0])
-                    edit_size_input.value = "عنوان کوچک"
-                }
-                if (data.descriptionStyle[0] == "font-semibold") {
-                    edit_size_input.setAttribute('data-size-edit', data.descriptionStyle[0])
-                    edit_size_input.value = "عنوان متوسط"
-                }
-                if (data.descriptionStyle[0] == "font-bold") {
-                    console.log('font-bold console')
-                    edit_size_input.setAttribute('data-size-edit', data.descriptionStyle[0])
-                    edit_size_input.value = "عنوان بزرگ"
-                }
-                if (data.descriptionStyle[1] == "text-right") {
-                    console.log('text-right console')
-                    edit_direction_input.setAttribute('data-direction-edit', data.descriptionStyle[1])
-                    edit_direction_input.value = "راست چین"
-                }
-                if (data.descriptionStyle[1] == "text-center") {
-                    edit_direction_input.setAttribute('data-direction-edit', data.descriptionStyle[1])
-                    edit_direction_input.value = "وسط چین"
-                }
-                if (data.descriptionStyle[1] == "text-left") {
-                    edit_direction_input.setAttribute('data-direction-edit', data.descriptionStyle[1])
-                    edit_direction_input.value = "چپ چین"
-                }
-                PDId.value = data.pd.id
-            },
-            error: function() {
-                alert('خطا در بارگذاری اطلاعات')
-            }
-        })
-    }
-
-    // update pageDescription
-    function updatePageDescription(e) {
-        e.preventDefault()
-        editDescriptionForm.children[0].classList.remove('hidden')
-        editDescriptionForm.children[0].classList.add('flex')
-        editDescriptionForm.children[0].innerHTML = `
-                <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
-            `
-        let parentPDs = document.querySelectorAll('.parentPDsEdit')
-        let array = []
-        parentPDs.forEach((pd) => {
-            let datas = [pd.children[1].children[0].children[1].getAttribute('data-size-edit'), pd.children[3].children[0].children[1].getAttribute('data-direction-edit')]
-            array.push(datas)
-        })
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': "{{ csrf_token() }}"
-            }
-        })
-        $.ajax({
-            url: "{{ route('PD.update') }}",
-            type: "POST",
-            dataType: "json",
-            data: {
-                'id': PDId.value,
-                'description': page_description_title_edit.value,
-                'datas': array[0],
-                'page_id': "{{ $page->id }}"
-            },
-            success: function(data) {
-                console.log(data)
-                console.log(data.descriptionStyle[0])
-                console.log(data.descriptionStyle[1])
-                let children = pd.children
-                page_description_title_edit.value = data.pd.description
-                editDescriptionForm.children[0].classList.remove('flex')
-                editDescriptionForm.children[0].classList.add('hidden')
-                for (let child of children) {
-                    // let id =  child.children[0].getAttribute('data-view-pd-id')
-                    // if(id == data.pd.block_id){
-                    child.innerHTML = ""
-                    let mainDiv = document.createElement('div')
-                    mainDiv.classList = "lg:py-2"
-                    let element = `
+            })
+            $.ajax({
+                url: "{{ route('PD.update') }}",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    'id': PDId.value,
+                    'description': page_description_title_edit.value,
+                    'datas': array[0],
+                    'page_id': "{{ $page->id }}"
+                },
+                success: function (data) {
+                    console.log(data)
+                    console.log(data.descriptionStyle[0])
+                    console.log(data.descriptionStyle[1])
+                    let children = pd.children
+                    page_description_title_edit.value = data.pd.description
+                    editDescriptionForm.children[0].classList.remove('flex')
+                    editDescriptionForm.children[0].classList.add('hidden')
+                    for(let child of children){
+                        // let id =  child.children[0].getAttribute('data-view-pd-id')
+                        // if(id == data.pd.block_id){
+                        child.innerHTML = ""
+                        let mainDiv = document.createElement('div')
+                        mainDiv.classList = "lg:py-2"
+                        let element = `
                                     <div class="text-gray-800 ${data.descriptionStyle[0]} ${data.descriptionStyle[1]} cursor-pointer viewDescription" onclick='editDescription(${data.pd.id} ,"${data.descriptionStyle[0]}" ,"${data.descriptionStyle[1]}", "${data.pd.block_id}", this)' data-view-pd-id="${data.pd.id}">${data.pd.description}</div>
                                 `
-                    mainDiv.innerHTML = element
-                    child.appendChild(mainDiv)
-                    // }
+                        mainDiv.innerHTML = element
+                        child.appendChild(mainDiv)
+                        // }
+                    }
+                    closeForm()
+                },
+                error: function () {
+                    alert('خطا در ارسال داده')
                 }
                 closeForm()
             },
@@ -4305,7 +4268,12 @@
 
         let pageId = document.getElementById('page_id')
 
-        formData.append('page_id', pageId.value)
+                let formData = new FormData();
+
+                let pageId = document.getElementById('page_id')
+
+                formData.append('page_id', pageId.value)
+
 
 
         if (coverImage) {
@@ -4349,6 +4317,46 @@
                 if (response.subTitle) {
                     pageSubTitle.innerText = response.subTitle
                 }
+
+                formData.append('_token', "{{ csrf_token() }}")
+
+                $.ajax({
+                    url: "{{ route('pages.saveAll') }}",
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function(response) {
+                        console.log(response);
+                        let titleInput = document.getElementById('titleInput')
+                        let subTitleInput = document.getElementById('subTitleInput')
+                        let pageCover = document.getElementById('pageCover')
+                        let pageLogo = document.getElementById('pageLogo')
+                        let pageTitle = document.getElementById('pageTitle')
+                        let pageSubTitle = document.getElementById('pageSubTitle')
+                        if(response.logo_path){
+                            pageLogo.setAttribute('src' ,  "{{ asset('storage/') }}/" + response.logo_path)
+                        }
+                        if(response.cover_path){
+                            pageCover.setAttribute('src' ,  "{{ asset('storage/') }}/" + response.cover_path)
+                        }
+                        if (response.title) {
+                            pageTitle.innerText = response.title
+                        }
+                        if (response.subTitle) {
+                            pageSubTitle.innerText = response.subTitle
+                        }
+
+
+                        pup_up_edit('close')
+
+                    },
+                    error: function() {
+                        alert('خطا در ذخیره اطلاعات');
+                    }
+                });
+            }
+
 
 
                 pup_up_edit('close')

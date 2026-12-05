@@ -214,7 +214,7 @@
                                         
                         @foreach ($datas['pages'] as $data)
 
-                            <a href="{{ url('/' . $data->user_name) }}"
+                            <a href="{{ url('/' . $data->social_qr_codes->slug) }}"
                             class="block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-[#ff9018] hover:shadow-md transition">
 
                                 {{-- کاور صفحه --}}
