@@ -4,57 +4,52 @@
 
 @section('content')
 
-<div class="w-full max-w-6xl mx-auto px-3 sm:px-5 pb-8 space-y-6">
+<div class="w-full max-w-6xl mx-auto px-3 sm:px-5 pb-8 space-y-6 pt-5">
 
     {{-- Header --}}
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    
+    <div class="flex flex-row justify-between gap-3">
+        {{-- Header --}}
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#101d38]"></span>
+                    <span>مدیریت پلتفرم</span>
+                </div>
 
-        <div>
-            <div class="flex items-center gap-2 mb-2">
-                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                <span class="text-xs text-gray-400 font-medium">مدیریت پلتفرم</span>
+                <h2 class="text-base lg:text-lg font-black text-slate-800">
+                    همه صفحه‌ها
+                </h2>
             </div>
+        </div>
+        {{-- Statistics --}}
+        <div class="flex items-center gap-2">
+            <div class="inline-flex items-center gap-3 bg-white border border-slate-100
+                rounded-xl px-3 py-2">
+                <div class="size-8 rounded-lg bg-[#e9edf5] text-[#101d38]
+                    flex items-center justify-center">
+                    <svg class="size-4" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <rect x="4" y="4" width="16" height="16" rx="3"
+                            stroke-width="1.8"/>
+                        <path d="M8 9h8M8 13h5" stroke-width="1.8"
+                            stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="text-xs text-slate-400">
+                    همه صفحه ها 
+                </span>
+                <span class="text-sm font-black text-[#101d38] in-fa">
+                    {{ count($pages) }}
+                </span>
 
-            <h2 class="text-xl font-black text-slate-800">
-                همه صفحه‌ها
-            </h2>
-
-            
+            </div>
         </div>
 
     </div>
 
 
-    @if (count($pages))
-
-        {{-- Statistics --}}
-        <div class="grid grid-cols-2 gap-3">
-
-            <div class="bg-white border border-gray-100 rounded-2xl p-4 sm:p-5">
-                <div class="flex items-center justify-between gap-2">
-
-                    <div>
-                        <p class="text-xs text-gray-400">کل صفحات</p>
-
-                        <p class="text-2xl font-black text-slate-800 mt-2 in-fa">
-                            {{ count($pages) }}
-                        </p>
-                    </div>
-
-                    <div class="size-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                        <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect x="4" y="4" width="16" height="16" rx="3" stroke-width="1.8"/>
-                            <path d="M8 9h8M8 13h5" stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-
-                </div>
-            </div>
-
-
-            
-        </div>
-
+        @if (count($pages))
 
         {{-- Pages Form --}}
         <form action="{{ route('pages.deleteAll') }}"

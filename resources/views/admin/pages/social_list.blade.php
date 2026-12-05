@@ -4,45 +4,64 @@
 
 @section('content')
     <div class="w-full max-w-6xl mx-auto px-3 sm:px-5 pb-8 space-y-6 pt-5">
-
         {{-- Header --}}
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-               
+        
+<div class="w-full flex flex-col gap-3">
 
-                <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
-                    <span>مدیریت صفحات</span>
-                    <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m9 18 6-6-6-6" />
-                    </svg>
-                    <span class="text-[#142033] font-semibold">ایجاد دسته جدید</span>
-                </div>
+    {{-- Header --}}
+    <div class="flex items-center justify-between gap-3">
 
-                <h2 class="lg:text-xl font-black text-slate-800">
-                    صفحه‌های من
-                </h2>
-            </div>
-        </div>
-            {{-- Statistics --}}
-            <div class="grid grid-cols-2 gap-3">
-                <div class="bg-white border border-gray-100 rounded-2xl py-2 px-4 sm:p-5">
-                    <div class="flex items-center justify-between">
-                        
-                            <p class="text-xs text-gray-400">تعداد صفحات</p>
-                            <p class="text-2xl font-black text-slate-800 mt-2 in-fa">
-                                {{ count(Auth::user()->pages) }}
-                            </p>
-                        
-                    </div>
-                </div>
-                <a href="{{ route('pages.create') }}"
-                class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-blue-600/20 transition">
-                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5" />
+        <div class="min-w-0 flex flex-col gap-1">
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                <span>مدیریت صفحات</span>
+                <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m9 18 6-6-6-6" />
                 </svg>
-                ایجاد صفحه جدید
-            </a>
+                <span class="text-[#142033] font-semibold">
+                    صفحه‌های من
+                </span>
             </div>
+
+            <h2 class="text-base lg:text-lg font-black text-slate-800">
+                صفحه‌های من
+            </h2>
+        </div>
+
+        <a href="{{ route('pages.create') }}"
+            class="shrink-0 inline-flex items-center justify-center gap-2
+            bg-[#101d38] hover:bg-[#091329] text-white text-xs sm:text-sm
+            font-bold px-3 sm:px-4 py-2.5 rounded-xl transition">
+
+            <svg class="size-4" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" d="M12 5v14m7-7H5" />
+            </svg>
+
+            ایجاد صفحه جدید
+        </a>
+
+    </div>
+
+    {{-- Statistics --}}
+    <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-3 bg-white border border-slate-100
+            rounded-xl px-3 py-2">
+
+            <span class="text-xs text-slate-400">
+                تعداد صفحات
+            </span>
+
+            <span class="text-sm font-black text-[#101d38] in-fa">
+                {{ count(Auth::user()->pages) }}
+            </span>
+
+        </div>
+    </div>
+
+</div>
+
 
             @if (count(Auth::user()->pages))
             {{-- Pages --}}
