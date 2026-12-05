@@ -110,7 +110,7 @@
                                     <div class="relative">
                                         <input id="user_name" type="text" name="user_name" placeholder="مثلاً: mohammad"
                                             required dir="ltr" value="{{ old('user_name', $page->user_name) }}"
-                                            class="w-full h-12 px-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-semibold text-[#142033] placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">
+                                            class="w-full h-10 px-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-semibold text-[#142033] placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">
                                     </div>
                                     @error('user_name')
                                         <p class="text-[11px] text-red-400">
@@ -131,7 +131,7 @@
                                     <input id="page_title" type="text" name="title"
                                         placeholder="عنوان صفحه را وارد کنید" required
                                         value="{{ old('title', $page->title) }}"
-                                        class="w-full h-12 px-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-semibold text-[#142033] placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">
+                                        class="w-full h-10 px-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-semibold text-[#142033] placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">
                                     @error('title')
                                         <p class="text-[11px] text-red-400">
                                             {{ $message }}
@@ -153,7 +153,7 @@
                                     <input id="page_subtitle" type="text" name="subTitle"
                                         placeholder="یک جمله کوتاه برای معرفی صفحه"
                                         value="{{ old('subTitle', $page->subTitle) }}"
-                                        class="w-full h-12 px-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-semibold text-[#142033] placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">
+                                        class="w-full h-10 px-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-semibold text-[#142033] placeholder:text-slate-400 outline-none transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100">
                                     @error('subTitle')
                                         <p class="text-[11px] text-red-400">
                                             {{ $message }}
@@ -170,7 +170,7 @@
                                     </label>
 
                                     <select name="category_id" id="category_id"
-                                        class="w-full h-12 px-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-semibold text-[#142033] outline-none transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100 cursor-pointer">
+                                        class="w-full h-10 px-4 rounded-xl border-1 border-slate-200 bg-slate-50 text-sm font-semibold text-[#142033] outline-none transition focus:bg-white focus:border-[#142033] focus:ring-4 focus:ring-slate-100 cursor-pointer">
 
                                         <option value="" selected disabled>
                                             دسته‌بندی موردنظر را انتخاب کنید
