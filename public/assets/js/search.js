@@ -5,13 +5,13 @@ let socialMedias = document.querySelectorAll('.socialMedias')
 let fromDate = document.getElementById('fromDate')
 let toDate = document.getElementById('toDate')
 let timeout
-searchInput.addEventListener('input', ()=>{
-    clearTimeout(timeout)
-    timeout = setTimeout(()=>{
-        filters.keyword = searchInput.value
-        getFilters()
-    }, 500)
-})
+// searchInput.addEventListener('input', ()=>{
+//     clearTimeout(timeout)
+//     timeout = setTimeout(()=>{
+//         filters.keyword = searchInput.value
+//         getFilters()
+//     }, 500)
+// })
 
 categories.forEach(category=>{
     category.addEventListener('change', ()=>{

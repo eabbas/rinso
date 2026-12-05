@@ -4,7 +4,7 @@
 
     
     <main>
-        <section class="pt-5 sm:pt-8 lg:pt-9">
+        {{-- <section class="pt-5 sm:pt-8 lg:pt-9">
             <div class="w-[calc(100%-24px)] sm:w-[calc(100%-40px)] xl:max-w-[1240px] mx-auto">
                 <div
                     class="max-w-[1000px] mx-auto text-center bg-[#111e2e] rounded-2xl sm:rounded-[26px] px-3 sm:px-6 md:px-12 py-8 sm:py-10 md:py-14 relative overflow-hidden">
@@ -41,7 +41,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> --}}
         <section class="w-[calc(100%-24px)] sm:w-[calc(100%-40px)] xl:max-w-[1240px] mx-auto py-8 sm:py-10 lg:py-11">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
                 <div>
