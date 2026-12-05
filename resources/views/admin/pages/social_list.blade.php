@@ -21,44 +21,30 @@
                 <h2 class="lg:text-xl font-black text-slate-800">
                     صفحه‌های من
                 </h2>
-
-
             </div>
-
-            <a href="{{ route('pages.create') }}"
+        </div>
+            {{-- Statistics --}}
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white border border-gray-100 rounded-2xl py-2 px-4 sm:p-5">
+                    <div class="flex items-center justify-between">
+                        
+                            <p class="text-xs text-gray-400">تعداد صفحات</p>
+                            <p class="text-2xl font-black text-slate-800 mt-2 in-fa">
+                                {{ count(Auth::user()->pages) }}
+                            </p>
+                        
+                    </div>
+                </div>
+                <a href="{{ route('pages.create') }}"
                 class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-blue-600/20 transition">
                 <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5" />
                 </svg>
                 ایجاد صفحه جدید
             </a>
-        </div>
-
-
-        @if (count(Auth::user()->pages))
-
-            {{-- Statistics --}}
-            <div class="grid grid-cols-2 gap-3">
-                <div class="bg-white border border-gray-100 rounded-2xl p-4 sm:p-5">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-gray-400">تعداد صفحات</p>
-                            <p class="text-2xl font-black text-slate-800 mt-2 in-fa">
-                                {{ count(Auth::user()->pages) }}
-                            </p>
-                        </div>
-
-                        <div class="size-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                            <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <rect x="4" y="4" width="16" height="16" rx="3" stroke-width="1.8" />
-                                <path d="M8 9h8M8 13h5" stroke-width="1.8" stroke-linecap="round" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
             </div>
 
-
+            @if (count(Auth::user()->pages))
             {{-- Pages --}}
             <form action="{{ route('pages.deleteAll') }}" method="post" id="pagesForm" class="space-y-4">
 
