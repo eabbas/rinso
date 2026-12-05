@@ -10,7 +10,7 @@ use App\Models\socialMedia;
 use App\Models\User;
 use App\Models\page_category;
 use Illuminate\Http\Request;
-
+use Log;
 class SearchController extends Controller
 {
     public function search(Request $request)

@@ -4,59 +4,24 @@
 
     
     <main>
-        {{-- <section class="pt-5 sm:pt-8 lg:pt-9">
-            <div class="w-[calc(100%-24px)] sm:w-[calc(100%-40px)] xl:max-w-[1240px] mx-auto">
-                <div
-                    class="max-w-[1000px] mx-auto text-center bg-[#111e2e] rounded-2xl sm:rounded-[26px] px-3 sm:px-6 md:px-12 py-8 sm:py-10 md:py-14 relative overflow-hidden">
-                    <p
-                        class="text-[11px] sm:text-[13px] md:text-[14px] leading-7 sm:leading-8 text-slate-300 mt-2 mb-6 sm:mb-8">
-                        بین صفحه‌های رینسو بگرد؛ از اسم و آیدی تا خدمات، شبکه‌های اجتماعی و وب‌سایت.
-                    </p>
-                    <div
-                        class="flex items-center gap-2 sm:gap-3 bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-1.5 sm:p-2 pr-3 sm:pr-4 max-w-[760px] mx-auto shadow-[0_14px_38px_rgba(17,30,46,0.12)] focus-within:border-[#ffb45e] focus-within:ring-4 focus-within:ring-orange-500/10 transition">
-
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.8">
-                            <circle cx="11" cy="11" r="7.2" />
-                            <path d="m16.5 16.5 4 4" />
-                        </svg>
-
-                        <input id="searchInput" type="search"
-                        value="{{ $searchTitle ?? '' }}"
-                        class="w-full min-w-0 outline-none text-[11px] sm:text-[14px] text-slate-800 placeholder:text-slate-400 bg-transparent py-3"
-                        placeholder="مثلاً: طراح سایت، @username، نام برند یا آدرس سایت..."
-                        autocomplete="off">
-                    </div>
-                    <div class="flex flex-wrap items-center justify-center gap-2 mt-5 text-[10px] sm:text-[12px]">
-                        <span class="text-slate-400 ml-1">جست‌وجوهای پرطرفدار:</span>
-
-                        <button class="suggest text-slate-300 hover:text-[#ff9018] underline underline-offset-4"
-                            data-q="طراحی سایت">طراحی سایت</button>
-                        <button class="suggest text-slate-300 hover:text-[#ff9018] underline underline-offset-4"
-                            data-q="فروشگاه">فروشگاه</button>
-                        <button class="suggest text-slate-300 hover:text-[#ff9018] underline underline-offset-4"
-                            data-q="آموزش">آموزش</button>
-                        <button class="suggest text-slate-300 hover:text-[#ff9018] underline underline-offset-4"
-                            data-q="مشاور">مشاور</button>
-                    </div>
-                </div>
-            </div>
-        </section> --}}
         <section class="w-[calc(100%-24px)] sm:w-[calc(100%-40px)] xl:max-w-[1240px] mx-auto py-8 sm:py-10 lg:py-11">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
                 <div>
                     <div class="flex items-center gap-2 text-[10px] sm:text-[11px] text-slate-400 mb-2">
                         <span>خانه</span>
                         <span>/</span>
-                        <span class="text-[#d97706]">کشف صفحات</span>
+                        <span class="text-[#d97706]">جستجو</span>
                     </div>
+
                     <h2 class="text-[18px] sm:text-[22px] font-extrabold text-[#142033]">
                         <span class="inline-block w-1.5 h-5 rounded-full bg-[#ff9018] ml-2 align-middle"></span>
-                        صفحه‌هایی برای کشف کردن
+                        @if($datas['title'] != "")
+                        نتایج جستجو برای ( {{ $datas['title'] }} )
+                        @else 
+                        جستجو
+                        @endif
                     </h2>
-                    <p class="text-[11px] sm:text-[13px] text-slate-500 mt-1.5">
-                        اشخاص، متخصص‌ها و کسب‌وکارهای موردنظرت رو پیدا کن.
-                    </p>
+                   
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="text-[11px] sm:text-[12px] text-slate-500 shrink-0">مرتب‌سازی:</span>
@@ -200,13 +165,9 @@
                 
                 <div class="results-area min-w-0 order-2">
                     <div class="flex items-center justify-between gap-3 mb-4">
-                        <strong id="resultCount" class="text-[#142033]">
+                        <strong id="resultCount" class="text-[#142033] in-fa">
                             {{ $datas['pages']->count() }}
                         </strong>
-                        <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-400">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            صفحه‌های عمومی رینسو
-                        </div>
                     </div>
                     <div id="profileGrid"
                         class="profile-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
@@ -307,7 +268,7 @@
                         همه راه‌های ارتباطی و شبکه‌های اجتماعیت رو یک‌جا جمع کن.
                     </p>
                 </div>
-                <a href="#"
+                <a href="{{ route('pages.create') }}"
                     class="relative z-10 bg-[#ff9018] hover:bg-[#f1840d] text-white rounded-xl px-5 py-3.5 text-[11px] sm:text-[12px] font-bold text-center transition shrink-0">
                     شروع رایگان
                     <span class="mr-2">←</span>
