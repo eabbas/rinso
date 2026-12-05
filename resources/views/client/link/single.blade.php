@@ -6,7 +6,7 @@
 
     {{--    <div class="2xl:container w-11/12 lg:max-w-xl mb-10 mx-auto"> --}}
     <div class="2xl:w-max-130 w-11/12 lg:max-w-xl mb-10 mx-auto">
-        <div class="w-full my-5 flex flex-col relative">
+        <div class="w-full flex flex-col relative">
             <div class="flex flex-row justify-end items-center gap-3 lg:gap-5">
                 <div class="w-full">
                     {{-- page qr code --}}
