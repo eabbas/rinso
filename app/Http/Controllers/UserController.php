@@ -532,18 +532,15 @@ class UserController extends Controller
             ->first();
 
         $isNewUser = !$user;
-        $password = null;
 
-        if ($validate['filled']('password')) {
-            $password = Hash::make($validate['password']);
-        }
+        $password = Hash::make($validate['password']);
         $path = $user ? $user->main_image : null;
 
-        if ($validate['hasFile']('main_image')) {
-            $name = $validate['file']('main_image')->getClientOriginalName();
+        if (isset($validate['main_image'])) {
+            $name = $validate['main_image']->getClientOriginalName();
             $fullName = time() . '_' . $name;
 
-            $path = $validate['file']('main_image')->storeAs(
+            $path = $validate['main_image']->storeAs(
                 'images',
                 $fullName,
                 'public'
@@ -564,7 +561,7 @@ class UserController extends Controller
             ]);
 
             $user = User::findOrFail($user_id);
-            if ($validate['filled']('ref_code')) {
+            if (isset($validate['ref_code'])) {
 
                 $ref_user = User::where('ref_code', $validate['ref_code'])
                     ->where('id', '!=', $user->id)
