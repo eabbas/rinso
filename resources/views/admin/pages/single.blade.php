@@ -6,8 +6,21 @@
 @section('content')
     <div class="w-full max-w-[1120px] mx-auto relative text-[#172238] [direction:rtl] [&_h2]:text-[#172238] [&_h3]:text-[#172238] [&_h3]:text-sm [&_h3]:font-extrabold [&_h3]:text-right [&_h3]:mb-3 [&_.rinso-action-btn]:inline-flex [&_.rinso-action-btn]:items-center [&_.rinso-action-btn]:justify-center [&_.rinso-action-btn]:size-11 [&_.rinso-action-btn]:min-w-11 [&_.rinso-action-btn]:rounded-xl [&_.rinso-action-btn]:p-0 [&_.rinso-action-btn]:cursor-pointer [&_.rinso-action-btn_svg]:size-[17px] [&_.rinso-action-edit]:bg-[#101d38] [&_.rinso-action-edit]:text-white [&_.rinso-action-delete]:bg-[#fff0ee] [&_.rinso-action-delete]:text-[#bd3d36] [&_.rinso-action-delete]:border [&_.rinso-action-delete]:border-[#ffded9] [&_.faqBox]:w-full [&_.faqBox]:min-w-0 [&_.contactusBox]:w-full [&_.contactusBox]:min-w-0 [&_.faqBox>div:first-child]:rounded-[13px] [&_.faqBox>div:first-child]:border [&_.faqBox>div:first-child]:border-[#e8ebf1] [&_.faqBox>div:first-child]:bg-[#f8f9fc] [&_.faqBox>div:first-child]:px-3.5 [&_.faqBox>div:first-child]:py-3 [&_.contactusBox>div:first-child]:rounded-[13px] [&_.contactusBox>div:first-child]:border [&_.contactusBox>div:first-child]:border-[#e8ebf1] [&_.contactusBox>div:first-child]:bg-[#f8f9fc] [&_.contactusBox>div:first-child]:px-3.5 [&_.contactusBox>div:first-child]:py-3 [&_.form]:max-w-full [&_.form]:overflow-x-hidden [&_.form]:overflow-y-auto [&_.form]:overscroll-contain [&_.form]:rounded-[18px] [&_.form]:border [&_.form]:border-[#e8ebf1] [&_.form]:bg-white [&_.form]:p-5 [&_.form]:shadow-[0_20px_60px_#09132930] [&_.form]:max-h-[calc(100dvh-200px)] [&_.form_h2]:text-[#101d38] [&_.form_h2]:text-base [&_.form_h2]:font-extrabold [&_.form_h3]:text-[#101d38] [&_.form_h3]:text-base [&_.form_h3]:font-extrabold [&_.form_button]:min-h-11 [&_.form_button]:rounded-[11px] [&_.form_button]:bg-[#101d38] [&_.form_button]:px-[18px] [&_.form_button]:py-2.5 [&_.form_button]:font-bold [&_.form_button]:text-white [&_.form_button:hover]:bg-[#091329] [&_#group_button]:min-h-11 [&_#group_button]:rounded-[11px] [&_#group_button]:bg-[#101d38] [&_#group_button]:px-[18px] [&_#group_button]:py-2.5 [&_#group_button]:font-bold [&_#group_button]:text-white [&_#group]:max-w-full [&_#group]:overflow-x-hidden [&_#group]:rounded-[18px] [&_#group]:border [&_#group]:border-[#e8ebf1] [&_#group]:bg-white [&_#group]:shadow-[0_20px_60px_#09132930] [&_#group>div]:min-h-[54px] [&_#group>div]:border-[#e8ebf1] [&_#block]:z-[10000] [&_#block]:overflow-y-auto [&_#block]:overscroll-contain [&_#block]:bg-[#091329a8] [&_#block]:p-3 [&_#block]:backdrop-blur-md [&_#qrcode_card]:z-[10000] [&_#qrcode_card]:overflow-y-auto [&_#qrcode_card]:overscroll-contain [&_#qrcode_card]:bg-[#091329a8] [&_#qrcode_card]:p-3 [&_#qrcode_card]:backdrop-blur-md [&_#block>div]:min-h-full [&_#block>div]:items-center [&_#qrcode_card>div]:min-h-full [&_#qrcode_card>div]:items-center [&_#qrcode_card>div>div]:w-full [&_#qrcode_card>div>div]:max-w-[360px] [&_#qrcode_card>div>div]:rounded-[18px] [&_#qrcode_card>div>div]:p-[18px] [&_#qrcode_card>div>div]:shadow-[0_20px_60px_#0003] [&_button]:touch-manipulation [&_a]:touch-manipulation [&_[onclick]]:touch-manipulation [&_button:focus-visible]:outline [&_button:focus-visible]:outline-[3px] [&_button:focus-visible]:outline-[#ff941866] [&_button:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline [&_a:focus-visible]:outline-[3px] [&_a:focus-visible]:outline-[#ff941866] [&_a:focus-visible]:outline-offset-2 max-lg:w-full max-lg:[&_.form]:p-4 max-lg:[&_.rinso-shell]:mt-2.5 max-lg:[&_.rinso-shell]:rounded-[17px] max-lg:[&_.rinso-shell]:gap-5 max-lg:[&_.rinso-shell]:p-5 max-lg:[&_.form]:max-h-[calc(100dvh-200px)] max-lg:[&_#group]:w-full max-lg:[&_#group]:max-h-[calc(100dvh-200px)] max-lg:[&_#group]:overflow-y-auto max-lg:[&_#block>div]:w-full max-lg:[&_#block>div]:float-none max-lg:[&_#block>div]:justify-center max-lg:[&_#qrcode_card>div]:w-full max-lg:[&_#qrcode_card>div]:float-none max-lg:[&_#qrcode_card>div]:justify-center max-[640px]:[&_.rinso-shell]:gap-3.5 max-[640px]:[&_.rinso-shell]:p-[11px] max-[640px]:[&_.rinso-shell>.w-full.flex.flex-row.justify-between]:flex-wrap max-[640px]:[&_.rinso-shell>.w-full.flex.flex-row.justify-between]:items-center max-[640px]:[&_.form]:w-[calc(100vw-20px)] max-[640px]:[&_.form]:max-w-[560px] max-[640px]:[&_.form]:max-h-[calc(100dvh-20px)] max-[640px]:[&_.form]:rounded-[15px] max-[640px]:[&_.form]:p-3.5 max-[640px]:[&_#group]:w-full max-[640px]:[&_#qrcode_card>div>div]:max-w-[340px] max-[640px]:[&_#pup_up_edit_profile_box]:max-h-[calc(100dvh-200px)] [motion-reduce_*]:transition-none">
         <div class="rinso-shell w-full mt-4 sm:mt-5 p-3 sm:p-5 bg-[#f4f6fa] flex flex-col gap-5 pb-40 rounded-[22px] border border-[#e8ebf1] shadow-[0_14px_40px_#101d3810]">
-            <div class="w-full flex flex-row justify-between items-center gap-3 pb-5">
-                <div>
+            <div class="w-full flex flex-row justify-end items-center gap-3 pb-5">
+                 <div>
+                    <a href="{{ route('client.loadPage', [$page->social_qr_codes->slug]) }}"
+                       class="group inline-flex items-center justify-center p-2 rounded-md bg-gray-200 cursor-pointer transition-all duration-700 ease-in-out hover:bg-gray-300 active:bg-gray-400 active:rounded-full active:scale-95">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="size-4 transition-transform duration-700 ease-in-out group-active:scale-95 group-active:-translate-y-0.5"
+                             viewBox="0 0 576 512">
+
+                            <path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/>
+                        </svg>
+                    </a>
+
+                </div>
+                <div class="flex items-center">
                     {{-- page qr code --}}
                     <div class="w-full h-dvh fixed top-0 right-0 z-999 bg-black/50 invisible opacity-0 transition-all duration-300"
                          id="qrcode_card">
@@ -56,23 +69,7 @@
                         </svg>
                     </a>
                 </div>
-                <div>
-                    <a href="{{ route('client.loadPage', [$page->social_qr_codes->slug]) }}"
-                       class="group inline-flex items-center justify-center p-2 rounded-md bg-gray-200 cursor-pointer
-           transition-all duration-700 ease-in-out
-           hover:bg-gray-300
-           active:bg-gray-400 active:rounded-full active:scale-95">
-
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             class="size-4 transition-transform duration-700 ease-in-out
-               group-active:scale-95 group-active:-translate-y-0.5"
-                             viewBox="0 0 576 512">
-
-                            <path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/>
-                        </svg>
-                    </a>
-
-                </div>
+               
             </div>
             <div onclick="addBlock('open')"
                  class="fixed bottom-22 right-6 lg:left-auto lg:right-[287px]
