@@ -5,7 +5,7 @@
 @section('content')
     <div class="w-full max-w-6xl mx-auto px-3 sm:px-5 pb-8 space-y-6 pt-5">
         {{-- Header --}}
-        
+
 <div class="w-full flex flex-col gap-3">
 
     {{-- Header --}}
