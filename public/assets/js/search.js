@@ -1,4 +1,3 @@
-let searchInput = document.getElementById('searchInput')
 let sortType = document.getElementById('sortType')
 let categories = document.querySelectorAll('.categories')
 let socialMedias = document.querySelectorAll('.socialMedias')
@@ -58,21 +57,21 @@ document.getElementById('clearFilters').addEventListener('click', () => {
         socialMedia.checked = false
     })
 
-    searchInput.value = ''
-    fromDate.value = ''
-    toDate.value = ''
+    fromDate.value = '1405/01/01'
+    toDate.value = now
 
-    sortType.value = 'desc';
+    sortType.value = 'desc'
 
     filters = {
         keyword: '',
         category: ['all'],
         socialMedia: ['all'],
-        fromDate: '',
-        toDate: '',
+        fromDate: '1405/01/01',
+        toDate: now,
         sortType: 'desc',
         sortBy: 'created_at'
     }
+    closeFilters()
     getFilters()
 })
 
@@ -102,10 +101,10 @@ function getFilters(){
 function loadDatas(datas) {
     let pages = datas;
 
-    let profileGrid = document.getElementById('profileGrid')
-    let resultCount = document.getElementById('resultCount')
-    let emptyState = document.getElementById('emptyState')
-    let loadMore = document.getElementById('loadMore')
+    let profileGrid = document.getElementById('profileGrid');
+    let resultCount = document.getElementById('resultCount');
+    let emptyState = document.getElementById('emptyState');
+    // let loadMore = document.getElementById('loadMore');
 
     profileGrid.innerHTML = '';
 
@@ -113,71 +112,105 @@ function loadDatas(datas) {
 
     if (pages.length === 0) {
         emptyState.classList.remove('hidden');
-        loadMore.classList.add('hidden');
+        // loadMore.classList.add('hidden');
         return;
     }
 
     emptyState.classList.add('hidden');
-    loadMore.classList.remove('hidden');
+    // loadMore.classList.remove('hidden');
 
-    pages.forEach(data => {
-        let a = document.createElement('a');
+    pages.forEach((data, index) => {
+        let tr = document.createElement('tr');
 
-        a.href = url + data.social_qr_codes.slug;
-
-        a.className = `group block bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:border-[#ff9018]/60 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-300`;
+        tr.className = 'group hover:bg-slate-50/70 transition-colors';
 
         let html = `
-    <div class="h-20 sm:h-28 relative bg-slate-100 overflow-visible">
+            <!-- Row Number -->
+            <td class="px-4 py-3.5 text-center">
 
-        <img
-            src="${data.cover_path ? storage + data.cover_path : url + 'assets/img/default-page.png'}"
-            alt="کاور ${data.title}"
-            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-        >
+                <span
+                    class="inline-flex size-7 items-center justify-center
+                    rounded-lg bg-slate-50 border border-slate-100
+                    text-xs font-black text-slate-500">
+                    ${index + 1}
+                </span>
 
-        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+            </td>
 
-        <div class="absolute -bottom-6 right-4 w-[58px] h-[58px] sm:w-[68px] sm:h-[68px] rounded-2xl border-[3px] border-white bg-white overflow-hidden shadow-md">
 
-            <img
-                src="${data.logo_path ? storage + data.logo_path : url + 'assets/img/default-page.png'}"
-                alt="لوگوی ${data.title}"
-                class="w-full h-full object-cover"
-            >
+            <!-- Image -->
+            <td class="px-4 py-3.5 text-center">
 
-        </div>
+                <a href="${url + data.social_qr_codes.slug}"
+                    class="relative inline-flex size-12 rounded-xl
+                    overflow-hidden bg-slate-100 border border-slate-100
+                    items-center justify-center">
 
-        <div class="absolute top-2 left-2 w-7 h-7 rounded-lg bg-white/90 backdrop-blur-sm flex items-center justify-center text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <img
+                        src="${data.logo_path ? storage + data.logo_path : url + 'assets/img/default-page.png'}"
+                        onerror="this.onerror=null;this.src='${url}assets/img/default-page.png'"
+                        alt="لوگوی ${data.title}"
+                        class="w-full h-full object-cover">
 
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M7 17 17 7M7 7h10v10"/>
-            </svg>
+                </a>
 
-        </div>
+            </td>
 
-    </div>
 
-    <div class="pt-8 sm:pt-10 px-3.5 sm:px-4 pb-4">
+            <!-- Title -->
+            <td class="px-4 py-3.5">
 
-        <h3 class="font-bold text-[12px] sm:text-[13px] text-[#142033] truncate group-hover:text-[#e47b0b] transition-colors">
-            ${data.title}
-        </h3>
+                <a href="${url + data.social_qr_codes.slug}"
+                    class="block text-sm font-black text-[#142033]
+                    hover:text-[#e47b0b] transition truncate">
 
-        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 truncate">
-            ${data.subTitle ?? ''}
-        </p>
+                    ${data.title}
 
-        <p class="text-[10px] sm:text-[11px] text-slate-500 leading-5 sm:leading-6 line-clamp-2 mt-2.5">
-            ${data.description ?? ''}
-        </p>
+                </a>
 
-    </div>
-`;
+                <p class="text-xs text-slate-400 mt-1 truncate">
+                    ${data.subTitle || 'بدون زیرعنوان'}
+                </p>
 
-        a.innerHTML = html;
-       profileGrid.appendChild(a)
-    })
+            </td>
+
+
+            <!-- Description -->
+            <td class="px-4 py-3.5">
+
+                <p class="text-xs text-slate-500 leading-6 line-clamp-2 max-w-lg">
+                    ${data.description || 'توضیحاتی ثبت نشده است.'}
+                </p>
+
+            </td>
+
+
+            <!-- View -->
+            <td class="px-4 py-3.5 text-center">
+
+                <a href="${url + data.social_qr_codes.slug}"
+                    title="مشاهده صفحه"
+                    class="inline-flex items-center justify-center gap-2
+                    h-9 px-3 rounded-xl bg-orange-50
+                    hover:bg-orange-100 text-[#d97706]
+                    text-xs font-bold transition whitespace-nowrap">
+
+                    <svg class="size-4" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" stroke-width="1.8" />
+                    </svg>
+
+                    مشاهده
+
+                </a>
+
+            </td>
+        `;
+
+        tr.innerHTML = html;
+        profileGrid.appendChild(tr);
+    });
 }
