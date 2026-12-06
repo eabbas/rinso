@@ -16,7 +16,7 @@
                     <h2 class="text-[18px] sm:text-[22px] font-bold text-[#142033]">
                         <span class="inline-block w-1.5 h-5 rounded-full bg-[#ff9018] ml-2 align-middle"></span>
                         @if ($datas['title'] != '')
-                            نتایج جستجو برای ( {{ $datas['title'] }} )
+                            نتایج جستجو برای " {{ $datas['title'] }} "
                         @else
                             جستجو
                         @endif
@@ -49,16 +49,47 @@
                         </div>
                     </div>
 
-                    <button type="button" onclick="openFilters()"
-                        class="w-10 h-10 flex items-center justify-center text-slate-500 bg-white border border-slate-200 rounded-xl lg:hidden hover:text-[#ff9018] hover:border-[#ff9018]/40 active:scale-95 transition-all"
-                        aria-label="باز کردن فیلترها">
+                   <button type="button" onclick="openFilters()"
+    class="w-10 h-10 flex items-center cursor-pointer justify-center text-slate-500 bg-white border border-slate-200 rounded-xl lg:hidden hover:text-[#ff9018] hover:border-[#ff9018]/40 active:scale-95 transition-all"
+    aria-label="باز کردن فیلترها">
 
-                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                d="M18.796 4H5.204a1 1 0 0 0-.753 1.659l5.302 6.058a1 1 0 0 1 .247.659v4.874a.5.5 0 0 0 .2.4l3 2.25a.5.5 0 0 0 .8-.4v-7.124a1 1 0 0 1 .247-.659l5.302-6.059c.566-.646.106-1.658-.753-1.658Z" />
-                        </svg>
-                    </button>
+    <svg xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 200 200"
+        fill="none"
+        class="w-5 h-5">
+
+        <path d="M34 36H170"
+            stroke="currentColor"
+            stroke-width="12"
+            stroke-linecap="round" />
+
+        <circle cx="102" cy="36" r="18"
+            fill="white"
+            stroke="currentColor"
+            stroke-width="12" />
+
+        <path d="M34 96H170"
+            stroke="currentColor"
+            stroke-width="12"
+            stroke-linecap="round" />
+
+        <circle cx="153" cy="96" r="18"
+            fill="white"
+            stroke="currentColor"
+            stroke-width="12" />
+
+        <path d="M34 156H170"
+            stroke="currentColor"
+            stroke-width="12"
+            stroke-linecap="round" />
+
+        <circle cx="51" cy="156" r="18"
+            fill="white"
+            stroke="currentColor"
+            stroke-width="12" />
+
+    </svg>
+</button>
 
                 </div>
             </div>
@@ -219,15 +250,11 @@
 
                         <div class="overflow-x-auto pb-5 [&::-webkit-scrollbar]:w-thin">
 
-                            <table class="w-full min-w-[650px] text-right border-collapse">
+                            <table class="w-full text-right border-collapse">
 
                                 {{-- Header --}}
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-100">
-
-                                        <th class="py-4 text-center text-xs font-bold text-slate-500 w-10">
-                                            ردیف
-                                        </th>
 
                                         <th class="px-4 py-4 text-center text-xs font-bold text-slate-500 w-16 lg:w-24">
                                             تصویر
@@ -236,10 +263,8 @@
                                         <th class="px-4 py-4 text-right text-xs font-bold text-slate-500 w-44">
                                             عنوان
                                         </th>
-{{-- 
-                                        <th class="px-4 py-4 text-right text-xs font-bold text-slate-500">
-                                            توضیحات
-                                        </th> --}}
+
+                                      
 
                                         <th class="px-4 py-4 text-center text-xs font-bold text-slate-500 w-28">
                                             مشاهده
@@ -255,18 +280,7 @@
                                     @foreach ($datas['pages'] as $data)
                                         <tr class="group hover:bg-slate-50/70 transition-colors">
 
-                                            {{-- Row Number --}}
-                                            <td class="py-3.5 text-center">
-
-                                                <span
-                                                    class="inline-flex size-5 items-center justify-center
-                                                    rounded-lg bg-slate-50 border border-slate-100
-                                                    text-xs font-bold text-slate-500 in-fa">
-                                                    {{ $loop->iteration }}
-                                                </span>
-
-                                            </td>
-
+                                          
 
                                             {{-- Image --}}
                                             <td class="py-3.5 text-center">
@@ -297,21 +311,14 @@
 
                                                 </a>
 
-                                                <p class="text-xs text-slate-400 mt-1 truncate max-w-40 lg:max-w-full">
+                                                <p class="text-xs text-slate-400 mt-1 truncate hidden lg:block lg:max-w-full">
                                                     {{ $data->subTitle ?: 'بدون زیرعنوان' }}
                                                 </p>
 
                                             </td>
 
 
-                                            {{-- Description --}}
-                                            {{-- <td class="px-4 py-3.5">
-
-                                                <p class="text-xs text-slate-500 leading-6 line-clamp-2 max-w-lg">
-                                                    {{ $data->description ?: 'توضیحاتی ثبت نشده است.' }}
-                                                </p>
-
-                                            </td> --}}
+                                          
 
 
                                             {{-- View --}}
@@ -381,20 +388,8 @@
                     </div>
 
 
-                    {{-- Load More --}}
-                    {{-- <div class="text-center mt-6 sm:mt-7">
 
-                        <button id="loadMore"
-                            class="bg-white border border-slate-200
-                                hover:border-[#ff9018] hover:text-[#d97706]
-                                rounded-xl px-6 py-3 text-[11px] sm:text-[12px]
-                                font-bold text-slate-600 transition">
-
-                            نمایش صفحه‌های بیشتر
-
-                        </button>
-
-                    </div> --}}
+                
                     <div class="flex items-center justify-end gap-3 my-4">
 
                         <div
@@ -416,31 +411,7 @@
             </div>
         </section>
         
-        <section class="w-[calc(100%-24px)] sm:w-[calc(100%-40px)] xl:max-w-[1240px] mx-auto pb-8 sm:pb-12">
-            <div
-                class="rounded-2xl bg-[#142033] px-5 py-6 sm:px-6 sm:py-8 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center justify-between gap-5 overflow-hidden relative">
-                <div class="relative z-10">
-                    <span class="text-[#ffb45e] text-[10px] sm:text-[11px] font-bold">
-                        نوبت توئه که دیده بشی
-                    </span>
-                    <h2 class="text-white text-[18px] sm:text-[20px] md:text-[23px] font-bold mt-2">
-                        صفحه اختصاصی خودت رو بساز.
-                    </h2>
-                    <p class="text-slate-300 text-[11px] sm:text-[12px] mt-2 leading-7">
-                        همه راه‌های ارتباطی و شبکه‌های اجتماعیت رو یک‌جا جمع کن.
-                    </p>
-                </div>
-                <a href="{{ route('pages.create') }}"
-                    class="relative z-10 bg-[#ff9018] hover:bg-[#f1840d] text-white rounded-xl px-5 py-3.5 text-[11px] sm:text-[12px] font-bold text-center transition shrink-0">
-                    شروع رایگان
-                    <span class="mr-2">←</span>
-                </a>
-                <div class="absolute -left-8 -bottom-24 w-64 h-64 rounded-full border border-white/10 pointer-events-none">
-                </div>
-                <div class="absolute -left-1 -bottom-16 w-44 h-44 rounded-full border border-white/10 pointer-events-none">
-                </div>
-            </div>
-        </section>
+   
     </main>
 
     <script>
