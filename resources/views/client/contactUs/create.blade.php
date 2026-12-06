@@ -3,12 +3,12 @@
 
 @section('content')
 
-<div class="min-h-screen bg-[#F5F7FA] py-12 md:py-16" dir="rtl">
+<div class="min-h-screen bg-[#F5F7FA] pt-8 lg:pt-12 pb-12 md:py-16" dir="rtl">
 
     <div class="mx-auto w-11/12 max-w-5xl">
 
         {{-- عنوان صفحه --}}
-        <div class="mb-10 text-center">
+        <div class="mb-4 lg:mb-10 text-center">
             <span class="inline-flex items-center gap-2 rounded-full bg-orange-500/10 px-4 py-2 text-sm font-bold text-[#FB9413]">
                 <span class="h-2 w-2 rounded-full bg-[#FB9413]"></span>
                 پشتیبانی و ارتباط با ما
@@ -27,7 +27,7 @@
             <div class="mb-6 flex justify-center">
                 <a href="{{ route('contactUs.myMessage') }}"
                    class="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-bold text-[#101827] shadow-sm transition hover:border-[#FB9413] hover:text-[#FB9413]">
-                    مشاهده تیکت‌های قبلی
+                    مشاهده پیام‌های قبلی
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                     </svg>
@@ -190,7 +190,7 @@
                             type="submit"
                             class="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#FB9413] px-8 py-4 text-sm font-black text-[#101827] shadow-lg shadow-orange-500/20 transition hover:-translate-y-1 hover:bg-[#FBA12F] hover:shadow-orange-500/30 sm:w-auto"
                         >
-                            ثبت تیکت
+                            ثبت 
 
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/>
