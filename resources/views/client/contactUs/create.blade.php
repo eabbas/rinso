@@ -53,12 +53,10 @@
                         </div>
 
                         <div>
-                            <h2 class="lg:text-xl font-black text-white">
+                            <h2 class="text-sm lg:text-xl font-bold text-white">
                                 فرم ارسال پیام
                             </h2>
-                            <p class="mt-2 text-sm text-gray-400">
-                                برای ثبت درخواست، اطلاعات زیر را تکمیل کنید.
-                            </p>
+                          
                         </div>
                     </div>
                 </div>
@@ -68,9 +66,52 @@
 
                     <div class="grid grid-cols-1 gap-x-8 gap-y-7 md:grid-cols-2">
 
+                        <div class="flex flex-col gap-3 md:col-span-2">
+                            <label for="title" class="text-xs lg:text-sm font-bold text-[#101827]">
+                               موضوع
+                                <span class="text-red-500">*</span>
+                            </label>
+
+                            <input
+                                id="title"
+                                type="text"
+                                name="title"
+                                value="{{ old('title') }}"
+                                placeholder="موضوع پیام خود را بنویسید"
+                                required
+                                class="h-12 w-full rounded-xl border border-gray-200 bg-[#F8FAFC] px-4 text-sm text-[#101827] outline-none transition placeholder:text-gray-400 focus:border-[#FB9413] focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            >
+
+                            @error('title')
+                                <span class="text-xs text-red-500">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        {{-- توضیحات --}}
+                        <div class="flex flex-col gap-3 md:col-span-2">
+                            <label for="description" clasus
+                            s="text-xs lg:text-sm font-bold text-[#101827]">
+                                توضیحات
+                                <span class="text-red-500">*</span>
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="2"
+                                placeholder="توضیحات و درخواست خود را اینجا بنویسید..."
+                                required
+                                class="w-full resize-y rounded-xl border border-gray-200 bg-[#F8FAFC] px-4 py-4 text-sm leading-8 text-[#101827] outline-none transition placeholder:text-gray-400 focus:border-[#FB9413] focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                            >{{ old('description') }}</textarea>
+
+                            @error('description')
+                                <span class="text-xs text-red-500">{{ $message }}</span>
+                            @enderror
+                        </div>
+
                         {{-- شماره موبایل --}}
                         <div class="flex flex-col gap-3">
-                            <label for="phoneNumber" class="text-sm font-bold text-[#101827]">
+                            <label for="phoneNumber" class="text-xs lg:text-sm font-bold text-[#101827]">
                                 شماره تماس
                                 <span class="text-red-500">*</span>
                             </label>
@@ -84,7 +125,7 @@
                                 required
                                 maxlength="11"
                                 dir="ltr"
-                                class="h-14 w-full rounded-xl border border-gray-200 bg-[#F8FAFC] px-4 text-left text-sm text-[#101827] outline-none transition placeholder:text-gray-400 focus:border-[#FB9413] focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                                class="h-12 w-full rounded-xl border border-gray-200 bg-[#F8FAFC] px-4 text-left text-sm text-[#101827] outline-none transition placeholder:text-gray-400 focus:border-[#FB9413] focus:bg-white focus:ring-4 focus:ring-orange-500/10"
                             >
 
                             <span id="phoneStatus" class="hidden text-xs font-medium"></span>
@@ -96,12 +137,17 @@
 
                         {{-- کد تأیید --}}
                         <div class="flex flex-col gap-3">
-                            <label for="code" class="text-sm font-bold text-[#101827]">
+
+                        {{-- عنوان --}}
+                        
+
+                        <div class="flex flex-col gap-3">
+                            <label for="code" class="text-xs lg:text-sm font-bold text-[#101827]">
                                 کد تأیید پیامکی
                                 <span class="text-red-500">*</span>
                             </label>
 
-                            <div class="flex h-14 gap-2">
+                            <div class="flex h-12 gap-2">
                                 <input
                                     type="text"
                                     inputmode="numeric"
@@ -111,7 +157,7 @@
                                     placeholder="کد پیامک شده"
                                     required
                                     dir="ltr"
-                                    class="min-w-0 flex-1 rounded-xl border border-gray-200 bg-[#F8FAFC] px-4 text-center text-sm tracking-widest text-[#101827] outline-none transition placeholder:tracking-normal focus:border-[#FB9413] focus:bg-white focus:ring-4 focus:ring-orange-500/10"
+                                    class="min-w-0 flex-1 rounded-xl border border-gray-200 bg-[#F8FAFC] px-4 text-center text-xs lg:text-sm tracking-widest text-[#101827] outline-none transition placeholder:tracking-normal focus:border-[#FB9413] focus:bg-white focus:ring-4 focus:ring-orange-500/10"
                                 >
 
                                 <button
@@ -129,49 +175,6 @@
                             </p>
 
                             @error('code')
-                                <span class="text-xs text-red-500">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        {{-- عنوان --}}
-                        <div class="flex flex-col gap-3 md:col-span-2">
-                            <label for="title" class="text-sm font-bold text-[#101827]">
-                                عنوان تیکت
-                                <span class="text-red-500">*</span>
-                            </label>
-
-                            <input
-                                id="title"
-                                type="text"
-                                name="title"
-                                value="{{ old('title') }}"
-                                placeholder="موضوع پیام خود را بنویسید"
-                                required
-                                class="h-14 w-full rounded-xl border border-gray-200 bg-[#F8FAFC] px-4 text-sm text-[#101827] outline-none transition placeholder:text-gray-400 focus:border-[#FB9413] focus:bg-white focus:ring-4 focus:ring-orange-500/10"
-                            >
-
-                            @error('title')
-                                <span class="text-xs text-red-500">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        {{-- توضیحات --}}
-                        <div class="flex flex-col gap-3 md:col-span-2">
-                            <label for="description" class="text-sm font-bold text-[#101827]">
-                                توضیحات
-                                <span class="text-red-500">*</span>
-                            </label>
-
-                            <textarea
-                                id="description"
-                                name="description"
-                                rows="6"
-                                placeholder="توضیحات و درخواست خود را اینجا بنویسید..."
-                                required
-                                class="w-full resize-y rounded-xl border border-gray-200 bg-[#F8FAFC] px-4 py-4 text-sm leading-8 text-[#101827] outline-none transition placeholder:text-gray-400 focus:border-[#FB9413] focus:bg-white focus:ring-4 focus:ring-orange-500/10"
-                            >{{ old('description') }}</textarea>
-
-                            @error('description')
                                 <span class="text-xs text-red-500">{{ $message }}</span>
                             @enderror
                         </div>
