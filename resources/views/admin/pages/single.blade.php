@@ -4,7 +4,7 @@
     رینسو | {{ $page->title }}
 @endsection
 @section('content')
-    <div class="w-full max-w-[1120px] mx-auto relative text-[#172238]">
+    <div class="w-11/12 max-w-[1120px] mx-auto relative text-[#172238]">
         <div class="rinso-shell w-full mt-4 sm:mt-5 p-3 sm:p-5 bg-[#f4f6fa] flex flex-col gap-5 pb-40 rounded-[22px] border border-[#e8ebf1] shadow-[0_14px_40px_#101d3810]">
             <div class="w-full flex flex-row justify-end items-center gap-3 pb-5">
                  <div>

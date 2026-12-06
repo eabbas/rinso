@@ -225,6 +225,9 @@ class pagesController extends Controller
     }
     public function deleteAll(Request $request)
     {
+        if(!$request->pages){
+            return redirect()->back();
+        }
         foreach ($request->pages as $page_id) {
             $page = pages::find($page_id);
             $socialAddresses = social_address::where('page_id', $page->id)->get();

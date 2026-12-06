@@ -10,42 +10,40 @@
     
     <div class="flex flex-row justify-between gap-3">
         {{-- Header --}}
-        <div class="flex items-center justify-between gap-3">
-            <div class="flex flex-col gap-1">
-                <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#101d38]"></span>
-                    <span>مدیریت پلتفرم</span>
+        <div class="w-full flex items-center justify-between gap-3">
+
+                <div class="min-w-0 flex flex-col gap-1">
+                    <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                        <span>مدیریت صفحه ها</span>
+                        <svg class="w-3 h-3 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
+                        <span class="text-[#142033] font-semibold">
+                           همه صفحه ها
+                        </span>
+                    </div>
+
+                    <h2 class="text-base lg:text-lg font-black text-slate-800">
+                       همه صفحه ها
+                    </h2>
                 </div>
 
-                <h2 class="text-base lg:text-lg font-black text-slate-800">
-                    همه صفحه‌ها
-                </h2>
-            </div>
-        </div>
-        {{-- Statistics --}}
-        <div class="flex items-center gap-2">
-            <div class="inline-flex items-center gap-3 bg-white border border-slate-100
-                rounded-xl px-3 py-2">
-                <div class="size-8 rounded-lg bg-[#e9edf5] text-[#101d38]
-                    flex items-center justify-center">
-                    <svg class="size-4" fill="none" stroke="currentColor"
-                        viewBox="0 0 24 24">
-                        <rect x="4" y="4" width="16" height="16" rx="3"
-                            stroke-width="1.8"/>
-                        <path d="M8 9h8M8 13h5" stroke-width="1.8"
-                            stroke-linecap="round"/>
+                <a href="{{ route('pages.create') }}"
+                    class="shrink-0 inline-flex items-center justify-center gap-2
+                    bg-[#101d38] hover:bg-[#091329] text-white text-xs sm:text-sm
+                    font-bold px-3 sm:px-4 py-2.5 rounded-xl transition">
+
+                    <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5" />
                     </svg>
-                </div>
-                <span class="text-xs text-slate-400">
-                    همه صفحه ها 
-                </span>
-                <span class="text-sm font-black text-[#101d38] in-fa">
-                    {{ count($pages) }}
-                </span>
+
+                    ایجاد صفحه جدید
+                </a>
 
             </div>
-        </div>
-
+        {{-- Statistics --}}
+      
     </div>
 
 
@@ -94,128 +92,233 @@
 
 
             {{-- Page Cards --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+           
+<div class="w-full space-y-3">
 
-                @foreach ($pages as $page)
+    <div class="w-full bg-white border border-slate-100 rounded-2xl overflow-hidden">
 
-                    @if ($page)
+        <div class="overflow-x-auto pb-5 [&::-webkit-scrollbar]:w-thin">
 
-                        <div class="group bg-white border border-gray-100 hover:border-blue-200 rounded-2xl p-4 sm:p-5 transition duration-300 hover:shadow-xl hover:shadow-blue-900/5">
+            <table class="w-full min-w-[650px] text-right border-collapse">
 
-                            {{-- Card Header --}}
-                            <div class="flex items-start justify-between gap-3">
+                {{-- Header --}}
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-100">
 
-                                <div class="flex items-center gap-3 min-w-0">
+                        <th class="px-4 py-4 text-center text-xs font-black text-slate-500 w-16">
+                            ردیف
+                        </th>
 
-                                    <input type="checkbox"
-                                           name="pages[]"
-                                           class="check size-4 shrink-0 accent-blue-600 cursor-pointer"
-                                           value="{{ $page->id }}">
+                        <th class="px-4 py-4 text-center text-xs font-black text-slate-500 w-20">
+                            تصویر
+                        </th>
 
-                                    <div class="size-14 shrink-0 rounded-2xl bg-slate-50 border border-gray-100 overflow-hidden flex items-center justify-center">
-                                        <a href="{{ route('client.loadPage', $page->social_qr_codes->slug) }}">
-                                            @if($page->logo_path)
-                                                <img class="w-full h-full object-cover"
-                                                     src="{{ asset('storage/' . $page->logo_path) }}"
-                                                     alt="{{ $page->title }}">
-                                            @else
-                                                <img class="w-9 h-9 object-contain"
-                                                     src="{{ asset('assets/img/user.png') }}"
-                                                     alt="User">
-                                            @endif
+                        <th class="px-4 py-4 text-right text-xs font-black text-slate-500">
+                            عنوان
+                        </th>
+
+                        <th class="px-4 py-4 text-center text-xs font-black text-slate-500 w-28">
+                            وضعیت
+                        </th>
+
+                        <th class="px-4 py-4 text-center text-xs font-black text-slate-500 w-36">
+                            عملیات
+                        </th>
+
+                    </tr>
+                </thead>
+
+
+                {{-- Body --}}
+                <tbody class="divide-y divide-slate-100">
+
+                    @foreach ($pages as $page)
+
+                        @if ($page)
+
+                            <tr class="group hover:bg-slate-50/70 transition-colors">
+
+                                {{-- Row Number --}}
+                                <td class="px-4 py-3.5 text-center">
+
+                                    <span class="inline-flex size-7 items-center justify-center
+                                        rounded-lg bg-slate-50 border border-slate-100
+                                        text-xs font-black text-slate-500">
+                                        {{ $loop->iteration }}
+                                    </span>
+
+                                </td>
+
+
+                                {{-- Image --}}
+                                <td class="px-4 py-3.5 text-center">
+
+                                    <a href="{{ route('client.loadPage', $page->social_qr_codes->slug) }}"
+                                        class="inline-flex size-11 rounded-xl overflow-hidden
+                                        bg-slate-50 border border-slate-100
+                                        items-center justify-center">
+
+                                        @if ($page->logo_path)
+                                            <img
+                                                src="{{ asset('storage/' . $page->logo_path) }}"
+                                                alt="{{ $page->title }}"
+                                                class="w-full h-full object-cover">
+                                        @else
+                                            <img
+                                                src="{{ asset('assets/img/user.png') }}"
+                                                alt="User"
+                                                class="size-7 object-contain">
+                                        @endif
+
+                                    </a>
+
+                                </td>
+
+
+                                {{-- Title --}}
+                                <td class="w-80 px-4 py-3.5">
+
+                                    <a href="{{ route('client.loadPage', $page->social_qr_codes->slug) }}"
+                                        class="block text-sm font-black text-slate-800
+                                        hover:text-blue-600 transition">
+                                        {{ $page->title }}
+                                    </a>
+
+                                    <p class="text-xs text-slate-400 mt-1 hidden lg:block">
+                                        {{ $page->subTitle ?: 'بدون توضیحات' }}
+                                    </p>
+
+                                </td>
+
+
+                                {{-- Status --}}
+                                <td class="px-4 py-3.5 text-center">
+
+                                    @if ($page->active)
+
+                                        <span class="inline-flex items-center gap-1.5
+                                            text-[10px] font-bold text-emerald-600
+                                            bg-emerald-50 border border-emerald-100
+                                            px-3 py-1.5 rounded-full whitespace-nowrap">
+
+                                            <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                                            فعال
+
+                                        </span>
+
+                                    @else
+
+                                        <span class="inline-flex items-center gap-1.5
+                                            text-[10px] font-bold text-red-500
+                                            bg-red-50 border border-red-100
+                                            px-3 py-1.5 rounded-full whitespace-nowrap">
+
+                                            <span class="size-1.5 rounded-full bg-red-500"></span>
+                                            غیرفعال
+
+                                        </span>
+
+                                    @endif
+
+                                </td>
+
+
+                                {{-- Actions --}}
+                                <td class="px-4 py-3.5">
+
+                                    <div class="flex items-center justify-center gap-1.5">
+
+                                        {{-- View --}}
+                                        <a href="{{ route('pages.single', [$page]) }}"
+                                            title="مشاهده صفحه"
+                                            class="size-9 rounded-xl bg-slate-50
+                                            hover:bg-slate-100 text-slate-500
+                                            flex items-center justify-center transition">
+
+                                            <svg class="size-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-width="1.8" stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                                                <circle cx="12" cy="12" r="3" stroke-width="1.8" />
+                                            </svg>
+
                                         </a>
+
+
+                                        {{-- Edit --}}
+                                        <a href="{{ route('pages.edit', [$page]) }}"
+                                            title="ویرایش صفحه"
+                                            class="size-9 rounded-xl bg-blue-50
+                                            hover:bg-blue-100 text-blue-600
+                                            flex items-center justify-center transition">
+
+                                            <svg class="size-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-width="1.8" stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l-.8 5Z" />
+                                            </svg>
+
+                                        </a>
+
+
+                                        {{-- Delete --}}
+                                        <a href="{{ route('pages.delete', [$page]) }}"
+                                            title="حذف صفحه"
+                                            onclick="return confirm('آیا از حذف این صفحه مطمئنی؟')"
+                                            class="size-9 rounded-xl bg-red-50
+                                            hover:bg-red-100 text-red-500
+                                            flex items-center justify-center transition">
+
+                                            <svg class="size-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-width="1.8" stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3" />
+                                            </svg>
+
+                                        </a>
+
                                     </div>
-                                    <a href="{{ route('client.loadPage', $page->social_qr_codes->slug) }}" class="min-w-0">
 
-                                        <h3 class="text-sm font-black text-slate-800 truncate">
-                                            {{ $page->title }}
-                                        </h3>
+                                </td>
 
-                                        <p class="text-xs text-gray-400 mt-2">
-                                           {{ $page->subTitle }}
-                                        </p>
-                                    </a>
-                                </div>
-                                @if ($page->active)
-                                    <span class="shrink-0 flex items-center gap-1.5 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1.5 rounded-full">
-                                        <span class="size-1.5 rounded-full bg-emerald-500"></span>
-                                    فعال
-                                    </span>
-                                @else
-                                    <span class="shrink-0 flex items-center gap-1.5 text-[10px] font-bold text-red-600 bg-red-50 px-2.5 py-1.5 rounded-full">
-                                        <span class="size-1.5 rounded-full bg-red-500"></span>
-                                    غیر فعال
-                                    </span>
-                                @endif
+                            </tr>
 
-                            </div>
+                        @endif
+
+                    @endforeach
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
 
 
-                            {{-- Divider --}}
-                            <div class="border-t border-gray-100 my-5"></div>
+    {{-- Footer --}}
+    <div class="flex justify-end">
 
+        <div class="inline-flex items-center gap-3 bg-white
+            border border-slate-100 rounded-xl px-4 py-2.5">
 
-                            {{-- Actions --}}
-                            <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-400">
+                تعداد کل صفحات
+            </span>
 
-                                <span class="text-xs text-gray-400">
-                                    مدیریت و مشاهده صفحه
-                                </span>
+            <span class="text-sm font-black text-[#101d38] in-fa">
+                {{ collect($pages)->filter()->count() }}
+            </span>
 
+        </div>
 
-                                <div class="flex items-center gap-2">
+    </div>
 
-                                    {{-- View --}}
-                                    <a href="{{ route('pages.single', [$page]) }}"
-                                       title="مشاهده صفحه"
-                                       class="size-9 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 flex items-center justify-center transition">
+</div>
 
-                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                                  d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-                                            <circle cx="12" cy="12" r="3" stroke-width="1.8"/>
-                                        </svg>
-
-                                    </a>
-
-
-                                    {{-- Edit --}}
-                                    <a href="{{ route('pages.edit', [$page]) }}"
-                                       title="ویرایش صفحه"
-                                       class="size-9 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 flex items-center justify-center transition">
-
-                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                                  d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l-.8 5Z"/>
-                                        </svg>
-
-                                    </a>
-
-
-                                    {{-- Delete --}}
-                                    <a href="{{ route('pages.delete', [$page]) }}"
-                                       title="حذف صفحه"
-                                       onclick="return confirm('آیا از حذف این صفحه مطمئنی؟')"
-                                       class="size-9 rounded-xl bg-red-50 hover:bg-red-100 text-red-500 flex items-center justify-center transition">
-
-                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                                  d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/>
-                                        </svg>
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    @endif
-
-                @endforeach
-
-            </div>
 
         </form>
 
