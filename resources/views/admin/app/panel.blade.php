@@ -499,7 +499,8 @@
 
         {{-- هدر فعلی؛ بدون تغییر --}}
         <header class="w-full fixed top-0 right-0 z-40">
-            @include('admin.app.header')
+            {{-- @include('admin.app.header') --}}
+            @include('header')
         </header>
 
         {{-- بدنه --}}
