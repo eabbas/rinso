@@ -251,10 +251,10 @@
                                         <th class="px-4 py-4 text-right text-xs font-black text-slate-500 w-64">
                                             عنوان
                                         </th>
-
+{{-- 
                                         <th class="px-4 py-4 text-right text-xs font-black text-slate-500">
                                             توضیحات
-                                        </th>
+                                        </th> --}}
 
                                         <th class="px-4 py-4 text-center text-xs font-black text-slate-500 w-28">
                                             مشاهده
@@ -320,13 +320,13 @@
 
 
                                             {{-- Description --}}
-                                            <td class="px-4 py-3.5">
+                                            {{-- <td class="px-4 py-3.5">
 
                                                 <p class="text-xs text-slate-500 leading-6 line-clamp-2 max-w-lg">
                                                     {{ $data->description ?: 'توضیحاتی ثبت نشده است.' }}
                                                 </p>
 
-                                            </td>
+                                            </td> --}}
 
 
                                             {{-- View --}}

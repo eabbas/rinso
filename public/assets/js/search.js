@@ -176,13 +176,13 @@ function loadDatas(datas) {
 
 
             <!-- Description -->
-            <td class="px-4 py-3.5">
+            <!-- <td class="px-4 py-3.5">
 
                 <p class="text-xs text-slate-500 leading-6 line-clamp-2 max-w-lg">
                     ${data.description || 'توضیحاتی ثبت نشده است.'}
                 </p>
 
-            </td>
+            </td> -->
 
 
             <!-- View -->
