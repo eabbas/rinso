@@ -229,7 +229,7 @@ function loginWithPassKey(el) {
 
     login.innerHTML = `
             <input type="password"
-                   class="w-full h-10 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
+                   class="w-full h-12 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
                    name="password"
                    placeholder="کلمه عبور خود را وارد کنید"
                    required>`
@@ -261,14 +261,14 @@ function loginWithActivationCode(el) {
             <div class="w-full flex items-center gap-2">
 
                 <input type="number"
-                       class="w-7/12 h-10 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
+                       class="w-7/12 h-12 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
                        name="code"
                        placeholder="کد پیامک شده"
                        required
                        id="code">
 
                 <button type="button"
-                        class="flex-1 h-10 rounded-xl bg-[#101d3b] hover:bg-[#1c3158] text-white text-xs sm:text-sm font-bold transition-all"
+                        class="flex-1 h-12 rounded-xl bg-[#101d3b] hover:bg-[#1c3158] text-white text-xs sm:text-sm font-bold transition-all"
                         onclick="sendCode()"
                         id="countDown">
 

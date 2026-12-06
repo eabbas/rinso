@@ -35,7 +35,7 @@
 <div class="min-h-[85dvh] w-full flex flex-col md:flex-row-reverse bg-[#f5f7fb] pb-40 lg:pb-0">
 
     {{-- Branding Panel --}}
-    <div class="relative overflow-hidden md:w-5/12 lg:w-1/2 bg-[#101d3b] text-white">
+    <div class="relative overflow-hidden md:w-5/12 lg:w-1/2 bg-[#101d3b] text-white max-md:hidden">
 
         {{-- Background Decoration --}}
         <div class="absolute -top-36 -right-36 size-[28rem] rounded-full bg-blue-500/10 blur-[100px]"></div>
@@ -45,7 +45,7 @@
              style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 25px 25px;">
         </div>
 
-        <div class="relative z-10 h-full flex-col items-center justify-center px-8 py-10 md:py-16 hidden lg:flex">
+        <div class="relative z-10 h-full flex-col items-center justify-center px-8 py-10 md:py-16 flex">
 
             {{-- Logo --}}
             <a href="{{ route('home') }}"
@@ -53,22 +53,22 @@
 
                 <img src="{{ asset('/logo/rinso.png') }}"
                      alt="Rinso"
-                     class="w-32 sm:w-40 object-contain">
+                     class="w-32 lg:w-40 object-contain">
 
             </a>
 
 
             {{-- Branding Content --}}
-            <div class="hidden md:flex flex-col items-center text-center max-w-md">
+            <div class="flex flex-col items-center text-center max-w-md">
 
                 {{-- Illustration --}}
-                <div class="relative mb-12">
+                <div class="relative lg:mb-12 mb-10">
 
-                    <div class="size-48 rounded-[3rem] bg-white/[0.04] border-1 border-white/10 backdrop-blur-xl flex items-center justify-center rotate-6">
+                    <div class="lg:size-48 size-42 rounded-[3rem] bg-white/[0.04] border-1 border-white/10 backdrop-blur-xl flex items-center justify-center rotate-6">
 
-                        <div class="size-36 lg:size-30 rounded-[2.5rem] bg-gradient-to-br from-[#243b68] to-[#172744] border-1 border-white/10 shadow-2xl shadow-black/20 -rotate-6 flex items-center justify-center">
+                        <div class="size-30 rounded-[2.5rem] bg-gradient-to-br from-[#243b68] to-[#172744] border-1 border-white/10 shadow-2xl shadow-black/20 -rotate-6 flex items-center justify-center">
 
-                            <svg class="size-20 lg:size-20" fill="none" stroke="white" viewBox="0 0 24 24">
+                            <svg class="size-18 lg:size-20" fill="none" stroke="white" viewBox="0 0 24 24">
                                 <rect x="3" y="3" width="18" height="18" rx="4" stroke-width="1.3"/>
                                 <circle cx="12" cy="9" r="2.5" stroke-width="1.5"/>
                                 <path d="M7 19c0-2.8 2.2-5 5-5s5 2.2 5 5"
@@ -79,18 +79,18 @@
                     </div>
 
                     {{-- Orange Decoration --}}
-                    <div class="absolute -bottom-5 -left-7 size-14 rounded-2xl bg-[#ff9418] flex items-center justify-center shadow-xl shadow-orange-500/20">
+                    <div class="absolute -bottom-5 -left-7 lg:size-14 size-12 rounded-2xl bg-[#ff9418] flex items-center justify-center shadow-xl shadow-orange-500/20">
 
-                        <svg class="size-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="lg:size-7 size-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                                   d="M12 3v18m9-9H3"/>
                         </svg>
 
                     </div>
 
-                    <div class="absolute -top-5 -right-7 size-12 rounded-2xl bg-[#24385f] border-1 border-white/10 flex items-center justify-center shadow-xl">
+                    <div class="absolute lg:-top-5 -top-2 -right-7 lg:size-12 size-10 rounded-2xl bg-[#24385f] border-1 border-white/10 flex items-center justify-center shadow-xl">
 
-                        <svg class="size-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="lg:size-6 size-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
                                   d="m5 12 4 4L19 6"/>
                         </svg>
@@ -104,7 +104,7 @@
                      به رینسو خوش اومدی!
                 </h1>
 
-                <div class="flex items-center gap-3 mt-10 px-5 py-3 rounded-full bg-white/[0.06] border-1 border-white/10">
+                <div class="flex items-center gap-3 lg:mt-10 mt-5 px-5 py-3 rounded-full bg-white/[0.06] border-1 border-white/10">
 
                     <span class="size-2 rounded-full bg-[#ff9418] shadow-[0_0_12px_#ff9418]"></span>
 
@@ -123,7 +123,7 @@
     {{-- Login Form --}}
     <div class="w-full md:w-7/12 lg:w-1/2 flex justify-center items-center px-5 py-12 sm:px-10 lg:px-16">
 
-        <div class="w-full max-w-md lg:-translate-y-1/6">
+        <div class="w-full max-w-md lg:-translate-y-1/6 flex flex-col max-sm:items-center">
 
             {{-- Heading --}}
             <div class="mb-6">
