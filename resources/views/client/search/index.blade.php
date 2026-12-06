@@ -70,7 +70,7 @@
                 <aside id="filterSidebar"
                     class="sidebar hidden lg:block bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 order-1
                         fixed left-3 right-3 top-1/2 -translate-y-1/2 z-[60]
-                        max-h-[calc(100vh-250px)] overflow-y-auto shadow-2xl
+                        max-h-[calc(100vh-250px)] lg:max-h-full overflow-y-auto shadow-2xl
                         lg:static lg:translate-y-0 lg:h-auto lg:overflow-visible lg:shadow-none">
 
                     {{-- هدر فیلترها --}}
@@ -153,7 +153,7 @@
                             </svg>
                         </button>
 
-                        <div class="filter-content hidden pt-3">
+                        <div class="filter-content hidden pt-3 max-h-60 overflow-y-auto space-y-1.5 [&::-webkit-scrollbar]:w-thin [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-thumb]:rounded-lg">
 
                             @foreach ($socialMedias as $socialMedia)
                                 <label
@@ -172,7 +172,7 @@
                     </div>
 
                     {{-- دسته‌بندی‌ها --}}
-                    <div class="py-4 border-b border-slate-100">
+                    <div class="pt-4">
 
                         <button type="button" class="filter-toggle w-full flex items-center justify-between text-right"
                             aria-expanded="false">
@@ -187,7 +187,7 @@
                             </svg>
                         </button>
 
-                        <div class="filter-content hidden pt-3">
+                        <div class="filter-content hidden pt-3 max-h-60 overflow-y-auto space-y-1.5 [&::-webkit-scrollbar]:w-thin [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-thumb]:rounded-lg">
 
                             @foreach ($categories as $category)
                                 <label
@@ -211,22 +211,7 @@
                 <div class="results-area min-w-0 order-2">
 
                     {{-- Result Count --}}
-                    <div class="flex items-center justify-between gap-3 mb-4">
-
-                        <div
-                            class="inline-flex items-center gap-2 bg-white border border-slate-100 rounded-xl px-4 py-2.5">
-
-                            <span class="text-xs text-slate-400">
-                                تعداد نتایج
-                            </span>
-
-                            <strong id="resultCount" class="text-sm font-black text-[#142033] in-fa">
-                                {{ $datas['pages']->count() }}
-                            </strong>
-
-                        </div>
-
-                    </div>
+                    
 
 
                     {{-- Table --}}
@@ -276,7 +261,7 @@
                                                 <span
                                                     class="inline-flex size-7 items-center justify-center
                                     rounded-lg bg-slate-50 border border-slate-100
-                                    text-xs font-black text-slate-500">
+                                    text-xs font-black text-slate-500 in-fa">
                                                     {{ $loop->iteration }}
                                                 </span>
 
@@ -410,11 +395,27 @@
                         </button>
 
                     </div> --}}
+                    <div class="flex items-center justify-end gap-3 my-4">
 
+                        <div
+                            class="inline-flex items-center gap-2 bg-white border border-slate-100 rounded-xl px-4 py-2.5">
+
+                            <span class="text-xs text-slate-400">
+                                تعداد نتایج
+                            </span>
+
+                            <strong id="resultCount" class="text-sm font-black text-[#142033] in-fa">
+                                {{ $datas['pages']->count() }}
+                            </strong>
+
+                        </div>
+
+                    </div>
                 </div>
 
             </div>
         </section>
+        
         <section class="w-[calc(100%-24px)] sm:w-[calc(100%-40px)] xl:max-w-[1240px] mx-auto pb-8 sm:pb-12">
             <div
                 class="rounded-2xl bg-[#142033] px-5 py-6 sm:px-6 sm:py-8 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center justify-between gap-5 overflow-hidden relative">
