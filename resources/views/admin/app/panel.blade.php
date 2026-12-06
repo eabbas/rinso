@@ -4,16 +4,12 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
     <script src="{{ asset('assets/js/tailwind.js#=0.1') }}"></script>
     <script src="{{ asset('assets/js/jquery.js#=0.1') }}"></script>
-
     <link rel="stylesheet" href="{{ url('assets/css/style.css#=0.1') }}" type="text/css">
     <link rel="shortcut icon" href="{{ asset('logo/faveIcon.png#=0.1') }}" type="image/png">
     <script src="{{ asset('assets/js/html5-qrcode.min.js#t=0.1') }}"></script>
-
     <title>@yield('title')</title>
-
     @include('broad')
     <script>
         let userLoggedIn = "{{ Auth::check() }}"
@@ -67,7 +63,6 @@
             <a href="{{ route('home') }}"
                target="_blank"
                class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">
-
                 <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none"
                      stroke="currentColor" stroke-width="1.8"
                      stroke-linecap="round" stroke-linejoin="round">
@@ -75,12 +70,8 @@
                     <path d="M5 9.5V20C5 20.55 5.45 21 6 21H18C18.55 21 19 20.55 19 20V9.5"/>
                     <path d="M9 21V14H15V21"/>
                 </svg>
-
                 <span class="text-sm font-medium">خانه</span>
             </a>
-       
-
-           
             {{-- داشبورد --}}
             <a href="{{ route('dashboard') }}"
                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all
