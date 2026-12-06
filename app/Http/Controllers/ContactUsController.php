@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use app\classes\setting;
 use App\Models\contactUs;
 use App\Models\User;
 use App\Models\phone_code;
@@ -59,7 +61,8 @@ class ContactUsController extends Controller
 
     public function index()
     {
-        $allContactUs = contactUs::orderBy('created_at', 'desc')->paginate(10);
+        $count = setting::paginationCount();
+        $allContactUs = contactUs::orderBy('created_at', 'desc')->paginate($count);
         return view('admin.contactUs.index', ['allContactUs' => $allContactUs]);
     }
     public function single(contactUs $contactUs)
@@ -72,7 +75,8 @@ class ContactUsController extends Controller
     }
     public function myMessage()
     {
-        $messages = Auth::user()->contactUs()->orderBy('created_at', 'desc')->paginate(10);
+        $count = setting::paginationCount();
+        $messages = Auth::user()->contactUs()->orderBy('created_at', 'desc')->paginate($count);
         return view('client.contactUs.myMessage', ['messages', $messages]);
     }
 

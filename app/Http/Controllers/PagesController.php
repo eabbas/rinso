@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use app\classes\setting;
 use App\Models\pages;
 use App\Models\site_link;
 use App\Models\social_address;
@@ -115,12 +116,14 @@ class pagesController extends Controller
     }
     public function social_list()
     {
-        $pages = Auth::user()->pages()->orderBy('date', 'desc')->paginate(10);
+        $count = setting::paginationCount();
+        $pages = Auth::user()->pages()->orderBy('date', 'desc')->paginate($count);
         return view('admin.pages.social_list', ['pages'=>$pages]);
     }
     public function index()
     {
-        $pages = pages::orderBy('date', 'desc')->paginate(10);
+        $count = setting::paginationCount();
+        $pages = pages::orderBy('date', 'desc')->paginate($count);
         return view('admin.pages.index', ['pages' => $pages]);
     }
     public function edit(pages $page)

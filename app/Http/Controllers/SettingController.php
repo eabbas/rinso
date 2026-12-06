@@ -144,4 +144,19 @@ class SettingController extends Controller
         $categoryAds = setting::where('meta_key', 'categoryAds')->first();
         return view('admin.settings.categoryAds.singleCategoyAdsImage', ['categoryAds' => $categoryAds]);
     }
+
+    public function paginationSetting(){
+        $metaKey = setting::where('meta_key', 'pagination_count')->first();
+        $metaValue = $metaKey ? $metaKey->meta_value : '';
+        return view('admin.settings.paginationSetting', ['count'=>$metaValue]);
+    }
+
+    public function storePaginationCount(Request $request){
+        setting::upsert([
+            'meta_key'=>$request->key,
+            'meta_value'=>$request->value
+        ], ['meta_key'], ['meta_value']);
+
+        return redirect()->back()->with('success', 'تعداد آیتم های پیجینیشن ها ثبت شد');
+    }
 }

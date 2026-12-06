@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use app\classes\setting;
 use App\Models\socialMedia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -32,7 +33,8 @@ class SocialMediaController extends Controller
 
     public function index()
     {
-        $socialMedias = socialMedia::orderBy('created_at', 'desc')->paginate(10);
+        $count = setting::paginationCount();
+        $socialMedias = socialMedia::orderBy('created_at', 'desc')->paginate($count);
         return view('admin.socialMedia.index', ['socialMedias' => $socialMedias]);
     }
 

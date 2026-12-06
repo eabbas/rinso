@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use app\classes\setting;
 use App\Http\Controllers\PagesController;
 use App\Models\address;
 use App\Models\cart;
@@ -166,7 +167,8 @@ class UserController extends Controller
 
     public function index()
     {
-        $users = User::orderBy('created_at', 'desc')->paginate(10);
+        $count = setting::paginationCount();
+        $users = User::orderBy('created_at', 'desc')->paginate($count);
         foreach ($users as $user) {
             $rolesArray = [];
             foreach ($user->role as $role) {
@@ -779,7 +781,8 @@ class UserController extends Controller
 
     public function myUsers()
     {
-        $users = User::where('parent_id', Auth::user()->id)->orderBy('created_at', 'desc')->paginate(10);
+        $count = setting::paginationCount();
+        $users = User::where('parent_id', Auth::user()->id)->orderBy('created_at', 'desc')->paginate($count);
         foreach ($users as $user) {
             $rolesArray = [];
             foreach ($user->role as $role) {

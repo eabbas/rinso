@@ -479,7 +479,7 @@ Route::group([
 Route::group([
     'prefix' => 'settings',
     'controller' => SettingController::class,
-    'as' => 'settings.',
+    'as' => 'setting.',
     'middleware' => [UserMiddleware::class]
 ], function () {
     Route::group([
@@ -490,6 +490,13 @@ Route::group([
         Route::post('/update', 'upsertColor')->name('upsertColor');
         Route::get('/show', 'showColors')->name('showColors');
         Route::get('/delete', 'deleteColor')->name('deleteColor');
+    });
+    Route::group([
+        'prefix'=>'paginate-count',
+        'as'=>'paginate.'
+    ], function(){
+        Route::get('/set-count', 'paginationSetting')->name('countCreate');
+        Route::post('/store-count', 'storePaginationCount')->name('storeCount');
     });
 });
 

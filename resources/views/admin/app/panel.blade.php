@@ -163,6 +163,38 @@
                 </details>
             @endif
             @if($isAdmin)
+            <details class="group rounded-xl overflow-hidden"
+                    @if(Route::is('setting.*')) open @endif>
+
+                    <summary class="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer list-none transition-all
+                        {{ Route::is('setting.*') ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
+
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0"
+                            fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.3 2.8h3.4l.5 2.1a7.5 7.5 0 0 1 1.6.9l2-.8 1.7 2.9-1.5 1.5a7.5 7.5 0 0 1 0 1.8l1.5 1.5-1.7 2.9-2-.8a7.5 7.5 0 0 1-1.6.9l-.5 2.1h-3.4l-.5-2.1a7.5 7.5 0 0 1-1.6-.9l-2 .8-1.7-2.9L6 11.2a7.5 7.5 0 0 1 0-1.8L4.5 7.9l1.7-2.9 2 .8a7.5 7.5 0 0 1 1.6-.9l.5-2.1Z"
+                                transform="translate(0 1)"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        
+
+                        <span class="text-sm font-medium">تنظیمات رینسو</span>
+
+                        <svg viewBox="0 0 24 24"
+                             class="size-4 mr-auto transition-transform group-open:rotate-180"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </summary>
+
+                    <div class="pr-5 pt-1 pb-2 space-y-1">
+                        <a href="{{ route('setting.paginate.countCreate') }}"
+                           class="block px-4 py-2.5 rounded-lg text-xs transition-all
+                           {{ Route::is('setting.paginate.countCreate') ? 'text-[#FB9413] bg-[#FB9413]/10' : 'text-slate-400 hover:text-white hover:bg-white/5' }}">
+                           تنظیمات پیجینیشن
+                        </a>
+                    </div>
+                </details>
                 <details class="group rounded-xl overflow-hidden"
                     @if(Route::is('pageCategory.*')) open @endif>
 
@@ -201,6 +233,7 @@
                         </a>
                     </div>
                 </details>
+                
             @endif
 
             {{-- صفحه ها و شبکه های اجتماعی --}}

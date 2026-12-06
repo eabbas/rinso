@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use app\classes\setting;
 use App\Models\page_category;
 use App\Models\pages;
 use App\Models\socialMedia;
@@ -14,7 +15,7 @@ class SearchController extends Controller
     public function search(Request $request)
     {
         $keyword = $request->input('search', '');
-
+        $count = setting::paginationCount();
         $pages = pages::with('social_qr_codes')
             ->where(function ($query) use ($keyword) {
                 if (!empty($keyword)) {
@@ -25,7 +26,7 @@ class SearchController extends Controller
                 }
             })
             ->orderBy('date', 'desc')
-            ->paginate(10)
+            ->paginate($count)
             ->withQueryString();
 
         $datas = [
@@ -108,10 +109,10 @@ class SearchController extends Controller
         }
 
         $pageNumber = max(1, (int) ($filters['page'] ?? 1));
-
+        $count = setting::paginationCount();
         $pages = $pages
             ->orderBy($sortBy, $sortType)
-            ->paginate(10, ['*'], 'page', $pageNumber);
+            ->paginate($count, ['*'], 'page', $pageNumber);
 
         return response()->json($pages);
     }
