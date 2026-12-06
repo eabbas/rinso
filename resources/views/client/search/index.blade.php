@@ -13,7 +13,7 @@
                         <span class="text-[#d97706]">جستجو</span>
                     </div>
 
-                    <h2 class="text-[18px] sm:text-[22px] font-extrabold text-[#142033]">
+                    <h2 class="text-[18px] sm:text-[22px] font-bold text-[#142033]">
                         <span class="inline-block w-1.5 h-5 rounded-full bg-[#ff9018] ml-2 align-middle"></span>
                         @if ($datas['title'] != '')
                             نتایج جستجو برای ( {{ $datas['title'] }} )
@@ -42,7 +42,7 @@
                             <span class="w-px h-4 bg-slate-200"></span>
 
                             <select id="sortType"
-                                class="bg-transparent text-[11px] sm:text-xs text-slate-700 font-semibold outline-none cursor-pointer border-none focus:ring-0 p-0 pl-1">
+                                class="bg-transparent text-[11px] sm:text-xs text-slate-700 font-bold outline-none cursor-pointer border-none focus:ring-0 p-0 pl-1">
                                 <option value="desc">جدید به قدیمی</option>
                                 <option value="asc">قدیمی به جدید</option>
                             </select>
@@ -225,23 +225,23 @@
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-100">
 
-                                        <th class="px-4 py-4 text-center text-xs font-black text-slate-500 w-16">
+                                        <th class="py-4 text-center text-xs font-bold text-slate-500 w-10">
                                             ردیف
                                         </th>
 
-                                        <th class="px-4 py-4 text-center text-xs font-black text-slate-500 w-24">
+                                        <th class="px-4 py-4 text-center text-xs font-bold text-slate-500 w-16 lg:w-24">
                                             تصویر
                                         </th>
 
-                                        <th class="px-4 py-4 text-right text-xs font-black text-slate-500 w-44">
+                                        <th class="px-4 py-4 text-right text-xs font-bold text-slate-500 w-44">
                                             عنوان
                                         </th>
 {{-- 
-                                        <th class="px-4 py-4 text-right text-xs font-black text-slate-500">
+                                        <th class="px-4 py-4 text-right text-xs font-bold text-slate-500">
                                             توضیحات
                                         </th> --}}
 
-                                        <th class="px-4 py-4 text-center text-xs font-black text-slate-500 w-28">
+                                        <th class="px-4 py-4 text-center text-xs font-bold text-slate-500 w-28">
                                             مشاهده
                                         </th>
 
@@ -256,12 +256,12 @@
                                         <tr class="group hover:bg-slate-50/70 transition-colors">
 
                                             {{-- Row Number --}}
-                                            <td class="px-4 py-3.5 text-center">
+                                            <td class="py-3.5 text-center">
 
                                                 <span
-                                                    class="inline-flex size-7 items-center justify-center
-                                    rounded-lg bg-slate-50 border border-slate-100
-                                    text-xs font-black text-slate-500 in-fa">
+                                                    class="inline-flex size-5 items-center justify-center
+                                                    rounded-lg bg-slate-50 border border-slate-100
+                                                    text-xs font-bold text-slate-500 in-fa">
                                                     {{ $loop->iteration }}
                                                 </span>
 
@@ -269,7 +269,7 @@
 
 
                                             {{-- Image --}}
-                                            <td class="px-4 py-3.5 text-center">
+                                            <td class="py-3.5 text-center">
 
                                                 <a href="{{ url('/' . $data->social_qr_codes->slug) }}"
                                                     class="relative inline-flex size-12 rounded-xl
@@ -290,7 +290,7 @@
                                             <td class="px-4 py-3.5">
 
                                                 <a href="{{ url('/' . $data->social_qr_codes->slug) }}"
-                                                    class="block text-sm font-black text-[#142033]
+                                                    class="block text-xs lg:text-sm font-bold text-[#142033]
                                     hover:text-[#e47b0b] transition truncate">
 
                                                     {{ $data->title }}
@@ -388,7 +388,7 @@
                             class="bg-white border border-slate-200
                                 hover:border-[#ff9018] hover:text-[#d97706]
                                 rounded-xl px-6 py-3 text-[11px] sm:text-[12px]
-                                font-semibold text-slate-600 transition">
+                                font-bold text-slate-600 transition">
 
                             نمایش صفحه‌های بیشتر
 
@@ -404,7 +404,7 @@
                                 تعداد نتایج
                             </span>
 
-                            <strong id="resultCount" class="text-sm font-black text-[#142033] in-fa">
+                            <strong id="resultCount" class="text-sm font-bold text-[#142033] in-fa">
                                 {{ $datas['pages']->count() }}
                             </strong>
 
@@ -420,10 +420,10 @@
             <div
                 class="rounded-2xl bg-[#142033] px-5 py-6 sm:px-6 sm:py-8 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center justify-between gap-5 overflow-hidden relative">
                 <div class="relative z-10">
-                    <span class="text-[#ffb45e] text-[10px] sm:text-[11px] font-semibold">
+                    <span class="text-[#ffb45e] text-[10px] sm:text-[11px] font-bold">
                         نوبت توئه که دیده بشی
                     </span>
-                    <h2 class="text-white text-[18px] sm:text-[20px] md:text-[23px] font-extrabold mt-2">
+                    <h2 class="text-white text-[18px] sm:text-[20px] md:text-[23px] font-bold mt-2">
                         صفحه اختصاصی خودت رو بساز.
                     </h2>
                     <p class="text-slate-300 text-[11px] sm:text-[12px] mt-2 leading-7">

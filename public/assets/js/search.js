@@ -126,12 +126,12 @@ function loadDatas(datas) {
 
         let html = `
             <!-- Row Number -->
-            <td class="px-4 py-3.5 text-center">
+            <td class="py-3.5 text-center">
 
                 <span
                     class="inline-flex size-7 items-center justify-center
                     rounded-lg bg-slate-50 border border-slate-100
-                    text-xs font-black text-slate-500">
+                    text-xs font-bold text-slate-500">
                     ${index + 1}
                 </span>
 
@@ -139,7 +139,7 @@ function loadDatas(datas) {
 
 
             <!-- Image -->
-            <td class="px-4 py-3.5 text-center">
+            <td class="py-3.5 text-center">
 
                 <a href="${url + data.social_qr_codes.slug}"
                     class="relative inline-flex size-12 rounded-xl
@@ -161,7 +161,7 @@ function loadDatas(datas) {
             <td class="px-4 py-3.5">
 
                 <a href="${url + data.social_qr_codes.slug}"
-                    class="block text-sm font-black text-[#142033]
+                    class="block text-xs lg:text-sm font-bold text-[#142033]
                     hover:text-[#e47b0b] transition truncate">
 
                     ${data.title}
