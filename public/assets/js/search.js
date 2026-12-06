@@ -186,7 +186,7 @@ function loadDatas(datas) {
                         <circle cx="12" cy="12" r="3" stroke-width="1.8" />
                     </svg>
 
-                    مشاهده
+                    
 
                 </a>
 

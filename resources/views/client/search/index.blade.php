@@ -266,7 +266,7 @@
 
                                       
 
-                                        <th class="px-4 py-4 text-center text-xs font-bold text-slate-500 w-28">
+                                        <th class="px-4 py-4 text-center text-xs font-bold text-slate-500 w-20">
                                             مشاهده
                                         </th>
 
@@ -339,8 +339,7 @@
                                                         <circle cx="12" cy="12" r="3" stroke-width="1.8" />
                                                     </svg>
 
-                                                    مشاهده
-
+                                                    
                                                 </a>
 
                                             </td>
