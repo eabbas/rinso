@@ -166,7 +166,7 @@ class UserController extends Controller
 
     public function index()
     {
-        $users = User::all();
+        $users = User::orderBy('created_at', 'desc')->paginate(10);
         foreach ($users as $user) {
             $rolesArray = [];
             foreach ($user->role as $role) {
@@ -637,17 +637,7 @@ class UserController extends Controller
         if (!$flag) {
             $code = rand(1000, 10000);
             phone_code::upsert(['phoneNumber' => $request->phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
-            //            $apiKey = 'YTBhZjhlNDAtZGI1Zi00ZWQ1LTkwNmYtZWU2MWFhYTkzY2M0NTcxZGQ3ZjY2Yzk1MmNjZmFiM2M2ZjVmNjBhMDg2MTQ=';
-            //            $client = new \IPPanel\Client($apiKey);
-            //            $patternValues = [
-            //                'activation_code' => $code,
-            //            ];
-            //            $bulkID = $client->sendPattern(
-            //                '7fvdx77gveizxqn',  // pattern code
-            //                '+983000505',  // originator
-            //                $request->phoneNumber,  // recipient
-            //                $patternValues,  // pattern values
-            //            );
+
             $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
@@ -789,7 +779,7 @@ class UserController extends Controller
 
     public function myUsers()
     {
-        $users = User::where('parent_id', Auth::user()->id)->get();
+        $users = User::where('parent_id', Auth::user()->id)->orderBy('created_at', 'desc')->paginate(10);
         foreach ($users as $user) {
             $rolesArray = [];
             foreach ($user->role as $role) {

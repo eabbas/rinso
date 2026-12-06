@@ -59,7 +59,7 @@ class ContactUsController extends Controller
 
     public function index()
     {
-        $allContactUs = contactUs::all();
+        $allContactUs = contactUs::orderBy('created_at', 'desc')->paginate(10);
         return view('admin.contactUs.index', ['allContactUs' => $allContactUs]);
     }
     public function single(contactUs $contactUs)
@@ -72,7 +72,8 @@ class ContactUsController extends Controller
     }
     public function myMessage()
     {
-        return view('client.contactUs.myMessage');
+        $messages = Auth::user()->contactUs()->orderBy('created_at', 'desc')->paginate(10);
+        return view('client.contactUs.myMessage', ['messages', $messages]);
     }
 
     public function edit(contactUs $contactUs)

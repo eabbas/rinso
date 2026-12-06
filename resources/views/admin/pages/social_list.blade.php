@@ -49,7 +49,7 @@
         </div>
 
 
-        @if (count(Auth::user()->pages))
+        @if (count($pages))
             {{-- Pages --}}
             <form action="{{ route('pages.deleteAll') }}" method="post" id="pagesForm" class="space-y-4">
 
@@ -81,7 +81,7 @@
 
 
 
-                
+
                 <div class="w-full space-y-3">
 
                     <div class="w-full bg-white border border-slate-100 rounded-2xl overflow-hidden">
@@ -125,16 +125,15 @@
                                 {{-- Body --}}
                                 <tbody class="divide-y divide-slate-100">
 
-                                    @foreach (Auth::user()->pages as $cover)
-
+                                    @foreach ($pages as $cover)
                                         @if ($cover)
-
                                             <tr class="group hover:bg-slate-50/70 transition-colors">
 
                                                 {{-- Row Number --}}
                                                 <td class="px-4 py-3.5 text-center">
 
-                                                    <span class="inline-flex size-7 items-center justify-center
+                                                    <span
+                                                        class="inline-flex size-7 items-center justify-center
                                                         rounded-lg bg-slate-50 border border-slate-100
                                                         text-xs font-black text-slate-500 in-fa">
                                                         {{ $loop->iteration }}
@@ -152,14 +151,11 @@
                                                         items-center justify-center">
 
                                                         @if ($cover->logo_path)
-                                                            <img
-                                                                src="{{ asset('storage/' . $cover->logo_path) }}"
+                                                            <img src="{{ asset('storage/' . $cover->logo_path) }}"
                                                                 alt="{{ $cover->title }}"
                                                                 class="w-full h-full object-cover">
                                                         @else
-                                                            <img
-                                                                src="{{ asset('assets/img/user.png') }}"
-                                                                alt="User"
+                                                            <img src="{{ asset('assets/img/user.png') }}" alt="User"
                                                                 class="size-7 object-contain">
                                                         @endif
 
@@ -188,8 +184,8 @@
                                                 <td class="px-4 py-3.5 text-center">
 
                                                     @if ($cover->active)
-
-                                                        <span class="inline-flex items-center gap-1.5
+                                                        <span
+                                                            class="inline-flex items-center gap-1.5
                                                             text-[10px] font-bold text-emerald-600
                                                             bg-emerald-50 border border-emerald-100
                                                             px-3 py-1.5 rounded-full whitespace-nowrap">
@@ -198,10 +194,9 @@
                                                             فعال
 
                                                         </span>
-
                                                     @else
-
-                                                        <span class="inline-flex items-center gap-1.5
+                                                        <span
+                                                            class="inline-flex items-center gap-1.5
                                                             text-[10px] font-bold text-red-500
                                                             bg-red-50 border border-red-100
                                                             px-3 py-1.5 rounded-full whitespace-nowrap">
@@ -210,7 +205,6 @@
                                                             غیرفعال
 
                                                         </span>
-
                                                     @endif
 
                                                 </td>
@@ -233,15 +227,15 @@
                                                                 <path stroke-width="1.8" stroke-linecap="round"
                                                                     stroke-linejoin="round"
                                                                     d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
-                                                                <circle cx="12" cy="12" r="3" stroke-width="1.8" />
+                                                                <circle cx="12" cy="12" r="3"
+                                                                    stroke-width="1.8" />
                                                             </svg>
 
                                                         </a>
 
 
                                                         {{-- Edit --}}
-                                                        <a href="{{ route('pages.edit', [$cover]) }}"
-                                                            title="ویرایش صفحه"
+                                                        <a href="{{ route('pages.edit', [$cover]) }}" title="ویرایش صفحه"
                                                             class="size-9 rounded-xl bg-blue-50
                                                             hover:bg-blue-100 text-blue-600
                                                             flex items-center justify-center transition">
@@ -257,8 +251,7 @@
 
 
                                                         {{-- Delete --}}
-                                                        <a href="{{ route('pages.delete', [$cover]) }}"
-                                                            title="حذف صفحه"
+                                                        <a href="{{ route('pages.delete', [$cover]) }}" title="حذف صفحه"
                                                             onclick="return confirm('آیا از حذف این صفحه مطمئنی؟')"
                                                             class="size-9 rounded-xl bg-red-50
                                                             hover:bg-red-100 text-red-500
@@ -300,9 +293,7 @@
                                                 </td>
 
                                             </tr>
-
                                         @endif
-
                                     @endforeach
 
                                 </tbody>
@@ -314,20 +305,38 @@
                     </div>
 
 
-                    {{-- Footer --}}
-                    <div class="flex justify-end">
+                    <div class="mt-6 w-full flex flex-col items-center gap-4">
 
-                        <div class="inline-flex items-center gap-3 bg-white
-                            border border-slate-100 rounded-xl px-4 py-2.5">
+                        {{-- Pagination Info --}}
+                        <div
+                            class="w-full flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-3 border-y-1 border-slate-300
+                            text-xs sm:text-sm text-slate-500">
 
-                            <span class="text-xs text-slate-400">
-                                تعداد کل صفحات
+                            <span>نمایش</span>
+
+                            <span class="font-bold text-slate-800 in-fa">
+                                {{ $pages->firstItem() ?? 0 }}
                             </span>
 
-                            <span class="text-sm font-black text-[#101d38] in-fa">
-                                {{ Auth::user()->pages->count() }}
+                            <span>تا</span>
+
+                            <span class="font-bold text-slate-800 in-fa">
+                                {{ $pages->lastItem() ?? 0 }}
                             </span>
 
+                            <span>از</span>
+
+                            <span class="font-bold text-slate-800 in-fa">
+                                {{ $pages->total() }}
+                            </span>
+
+                            <span>صفحه</span>
+
+                        </div>
+
+                        {{-- Pagination Links --}}
+                        <div class="w-full flex justify-center">
+                            {{ $pages->onEachSide(1)->links() }}
                         </div>
 
                     </div>

@@ -191,6 +191,42 @@
 
     </div>
 
+    <div class="mt-6 w-full flex flex-col items-center gap-4">
+
+        {{-- Pagination Info --}}
+        <div
+            class="w-full flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-3 border-y-1 border-slate-300
+                            text-xs sm:text-sm text-slate-500">
+
+            <span>نمایش</span>
+
+            <span class="font-bold text-slate-800 in-fa">
+                {{ $allContactUs->firstItem() ?? 0 }}
+            </span>
+
+            <span>تا</span>
+
+            <span class="font-bold text-slate-800 in-fa">
+                {{ $allContactUs->lastItem() ?? 0 }}
+            </span>
+
+            <span>از</span>
+
+            <span class="font-bold text-slate-800 in-fa">
+                {{ $allContactUs->total() }}
+            </span>
+
+            <span>پیام</span>
+
+        </div>
+
+        {{-- Pagination Links --}}
+        <div class="w-full flex justify-center">
+            {{ $allContactUs->onEachSide(1)->links() }}
+        </div>
+
+    </div>
+
     <script src="{{ asset('assets/js/checkAll.js') }}"></script>
 
 @endsection
