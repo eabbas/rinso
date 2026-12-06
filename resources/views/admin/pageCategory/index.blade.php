@@ -236,6 +236,45 @@
 
             </div>
 
+            {{-- ======================================================== --}}
+
+
+            <div class="mt-6 w-full flex flex-col items-center gap-4">
+
+                {{-- Pagination Info --}}
+                <div class="w-full flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-3 border-y-1 border-slate-300
+                            text-xs sm:text-sm text-slate-500">
+
+                    <span>نمایش</span>
+
+                    <span class="font-bold text-slate-800 in-fa">
+                        {{ $categories->firstItem() ?? 0 }}
+                    </span>
+
+                    <span>تا</span>
+
+                    <span class="font-bold text-slate-800 in-fa">
+                        {{ $categories->lastItem() ?? 0 }}
+                    </span>
+
+                    <span>از</span>
+
+                    <span class="font-bold text-slate-800 in-fa">
+                        {{ $categories->total() }}
+                    </span>
+
+                    <span>دسته‌بندی</span>
+
+                </div>
+
+                {{-- Pagination Links --}}
+                <div class="w-full flex justify-center">
+                    {{ $categories->onEachSide(1)->links() }}
+                </div>
+
+            </div>
+
+{{-- ============================================================= --}}
 
             <!-- Empty State -->
             <div id="emptyState" class="hidden text-center py-14">
@@ -251,7 +290,7 @@
 
 
             <!-- Footer -->
-            <div
+            {{-- <div
                 class="flex flex-col sm:flex-row items-center justify-between gap-3
                     px-5 py-4 border-t border-[#E7EBF2]">
 
@@ -262,7 +301,7 @@
                     دسته
                 </p>
 
-            </div>
+            </div> --}}
 
         </div>
 

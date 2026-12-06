@@ -66,7 +66,7 @@ class PageCategoryController extends Controller
 
     public function list()
     {
-        $categories = page_category::all();
+        $categories = page_category::paginate(10);
         $usedCategoriesCount = page_category::whereHas('pages')->count();
         return view('admin.pageCategory.index', ['categories'=>$categories, 'usedCategoriesCount' => $usedCategoriesCount]);
     }
