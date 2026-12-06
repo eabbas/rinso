@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\phone_code;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Log;
 
 class ContactUsController extends Controller
 {
@@ -49,11 +50,11 @@ class ContactUsController extends Controller
         // حذف کد استفاده شده
         $activationCode->delete();
 
-        if (Auth::check()) {
-            return to_route('contactUs.myMessage');
-        }
+        // if (Auth::check()) {
+        //     return to_route('contactUs.myMessage');
+        // }
 
-        return to_route('home')->with('message', 'تیکت شما با موفقیت به ادمین ارسال شد.');
+        return to_route('home')->with('message', 'پیام شما با موفقیت به ادمین ارسال شد.');
     }
 
     public function index()
@@ -107,10 +108,8 @@ class ContactUsController extends Controller
     }
     public function sendTicketCode(Request $request)
     {
-     
             $code = rand(1000, 10000);
             phone_code::upsert(['phoneNumber' => $request->phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
-
             $ch = curl_init('https://api.iranpayamak.com/ws/v1/sms/pattern');
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
@@ -130,7 +129,6 @@ class ContactUsController extends Controller
             ];
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
             $response = curl_exec($ch);
-        
         return response()->json('ok');
     }
 }
