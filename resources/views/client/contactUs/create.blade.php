@@ -64,7 +64,7 @@
                 {{-- محتوای فرم --}}
                 <div class="p-6 md:p-10">
 
-                    <div class="grid grid-cols-1 gap-x-8 gap-y-7 md:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-x-8 gap-y-3 lg:gap-y-7 md:grid-cols-2">
 
                         <div class="flex flex-col gap-3 md:col-span-2">
                             <label for="title" class="text-xs lg:text-sm font-bold text-[#101827]">
