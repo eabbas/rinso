@@ -779,7 +779,7 @@ class UserController extends Controller
 
     public function myUsers()
     {
-        $users = User::where('parent_id', Auth::user()->id)->get();
+        $users = User::where('parent_id', Auth::user()->id)->orderBy('created_at', 'desc')->paginate(10);
         foreach ($users as $user) {
             $rolesArray = [];
             foreach ($user->role as $role) {
