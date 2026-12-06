@@ -173,6 +173,10 @@ class User extends Authenticatable
         return $this->hasMany(lesson_class::class , 'master_id');
     }
 
+    public function hasRoles($role)
+    {
+        return $this->role()->whereIn('title', $role)->exists();
+    }
 
     public function requests(){
      return $this->belongsToMany(institute::class,'institute_requests',"user_id","institute_id")->withPivot(['status']);

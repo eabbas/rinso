@@ -35,7 +35,7 @@
         </div>
     </div>
 
-    @if ($isAdmin)
+    @can('access', ['admin'])
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
 
             {{-- برسو --}}
@@ -143,7 +143,7 @@
             </div>
 
         </div>
-    @endif
+    @endcan
 
 
     {{-- درخواست نمایندگی --}}
