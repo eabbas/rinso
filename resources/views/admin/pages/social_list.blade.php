@@ -136,7 +136,7 @@
 
                                                     <span class="inline-flex size-7 items-center justify-center
                                                         rounded-lg bg-slate-50 border border-slate-100
-                                                        text-xs font-black text-slate-500">
+                                                        text-xs font-black text-slate-500 in-fa">
                                                         {{ $loop->iteration }}
                                                     </span>
 
@@ -169,7 +169,7 @@
 
 
                                                 {{-- Title --}}
-                                                <td class="w-80 px-4 py-3.5">
+                                                <td class="px-4 py-3.5">
 
                                                     <a href="{{ route('client.loadPage', $cover->social_qr_codes->slug) }}"
                                                         class="block text-sm font-black text-slate-800

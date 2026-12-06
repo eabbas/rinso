@@ -95,6 +95,7 @@ Route::get('/form/{team?}', [BusinessLeadController::class, 'create'])->name('bu
 Route::post('/store', [BusinessLeadController::class, 'store'])->name('business-leads.store');
 Route::get('/business-leads-index', [BusinessLeadController::class, 'index'])->name('business-leads.index')->middleware(AdminMiddleware::class);
 Route::get('/business-leads/{businessLead}', [BusinessLeadController::class, 'show'])->name('business-leads.show')->middleware(AdminMiddleware::class);
+Route::get('/aboutUs', [AboutUsController::class, 'clientList'])->name('aboutUs.clientList');
 
 
 Route::get('/fttest', function () {
@@ -573,16 +574,15 @@ Route::group([
 });
 
 // aboutUs
-// Route::get('/aboutUs', [AboutUsController::class, 'clientList'])->name('aboutUs.clientList');
 Route::group([
     'prefix' => 'aboutUs',
     'controller' => AboutUsController::class,
     'as' => 'aboutUs.',
     'middleware' => [UserMiddleware::class]
 ], function () {
-    Route::get('/', function(){
-        dd(6666);
-    })->name('clientList')->withoutMiddleware([UserMiddleware::class]);
+    // Route::get('/', function(){
+    //     dd(6666);
+    // })->name('clientList')->withoutMiddleware([UserMiddleware::class]);
     Route::get('/create_edit/{aboutUs?}', 'create_edit')->name('create_edit');
     Route::post('/updateOrcreate', 'updateOrcreate')->name('updateOrcreate');
     Route::get('/aboutUs', 'index')->name('list');
