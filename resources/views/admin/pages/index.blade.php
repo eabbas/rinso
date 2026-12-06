@@ -299,23 +299,43 @@
     </div>
 
 
-    {{-- Footer --}}
-    <div class="flex justify-end">
+    <div class="mt-6 w-full flex flex-col items-center gap-4">
 
-        <div class="inline-flex items-center gap-3 bg-white
-            border border-slate-100 rounded-xl px-4 py-2.5">
+                        {{-- Pagination Info --}}
+                        <div
+                            class="w-full flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-3 border-y-1 border-slate-300
+                            text-xs sm:text-sm text-slate-500">
 
-            <span class="text-xs text-slate-400">
-                تعداد کل صفحات
-            </span>
+                            <span>نمایش</span>
 
-            <span class="text-sm font-black text-[#101d38] in-fa">
-                {{ collect($pages)->filter()->count() }}
-            </span>
+                            <span class="font-bold text-slate-800 in-fa">
+                                {{ $pages->firstItem() ?? 0 }}
+                            </span>
 
-        </div>
+                            <span>تا</span>
 
-    </div>
+                            <span class="font-bold text-slate-800 in-fa">
+                                {{ $pages->lastItem() ?? 0 }}
+                            </span>
+
+                            <span>از</span>
+
+                            <span class="font-bold text-slate-800 in-fa">
+                                {{ $pages->total() }}
+                            </span>
+
+                            <span>صفحه</span>
+
+                        </div>
+
+                        {{-- Pagination Links --}}
+                        <div class="w-full flex justify-center">
+                            {{ $pages->onEachSide(1)->links() }}
+                        </div>
+
+                    </div>
+
+                </div>
 
 </div>
 

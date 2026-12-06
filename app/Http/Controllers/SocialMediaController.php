@@ -32,7 +32,7 @@ class SocialMediaController extends Controller
 
     public function index()
     {
-        $socialMedias = socialMedia::all();
+        $socialMedias = socialMedia::orderBy('created_at', 'desc')->paginate(10);
         return view('admin.socialMedia.index', ['socialMedias' => $socialMedias]);
     }
 

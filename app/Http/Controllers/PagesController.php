@@ -115,11 +115,12 @@ class pagesController extends Controller
     }
     public function social_list()
     {
-        return view('admin.pages.social_list');
+        $pages = Auth::user()->pages()->orderBy('date', 'desc')->paginate(10);
+        return view('admin.pages.social_list', ['pages'=>$pages]);
     }
     public function index()
     {
-        $pages = pages::all();
+        $pages = pages::orderBy('date', 'desc')->paginate(10);
         return view('admin.pages.index', ['pages' => $pages]);
     }
     public function edit(pages $page)
