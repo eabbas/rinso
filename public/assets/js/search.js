@@ -168,7 +168,7 @@ function loadDatas(datas) {
 
                 </a>
 
-                <p class="text-xs text-slate-400 mt-1 truncate">
+                <p class="text-xs text-slate-400 mt-1 truncate max-w-40 lg:max-w-full">
                     ${data.subTitle || 'بدون زیرعنوان'}
                 </p>
 
