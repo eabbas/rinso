@@ -562,7 +562,7 @@ $ids = $isLoggedIn
                         <span class="mr-auto size-2 rounded-full bg-[#FF9018]"></span>
                     @endif
                 </a>
-                @if (in_array(1, $ids))
+                @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('business-leads.*')) open @endif>
                         <summary
                             class="list-none cursor-pointer
@@ -615,9 +615,9 @@ $ids = $isLoggedIn
                             </a>
                         </div>
                     </details>
-                @endif
+                @endcan
                 {{-- Page Categories --}}
-                @if (in_array(1, $ids))
+                @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('pageCategory.*')) open @endif>
 
                         <summary
@@ -671,7 +671,7 @@ $ids = $isLoggedIn
                         </div>
 
                     </details>
-                @endif
+                @endcan
 
 
                 {{-- Pages --}}
@@ -723,7 +723,7 @@ $ids = $isLoggedIn
                             لیست صفحه‌های من
                         </a>
 
-                        @if (in_array(1, $ids))
+                        @can('access', ['admin'])
                             <a href="{{ route('pages.list') }}"
                                 class="px-4 py-3 rounded-lg text-sm transition
                                {{ Route::is('pages.list') ? 'bg-orange-50 text-[#FF9018] font-bold' : 'text-slate-500 hover:bg-white' }}">
@@ -743,7 +743,7 @@ $ids = $isLoggedIn
                                {{ Route::is('socialMedia.list') ? 'bg-orange-50 text-[#FF9018] font-bold' : 'text-slate-500 hover:bg-white' }}">
                                 لیست شبکه‌های اجتماعی
                             </a>
-                        @endif
+                        @endcan
 
                     </div>
 
@@ -751,7 +751,7 @@ $ids = $isLoggedIn
 
 
                 {{-- Users --}}
-                @if (in_array(1, $ids) || in_array(4, $ids))
+                @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('user.list') ||
                             Route::is('user.create_user') ||
                           
@@ -821,11 +821,11 @@ $ids = $isLoggedIn
                         </div>
 
                     </details>
-                @endif
+                @endcan
 
 
                 {{-- Contact Us --}}
-                @if (in_array(1, $ids))
+                @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('contactUs.*')) open @endif>
 
                         <summary
@@ -869,11 +869,11 @@ $ids = $isLoggedIn
                         </div>
 
                     </details>
-                @endif
+                @endcan
 
 
                 {{-- About Us --}}
-                @if ($isAdmin)
+                @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('aboutUs.*')) open @endif>
 
                         <summary
@@ -925,7 +925,7 @@ $ids = $isLoggedIn
                         </div>
 
                     </details>
-                @endif
+                @endcan
 
                 {{-- QR Codes --}}
                 <details class="group rounded-xl overflow-hidden" @if (Route::is('generalQrCodes.*')) open @endif>
