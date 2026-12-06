@@ -14,14 +14,11 @@
                 پشتیبانی و ارتباط با ما
             </span>
 
-            <h1 class="mt-5 text-2xl font-black text-[#101827] md:text-4xl">
+            <h1 class="mt-5 text-xl font-black text-[#101827] md:text-2xl">
                 چطور می‌تونیم کمکتون کنیم؟
             </h1>
 
-            <p class="mx-auto mt-4 max-w-xl text-sm leading-8 text-gray-500 md:text-base">
-                سوال، پیشنهاد یا درخواستی دارید؟
-                پیام خودتون رو ثبت کنید تا در سریع‌ترین زمان ممکن پیگیری کنیم.
-            </p>
+           
 
             <div class="mx-auto mt-5 h-1 w-16 rounded-full bg-[#FB9413]"></div>
         </div>
@@ -45,18 +42,18 @@
             <div class="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl shadow-slate-900/5">
 
                 {{-- سربرگ فرم --}}
-                <div class="relative overflow-hidden bg-[#101827] px-6 py-8 md:px-10">
+                <div class="relative overflow-hidden bg-[#101827] px-4 py-5 md:px-10">
                     <div class="absolute -left-12 -top-16 h-48 w-48 rounded-full bg-[#FB9413]/10 blur-2xl"></div>
 
                     <div class="relative flex items-center gap-4">
-                        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#FB9413]/15 text-[#FB9413]">
-                            <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="flex size-10 lg:size-14 shrink-0 items-center justify-center rounded-xl bg-[#FB9413]/15 text-[#FB9413]">
+                            <svg class="size-5 lg:size-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h8M8 14h5m-9 6 3.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12z"/>
                             </svg>
                         </div>
 
                         <div>
-                            <h2 class="text-xl font-black text-white">
+                            <h2 class="lg:text-xl font-black text-white">
                                 فرم ارسال پیام
                             </h2>
                             <p class="mt-2 text-sm text-gray-400">
@@ -182,11 +179,9 @@
                     </div>
 
                     {{-- دکمه ثبت --}}
-                    <div class="mt-8 flex flex-col-reverse items-center justify-between gap-5 border-t border-gray-100 pt-7 sm:flex-row">
+                    <div class="mt-8 cursor-pointer flex flex-col-reverse items-center justify-between gap-5 border-t border-gray-100 pt-7 sm:flex-row">
 
-                        <p class="text-xs leading-6 text-gray-400">
-                            پیام شما پس از ثبت توسط تیم پشتیبانی بررسی می‌شود.
-                        </p>
+                       
 
                         <button
                             type="submit"
