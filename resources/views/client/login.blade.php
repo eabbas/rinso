@@ -126,9 +126,9 @@
         <div class="w-full max-w-md lg:-translate-y-1/6">
 
             {{-- Heading --}}
-            <div class="mb-9">
+            <div class="mb-6">
 
-                <h2 class="sm:text-2xl font-black text-[#101d3b]">
+                <h2 class="sm:text-2xl text-lg font-black text-[#101d3b]">
                     ورود به حساب کاربری
                 </h2>
 
@@ -164,7 +164,7 @@
 
                         <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
 
-                            <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="size-5.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
                                       d="M3 5a2 2 0 0 1 2-2h2l2 5-2 1a14 14 0 0 0 8 8l1-2 5 2v2a2 2 0 0 1-2 2A17 17 0 0 1 3 5Z"/>
                             </svg>
@@ -172,7 +172,7 @@
                         </span>
 
                         <input type="number"
-                               class="w-full h-10 pr-12 pl-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
+                               class="w-full h-12 pr-12 pl-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
                                name="phoneNumber"
                                id="phoneNumber"
                                placeholder="مثلاً 09123456789"
@@ -200,14 +200,14 @@
                         <div class="w-full flex items-center gap-2">
 
                             <input type="number"
-                                   class="w-7/12 h-10 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
+                                   class="w-7/12 h-12 px-4 rounded-xl border-1 border-slate-200 bg-white text-sm text-[#243653] placeholder:text-slate-300 outline-none transition-all focus:border-[#ff9418] focus:ring-4 focus:ring-orange-500/10"
                                    name="code"
                                    placeholder="کد پیامک شده"
                                    required
                                    id="code">
 
                             <button type="button"
-                                    class="flex-1 h-10 cursor-pointer rounded-xl bg-[#101d3b] hover:bg-[#1c3158] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#101d3b] text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-slate-900/10"
+                                    class="flex-1 h-12 cursor-pointer rounded-xl bg-[#101d3b] hover:bg-[#1c3158] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#101d3b] text-white text-xs sm:text-sm font-bold transition-all shadow-lg shadow-slate-900/10"
                                     onclick="sendCode()"
                                     id="countDown">
 
@@ -245,7 +245,7 @@
 
                 {{-- Submit --}}
                 <button type="submit"
-                        class="w-full h-10 rounded-xl bg-[#ff9418] hover:bg-[#e98108] text-white text-sm font-bold transition-all shadow-lg shadow-orange-500/20 cursor-pointer">
+                        class="w-full h-12 rounded-xl bg-[#ff9418] hover:bg-[#e98108] text-white text-sm font-bold transition-all shadow-lg shadow-orange-500/20 cursor-pointer">
 
                     ورود به حساب کاربری
 
