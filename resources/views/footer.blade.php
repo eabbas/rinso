@@ -44,10 +44,10 @@
             <a href="{{ route('home') }}" id="homeIcon"
                 class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5
                        rounded-2xl transition-all duration-200 ease-out
-                       active:bg-slate-300 active:scale-95">
+                       focus:bg-slate-300 focus:scale-95">
 
                 <svg viewBox="0 0 24 24" class="size-[22px] transition-transform duration-500 ease-in-out
-                    active:translate-y-1 active:scale-90" fill="none"
+                    focus:translate-y-1 focus:scale-90" fill="none"
                     stroke="{{ Route::is('home') ? '#FF9018' : '#94A3B8' }}"
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
@@ -64,10 +64,10 @@
             <div
                 class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5
                        cursor-pointer rounded-2xl transition-all duration-200 ease-out
-                       active:bg-slate-300 active:scale-95">
+                       focus:bg-slate-300 focus:scale-95">
 
                 <svg viewBox="0 0 24 24" class="size-[22px] transition-transform duration-500 ease-in-out
-                    active:translate-y-1 active:scale-90" fill="none"
+                    focus:translate-y-1 focus:scale-90" fill="none"
                     stroke="#94A3B8" stroke-width="1.8"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -83,7 +83,7 @@
             {{-- اسکنر مرکزی --}}
             <div class="flex-1 h-[58px] flex justify-center items-center relative cursor-pointer
                         rounded-full transition-all duration-200 ease-out
-                        active:bg-slate-300 active:scale-95"
+                        focus:bg-slate-300 focus:scale-95"
                 onclick="scanQr('open')">
 
                 <div id="qrIcon"
@@ -98,7 +98,7 @@
                                transition-all duration-200">
 
                         <svg viewBox="0 0 24 24" class="size-[23px] transition-transform duration-500 ease-in-out
-                            active:translate-y-1 active:scale-90"
+                            focus:translate-y-1 focus:scale-90"
                             fill="none" stroke="white" stroke-width="1.8"
                             stroke-linecap="round" stroke-linejoin="round">
 
@@ -122,7 +122,7 @@
             <div class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5
                         cursor-pointer relative rounded-2xl
                         transition-all duration-200 ease-out
-                        active:bg-slate-300 active:scale-95"
+                        focus:bg-slate-300 focus:scale-95"
                 @if (Route::is('client.menu') && Auth::check() && isset($orders) && count($orders))
                     onclick="orders('open')"
                 @endif
@@ -137,7 +137,7 @@
                 @endif
 
                 <svg viewBox="0 0 24 24" class="size-[22px] transition-transform duration-500 ease-in-out
-                    active:translate-y-1 active:scale-90" fill="none"
+                    focus:translate-y-1 focus:scale-90" fill="none"
                     stroke="#94A3B8" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 3h12v18l-2-1.5L12 21l-4-1.5L6 21z" />
@@ -156,11 +156,11 @@
                 class="flex-1 h-[58px] flex flex-col items-center justify-center gap-1.5
                        relative cursor-pointer rounded-2xl
                        transition-all duration-200 ease-out
-                       active:bg-slate-300 active:scale-95">
+                       focus:bg-slate-300 focus:scale-95">
 
                 <svg viewBox="0 0 24 24"
                     class="size-[22px] transition-transform duration-500 ease-in-out
-                    active:translate-y-1 active:scale-90"
+                    focus:translate-y-1 focus:scale-90"
                     fill="none"
                     stroke="{{ Route::is('dashboard') ? '#FF9018' : '#94A3B8' }}"
                     stroke-width="1.8"
