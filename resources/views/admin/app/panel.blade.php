@@ -62,7 +62,8 @@
         <div class="mx-5 border-t border-white/10"></div>
 
         {{-- لینک صفحه اصلی --}}
-        <div class="px-4 pt-5">
+        <div class="px-4 pt-5 flex-1 overflow-y-auto py-5 space-y-2"
+             style="scrollbar-width:none;">
             <a href="{{ route('home') }}"
                target="_blank"
                class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">
@@ -75,26 +76,11 @@
                     <path d="M9 21V14H15V21"/>
                 </svg>
 
-                <span class="text-sm font-medium">مشاهده وب‌سایت</span>
-
-                <svg viewBox="0 0 24 24" class="size-3.5 mr-auto text-slate-500"
-                     fill="none" stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 5h5v5"/>
-                    <path d="M19 5L10 14"/>
-                    <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
-                </svg>
+                <span class="text-sm font-medium">خانه</span>
             </a>
-        </div>
+       
 
-        {{-- منوی اصلی --}}
-        <div class="flex-1 overflow-y-auto px-4 py-5 space-y-2"
-             style="scrollbar-width:none;">
-
-            <p class="px-4 mb-3 text-[10px] font-bold text-slate-500 tracking-widest">
-                منوی اصلی
-            </p>
-
+           
             {{-- داشبورد --}}
             <a href="{{ route('dashboard') }}"
                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all
