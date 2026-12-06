@@ -2,111 +2,117 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\page_category;
 use App\Models\pages;
 use App\Models\socialMedia;
-use Illuminate\Support\Facades\Storage;
-use App\Models\page_category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Log;
+
 class SearchController extends Controller
 {
     public function search(Request $request)
     {
         $keyword = $request->input('search', '');
-        $datas = [];
-        $datas['title'] = $keyword;
-        $datas['pages'] = pages::where('title', 'like', '%' . $keyword . '%')->orWhere('subTitle', 'like', '%' . $keyword . '%')->orWhere('description', 'like', '%' . $keyword . '%')->orderBy('date', 'desc')->get();
+
+        $pages = pages::with('social_qr_codes')
+            ->where(function ($query) use ($keyword) {
+                if (!empty($keyword)) {
+                    $query
+                        ->where('title', 'like', '%' . $keyword . '%')
+                        ->orWhere('subTitle', 'like', '%' . $keyword . '%')
+                        ->orWhere('description', 'like', '%' . $keyword . '%');
+                }
+            })
+            ->orderBy('date', 'desc')
+            ->paginate(10)
+            ->withQueryString();
+
+        $datas = [
+            'title' => $keyword,
+            'pages' => $pages,
+            'totalUserPages' => $pages->total(),
+            'totalPages' => $pages->lastPage(),
+        ];
+
         $categories = page_category::all();
         $socialMedias = socialMedia::all();
-        Log::info($datas['pages']);
-        return view('client.search.index', ['datas' => $datas, 'searchTitle' => $datas['title'], 'categories'=>$categories , 'socialMedias'=>$socialMedias]);
+
+        return view('client.search.index', [
+            'datas' => $datas,
+            'searchTitle' => $keyword,
+            'categories' => $categories,
+            'socialMedias' => $socialMedias,
+        ]);
     }
 
+    public function getFilters(Request $request)
+    {
+        $filters = $request->input('filters', []);
 
-public function getFilters(Request $request)
-{
-    $filters = $request->input('filters');
+        $keyword = $filters['keyword'] ?? '';
+        $sortType = $filters['sortType'] ?? 'desc';
+        $sortBy = $filters['sortBy'] ?? 'date';
 
-    $keyword = $filters['keyword'] ?? '';
-    $sortType = $filters['sortType'] ?? 'desc';
-    $sortBy = $filters['sortBy'] ?? 'id';
+        $fromDate = $filters['fromDate'] ?? null;
+        $toDate = $filters['toDate'] ?? null;
 
-    $fromDate = $filters['fromDate'] ?? null;
-    $toDate = $filters['toDate'] ?? null;
+        $categoryIds = $filters['category'] ?? [];
+        $socialMediaIds = $filters['socialMedia'] ?? [];
 
-    $categoryIds = $filters['category'] ?? ['all'];
-    $socialMediaIds = $filters['socialMedia'] ?? ['all'];
+        // جلوگیری از ورود نام ستون نامعتبر به orderBy
+        $allowedSortColumns = ['id', 'date', 'created_at'];
 
-    $pages = pages::where(function ($query) use ($fromDate, $toDate, $keyword) {
+        if (!in_array($sortBy, $allowedSortColumns)) {
+            $sortBy = 'date';
+        }
 
+        $sortType = in_array($sortType, ['asc', 'desc'])
+            ? $sortType
+            : 'desc';
+
+        $pages = pages::with('social_qr_codes');
+
+        // فیلتر تاریخ
         if (!empty($fromDate) && !empty($toDate)) {
-            $query->where(function ($query) use ($fromDate, $toDate) {
-                $query->whereBetween('date', [$fromDate, $toDate])
+            $pages->where(function ($query) use ($fromDate, $toDate) {
+                $query
+                    ->whereBetween('date', [$fromDate, $toDate])
                     ->orWhereNull('date');
             });
         }
 
+        // جستجو
         if (!empty($keyword)) {
-            $query->orWhere('title', 'like', '%' . $keyword . '%')->orWhere('subTitle', 'like', '%' . $keyword . '%')->orWhere('description', 'like', '%' . $keyword . '%');
+            $pages->where(function ($query) use ($keyword) {
+                $query
+                    ->where('title', 'like', '%' . $keyword . '%')
+                    ->orWhere('subTitle', 'like', '%' . $keyword . '%')
+                    ->orWhere('description', 'like', '%' . $keyword . '%');
+            });
         }
 
-    });
+        // فیلتر دسته‌بندی
+        if (!empty($categoryIds) && !in_array('all', $categoryIds)) {
+            $pages->whereIn('category_id', $categoryIds);
+        }
 
-    if (!in_array('all', $categoryIds)) {
-        $pages->whereIn('category_id', $categoryIds);
+        // فیلتر شبکه اجتماعی
+        if (!empty($socialMediaIds) && !in_array('all', $socialMediaIds)) {
+            $pages->whereIn('id', function ($query) use ($socialMediaIds) {
+                $query
+                    ->select('page_id')
+                    ->from('social_addresses')
+                    ->whereIn('socialMedia_id', $socialMediaIds);
+            });
+        }
+
+        $pageNumber = max(1, (int) ($filters['page'] ?? 1));
+
+        $pages = $pages
+            ->orderBy($sortBy, $sortType)
+            ->paginate(10, ['*'], 'page', $pageNumber);
+
+        return response()->json($pages);
     }
-
-    if (!in_array('all', $socialMediaIds)) {
-        $pages->whereIn('id', function ($query) use ($socialMediaIds) {
-            $query->select('page_id')
-                ->from('social_addresses')
-                ->whereIn('socialMedia_id', $socialMediaIds);
-        });
-    }
-
-    $pages = $pages->with('social_qr_codes')->orderBy($sortBy, $sortType)->get();
-
-
-    return response()->json($pages);
-}
-
-    // public function getFilters(Request $request){
-    //     $filters = $request->input('filters');
-    //     // return response()->json($filters);
-    //     $keyword = $filters['keyword'];
-    //     $sortType = $filters['sortType'];
-    //     $sortBy = $filters['sortBy'];
-    //     $fromDate = $filters['fromDate'];
-    //     $toDate = $filters['toDate'];
-    //     $categoryIds = isset($filters['category']) ? $filters['category'] : ['all'];
-    //     $socialMediaIds = isset($filters['socialMedia']) ? $filters['socialMedia'] : ['all'];
-
-    //     if(count($categoryIds) == 1 && in_array('all', $categoryIds)){
-    //         $categories = page_category::select('id')->get();
-    //         $categoryIds = [];
-    //         foreach($categories as $category){
-    //             $categoryIds[]=$category->id;
-    //         }
-    //     }
-    //     if(count($socialMediaIds) == 1 && in_array('all', $socialMediaIds)){
-    //         $socialMedias = socialMedia::select('id')->get();
-    //         $socialMediaIds = [];
-    //         foreach($socialMedias as $social){
-    //             $socialMediaIds[]=$social->id;
-    //         }
-    //     }
-
-    //     $pages = pages::where(function ($query) use ($fromDate, $toDate){
-
-    //         $query->whereBetween('date', [$fromDate, $toDate]);
-
-    //     })->orWhere('title', 'like', '%'.$keyword.'%')->orWhere('subTitle', 'like', '%' . $keyword . '%')->orWhere('description', 'like', '%' . $keyword . '%');
-
-    //     $categories = page_category::whereIn('id', $categoryIds)->with(['pages'])->get();
-    //     $socialMedias = socialMedia::whereIn('id', $socialMediaIds)->with(['pages'])->get();
-
-    //     $pages = $pages->orderBy($sortBy, $sortType)->get();
-    //     $result = [$pages, $categories, $filters, $categoryIds , $socialMedias];
-    //     return response()->json($result);
-    // }
 }

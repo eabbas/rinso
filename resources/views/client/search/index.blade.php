@@ -49,47 +49,29 @@
                         </div>
                     </div>
 
-                   <button type="button" onclick="openFilters()"
-    class="w-10 h-10 flex items-center cursor-pointer justify-center text-slate-500 bg-white border border-slate-200 rounded-xl lg:hidden hover:text-[#ff9018] hover:border-[#ff9018]/40 active:scale-95 transition-all"
-    aria-label="باز کردن فیلترها">
+                    <button type="button" onclick="openFilters()"
+                        class="w-10 h-10 flex items-center cursor-pointer justify-center text-slate-500 bg-white border border-slate-200 rounded-xl lg:hidden hover:text-[#ff9018] hover:border-[#ff9018]/40 active:scale-95 transition-all"
+                        aria-label="باز کردن فیلترها">
 
-    <svg xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 200 200"
-        fill="none"
-        class="w-5 h-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" class="w-5 h-5">
 
-        <path d="M34 36H170"
-            stroke="currentColor"
-            stroke-width="12"
-            stroke-linecap="round" />
+                            <path d="M34 36H170" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
 
-        <circle cx="102" cy="36" r="18"
-            fill="white"
-            stroke="currentColor"
-            stroke-width="12" />
+                            <circle cx="102" cy="36" r="18" fill="white" stroke="currentColor"
+                                stroke-width="12" />
 
-        <path d="M34 96H170"
-            stroke="currentColor"
-            stroke-width="12"
-            stroke-linecap="round" />
+                            <path d="M34 96H170" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
 
-        <circle cx="153" cy="96" r="18"
-            fill="white"
-            stroke="currentColor"
-            stroke-width="12" />
+                            <circle cx="153" cy="96" r="18" fill="white" stroke="currentColor"
+                                stroke-width="12" />
 
-        <path d="M34 156H170"
-            stroke="currentColor"
-            stroke-width="12"
-            stroke-linecap="round" />
+                            <path d="M34 156H170" stroke="currentColor" stroke-width="12" stroke-linecap="round" />
 
-        <circle cx="51" cy="156" r="18"
-            fill="white"
-            stroke="currentColor"
-            stroke-width="12" />
+                            <circle cx="51" cy="156" r="18" fill="white" stroke="currentColor"
+                                stroke-width="12" />
 
-    </svg>
-</button>
+                        </svg>
+                    </button>
 
                 </div>
             </div>
@@ -184,7 +166,8 @@
                             </svg>
                         </button>
 
-                        <div class="filter-content hidden pt-3 max-h-60 overflow-y-auto space-y-1.5 [&::-webkit-scrollbar]:w-thin [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-thumb]:rounded-lg">
+                        <div
+                            class="filter-content hidden pt-3 max-h-60 overflow-y-auto space-y-1.5 [&::-webkit-scrollbar]:w-thin [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-thumb]:rounded-lg">
 
                             @foreach ($socialMedias as $socialMedia)
                                 <label
@@ -218,7 +201,8 @@
                             </svg>
                         </button>
 
-                        <div class="filter-content hidden pt-3 max-h-60 overflow-y-auto space-y-1.5 [&::-webkit-scrollbar]:w-thin [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-thumb]:rounded-lg">
+                        <div
+                            class="filter-content hidden pt-3 max-h-60 overflow-y-auto space-y-1.5 [&::-webkit-scrollbar]:w-thin [&::-webkit-scrollbar-thumb]:bg-slate-200 [&::-webkit-scrollbar-thumb]:rounded-lg">
 
                             @foreach ($categories as $category)
                                 <label
@@ -242,7 +226,7 @@
                 <div class="results-area min-w-0 order-2">
 
                     {{-- Result Count --}}
-                    
+
 
 
                     {{-- Table --}}
@@ -264,7 +248,7 @@
                                             عنوان
                                         </th>
 
-                                      
+
 
                                         <th class="px-4 py-4 text-center text-xs font-bold text-slate-500 w-20">
                                             مشاهده
@@ -275,12 +259,14 @@
 
 
                                 {{-- Body --}}
-                                <tbody id="profileGrid" class="divide-y divide-slate-100">
+                                <tbody id="profileGrid" data-keyword="{{ $searchTitle }}"
+                                    data-current-page="{{ $datas['pages']->currentPage() }}"
+                                    class="divide-y divide-slate-100">
 
                                     @foreach ($datas['pages'] as $data)
                                         <tr class="group hover:bg-slate-50/70 transition-colors">
 
-                                          
+
 
                                             {{-- Image --}}
                                             <td class="py-3.5 text-center">
@@ -311,14 +297,15 @@
 
                                                 </a>
 
-                                                <p class="text-xs text-slate-400 mt-1 truncate hidden lg:block lg:max-w-full">
+                                                <p
+                                                    class="text-xs text-slate-400 mt-1 truncate hidden lg:block lg:max-w-full">
                                                     {{ $data->subTitle ?: 'بدون زیرعنوان' }}
                                                 </p>
 
                                             </td>
 
 
-                                          
+
 
 
                                             {{-- View --}}
@@ -339,7 +326,7 @@
                                                         <circle cx="12" cy="12" r="3" stroke-width="1.8" />
                                                     </svg>
 
-                                                    
+
                                                 </a>
 
                                             </td>
@@ -354,6 +341,52 @@
                         </div>
 
                     </div>
+
+
+                    {{-- Pagination --}}
+                    <div id="pagination" class="flex flex-wrap flex-row-reverse items-center justify-center gap-1.5 mt-5 mb-2">
+
+                        @if ($datas['pages']->lastPage() > 1)
+
+                            {{-- Previous --}}
+                            <button type="button" data-page="{{ $datas['pages']->currentPage() - 1 }}"
+                                @disabled(!$datas['pages']->onFirstPage())
+                                class="pagination-btn size-9 rounded-xl border border-slate-200
+            text-slate-500 hover:border-[#ff9018] hover:text-[#d97706]
+            disabled:opacity-40 disabled:cursor-not-allowed transition">
+                                <svg class="size-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+                                </svg>
+                            </button>
+
+                            {{-- Pages --}}
+                            @for ($i = 1; $i <= $datas['pages']->lastPage(); $i++)
+                                <button type="button" data-page="{{ $i }}"
+                                    class="pagination-btn min-w-9 h-9 px-2 rounded-xl border text-xs font-bold transition
+                {{ $i == $datas['pages']->currentPage()
+                    ? 'bg-[#ff9018] border-[#ff9018] text-white'
+                    : 'bg-white border-slate-200 text-slate-600 in-fa hover:border-[#ff9018] hover:text-[#d97706]' }}">
+                                    {{ $i }}
+                                </button>
+                            @endfor
+
+                            {{-- Next --}}
+                            <button type="button" data-page="{{ $datas['pages']->currentPage() + 1 }}"
+                                @disabled(!$datas['pages']->hasMorePages())
+                                class="pagination-btn size-9 rounded-xl border border-slate-200
+            text-slate-500 hover:border-[#ff9018] hover:text-[#d97706]
+            disabled:opacity-40 disabled:cursor-not-allowed transition">
+                                <svg class="size-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
+                                </svg>
+                            </button>
+
+                        @endif
+
+                    </div>
+
 
 
                     {{-- Empty State --}}
@@ -371,24 +404,16 @@
                             </svg>
 
                         </div>
-
                         <h3 class="font-bold text-[#142033] text-[14px] sm:text-[15px]">
                             چیزی پیدا نکردیم!
                         </h3>
-
                         <p class="text-[11px] sm:text-[12px] text-slate-500 mt-2">
                             عبارت جست‌وجو یا فیلترها رو تغییر بده و دوباره امتحان کن.
                         </p>
-
                         <button id="emptyClear" class="mt-5 text-[11px] sm:text-[12px] font-bold text-[#d97706]">
                             پاک کردن جست‌وجو و فیلترها
                         </button>
-
                     </div>
-
-
-
-                
                     <div class="flex items-center justify-end gap-3 my-4">
 
                         <div
@@ -398,8 +423,9 @@
                                 تعداد نتایج
                             </span>
 
-                            <strong id="resultCount" class="text-sm font-bold text-[#142033] in-fa">
-                                {{ $datas['pages']->count() }}
+                            <strong id="resultCount"
+                                class="text-sm font-bold text-[#142033] in-fa">
+                                {{ $datas['totalUserPages'] }}
                             </strong>
 
                         </div>
@@ -409,15 +435,15 @@
 
             </div>
         </section>
-        
-   
+
+
     </main>
 
     <script>
         now = "{{ implode('/', explode('-', explode(' ', verta())[0])) }}";
         jalaliDatepicker.startWatch();
-   
-   
+
+
         document.querySelectorAll('.filter-toggle').forEach(button => {
             button.addEventListener('click', function() {
                 let content = this.nextElementSibling;
@@ -462,8 +488,6 @@
                 closeFilters();
             }
         });
-
-        
     </script>
 
     <script src="{{ asset('assets/js/search.js') }}"></script>
