@@ -269,24 +269,22 @@ $ids = $isLoggedIn
                     </div>
                 @else
                     {{-- ورود و ثبت نام --}}
-                    <a href="{{ route('login') }}"
-                        class="h-10 px-3 sm:px-5 rounded-xl
-                            flex items-center justify-center gap-2
-                            bg-[#142033] text-white
-                            hover:bg-[#FF9018]
-                            transition-all duration-300">
+                     <a href="{{ route('login') }}">
 
-                        <svg viewBox="0 0 24 24" class="size-[17px]" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-                        </svg>
+                    <!-- <svg viewBox="0 0 24 24" class="size-5"
+                        fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                    </svg> -->
 
-                        <span class="text-xs sm:text-sm font-bold whitespace-nowrap">
-                            ورود | ثبت نام
-                        </span>
+                    <!-- <span class="text-sm font-bold">
+                        ورود | ثبت نام
+                    </span> -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="lg:size-7 sm:size-6 size-5 fill-[#142033] hover:fill-[#FF9018] acctive:fill-[#FF9018] transition-all duration-300">
+                        <path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z" />
+                    </svg>
 
-                    </a>
+                </a>
 
                 @endif
 
