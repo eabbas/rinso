@@ -4,7 +4,7 @@
 
 
     <main>
-        <section class="w-[calc(100%-24px)] sm:w-[calc(100%-40px)] xl:max-w-[1240px] mx-auto py-8 sm:py-10 lg:py-11">
+        <section class="w-[calc(100%-24px)] sm:w-[calc(100%-40px)] xl:max-w-[1240px] mx-auto py-5 sm:py-10 lg:py-11">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
                 <div>
                     <div class="flex items-center gap-2 text-[10px] sm:text-[11px] text-slate-400 mb-2">
@@ -15,11 +15,7 @@
 
                     <h2 class="text-[18px] sm:text-[22px] font-bold text-[#142033]">
                         <span class="inline-block w-1.5 h-5 rounded-full bg-[#ff9018] ml-2 align-middle"></span>
-                        @if ($datas['title'] != '')
                             نتایج جستجو برای " {{ $datas['title'] }} "
-                        @else
-                            جستجو
-                        @endif
                     </h2>
 
                 </div>

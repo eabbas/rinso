@@ -24,13 +24,10 @@
     </div>
 
     {{-- عنوان داشبورد --}}
-    <div class="w-full mb-6">
+    <div class="w-full mb-6 mt-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h1 class="text-xl lg:text-2xl font-bold text-gray-800">داشبورد </h1>
-                <p class="text-xs sm:text-sm text-gray-400 mt-2">
-                    به پنل مدیریت رینسو خوش آمدید.
-                </p>
+                <h1 class="text-xl lg:text-2xl font-bold text-center text-gray-800">داشبورد </h1>
             </div>
         </div>
     </div>
