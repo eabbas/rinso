@@ -12,14 +12,6 @@
     <link rel="shortcut icon" href="{{ asset('logo/faveIcon.png#t=0.1') }}" type="image/png">
     <script src="{{ asset('assets/js/html5-qrcode.min.js#t=0.1') }}"></script>
     <script src="{{ asset('assets/js/jalaliDatePicker.js#t=0.1') }}"></script>
-
-
-    {{-- <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saeedvir/azar-datepicker@latest/datepicker.min.css"> --}}
-
     <title>@yield('title')</title>
     <script>
         let url = "{{ url('/') }}/"
@@ -225,8 +217,9 @@ $ids = $isLoggedIn
 
                                 <div class="px-3 py-3 border-b border-slate-100">
                                     <p class="text-sm font-bold text-[#142033]">
-                                        {{ Auth::user()->name }}
-                                        {{ Auth::user()?->family }}
+
+                                        {{ Auth::user()->name || Auth::user->family ? Auth::user()?->name . ' ' . Auth::user()?->family : Auth::user()->phoneNumber }}
+
                                     </p>
                                     <p class="text-xs text-slate-400 mt-1">
                                         خوش آمدی!
@@ -241,18 +234,19 @@ $ids = $isLoggedIn
                                         transition-colors">
                                     پروفایل من
                                 </a>
-
-
-
-
-                                <a href="{{ route('user.setting') }}"
+                                <a href="{{ route('dashboard') }}"
                                     class="flex items-center gap-3 p-3 mt-2
-                                    @if (Route::is('user.setting')) bg-orange-50 text-[#FF9018] @else text-slate-600 @endif
+                                    @if (Route::is('dashboard')) bg-orange-50 text-[#FF9018] @else text-slate-600 @endif
                                         rounded-xl text-sm
                                         hover:bg-orange-50 hover:text-[#FF9018]
                                         transition-colors">
-                                    تنظیمات حساب
+                                        داشبورد
                                 </a>
+
+
+
+
+
 
                                 <div class="border-t border-slate-100 mt-2 pt-2">
                                     <a href="{{ route('user.logout') }}"
@@ -446,17 +440,7 @@ $ids = $isLoggedIn
                 </a>
 
                 @if(Auth::check())
-                {{-- <a href="{{ route('user.profile') }}"--}}
-                {{-- class="px-3 py-2.5 rounded-xl text-sm text-slate-600--}}
-                {{-- hover:bg-white hover:text-[#FF9018] transition-colors">--}}
-                {{-- پروفایل من--}}
-                {{-- </a>--}}
 
-                {{-- <a href="{{ route('user.setting') }}"--}}
-                {{-- class="px-3 py-2.5 rounded-xl text-sm text-slate-600--}}
-                {{-- hover:bg-white hover:text-[#FF9018] transition-colors">--}}
-                {{-- تنظیمات حساب--}}
-                {{-- </a>--}}
                 <a href="{{ route('user.profile') }}"
                     class="flex items-center gap-3 px-4 py-3.5
                     rounded-2xl transition-all
@@ -475,91 +459,92 @@ $ids = $isLoggedIn
                     <span class="mr-auto size-2 rounded-full bg-[#FF9018]"></span>
                     @endif
                 </a>
-                <a href="{{ route('user.setting') }}"
-                    class="flex items-center gap-3 px-4 py-3.5
-                    rounded-2xl transition-all
-                    {{ Route::is('user.setting')
-                        ? 'bg-orange-50 text-[#FF9018] font-bold'
-                        : 'text-[#142033] hover:bg-slate-50' }}">
 
-                    <svg class="size-6 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" d="M10 19H5a1 1 0 0 1-1-1v-1a3 3 0 0 1 3-3h2m10 1a3 3 0 0 1-3 3m3-3a3 3 0 0 0-3-3m3 3h1m-4 3a3 3 0 0 1-3-3m3 3v1m-3-4a3 3 0 0 1 3-3m-3 3h-1m4-3v-1m-2.121 1.879-.707-.707m5.656 5.656-.707-.707m-4.242 0-.707.707m5.656-5.656-.707.707M12 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                    </svg>
-
-
-                    <span class="text-sm">تنظیمات حساب</span>
-
-                    @if(Route::is('user.setting'))
-                    <span class="mr-auto size-2 rounded-full bg-[#FF9018]"></span>
-                    @endif
-                </a>
                 @endif
 
-
                 <a href="{{ route('aboutUs.clientList') }}"
-                    class="flex items-center gap-3 px-4 py-3.5
+                   class="flex items-center gap-3 px-4 py-3.5
                     rounded-2xl transition-all
                     {{ Route::is('aboutUs.clientList')
                         ? 'bg-orange-50 text-[#FF9018] font-bold'
                         : 'text-[#142033] hover:bg-slate-50' }}">
 
                     <svg viewBox="0 0 24 24" class="size-5 shrink-0"
-                        fill="none" stroke="currentColor" stroke-width="1.8">
+                         fill="none" stroke="currentColor" stroke-width="1.8">
                         <circle cx="12" cy="12" r="9" />
                         <path d="M12 11v5m0-8h.01" />
                     </svg>
 
                     <span class="text-sm">درباره ما</span>
+
+                    @if(Route::is('aboutUs.clientList'))
+                        <span class="mr-auto size-2 rounded-full bg-[#FF9018]"></span>
+                    @endif
                 </a>
 
-
                 <a href="{{ route('contactUs.create') }}"
-                    class="flex items-center gap-3 px-4 py-3.5
+                   class="flex items-center gap-3 px-4 py-3.5
                     rounded-2xl transition-all
                     {{ Route::is('contactUs.create')
                         ? 'bg-orange-50 text-[#FF9018] font-bold'
                         : 'text-[#142033] hover:bg-slate-50' }}">
 
                     <svg viewBox="0 0 24 24" class="size-5 shrink-0"
-                        fill="none" stroke="currentColor" stroke-width="1.8">
+                         fill="none" stroke="currentColor" stroke-width="1.8">
                         <rect x="3" y="5" width="18" height="14" rx="3" />
                         <path d="m3 7 9 6 9-6" />
                     </svg>
 
                     <span class="text-sm">ارتباط با ما</span>
-                </a>
-                <a href="{{ route('user.myUsers') }}"
-                    class="flex items-center gap-3 px-4 py-3.5
-                    rounded-2xl transition-all
-                    {{ Route::is('user.myUsers')
-                        ? 'bg-orange-50 text-[#FF9018] font-bold'
-                        : 'text-[#142033] hover:bg-slate-50' }}">
-                    <svg class="w-[30px] h-[30px] shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-width="1.4" d="M7 17v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3Zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
-                    </svg>
-                    <span class="text-sm"> مشتریان من</span>
-                </a>
-                 <a href="{{ route('dashboard') }}"
-                    class="flex items-center gap-3 px-4 py-3.5
-                   rounded-xl transition-all
-                   {{ Route::is('dashboard')
-                       ? 'bg-[#142033] text-white shadow-lg shadow-slate-900/10'
-                       : 'text-slate-600 hover:bg-white hover:text-[#142033]' }}">
 
-                    <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
-                        stroke-width="1.8">
-                        <rect x="3" y="3" width="8" height="8" rx="2" />
-                        <rect x="13" y="3" width="8" height="5" rx="2" />
-                        <rect x="13" y="10" width="8" height="11" rx="2" />
-                        <rect x="3" y="13" width="8" height="8" rx="2" />
-                    </svg>
-                    <span class="text-sm font-bold">
-                        داشبورد
-                    </span>
-                    @if (Route::is('dashboard'))
+                    @if(Route::is('contactUs.create'))
                         <span class="mr-auto size-2 rounded-full bg-[#FF9018]"></span>
                     @endif
                 </a>
+
+
+                @if(Auth::check())
+
+                    <a href="{{ route('user.myUsers') }}"
+                       class="flex items-center gap-3 px-4 py-3.5
+                        rounded-2xl transition-all
+                        {{ Route::is('user.myUsers')
+                        ? 'bg-orange-50 text-[#FF9018] font-bold'
+                        : 'text-[#142033] hover:bg-slate-50' }}">
+
+                        <svg class="w-[30px] h-[30px] shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-width="1.4" d="M7 17v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3Zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                        </svg>
+
+                        <span class="text-sm">مشتریان من</span>
+
+                        @if(Route::is('user.myUsers'))
+                            <span class="mr-auto size-2 rounded-full bg-[#FF9018]"></span>
+                        @endif
+                    </a>
+
+                    <a href="{{ route('dashboard') }}"
+                       class="flex items-center gap-3 px-4 py-3.5
+                        rounded-2xl transition-all
+                        {{ Route::is('dashboard')
+                        ? 'bg-orange-50 text-[#FF9018] font-bold'
+                        : 'text-[#142033] hover:bg-slate-50' }}">
+
+                        <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor"
+                             stroke-width="1.8">
+                            <rect x="3" y="3" width="8" height="8" rx="2" />
+                            <rect x="13" y="3" width="8" height="5" rx="2" />
+                            <rect x="13" y="10" width="8" height="11" rx="2" />
+                            <rect x="3" y="13" width="8" height="8" rx="2" />
+                        </svg>
+
+                        <span class="text-sm">داشبورد</span>
+
+                        @if(Route::is('dashboard'))
+                            <span class="mr-auto size-2 rounded-full bg-[#FF9018]"></span>
+                        @endif
+                    </a>
+
                 @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('business-leads.*')) open @endif>
                         <summary
@@ -671,10 +656,8 @@ $ids = $isLoggedIn
                     </details>
                 @endcan
 
-
                 {{-- Pages --}}
                 <details class="group rounded-xl overflow-hidden" @if (Route::is('pages.*') || Route::is('socialMedia.create') || Route::is('socialMedia.list')) open @endif>
-
                     <summary
                         class="list-none cursor-pointer
                         flex items-center justify-between
@@ -703,7 +686,6 @@ $ids = $isLoggedIn
                         </svg>
 
                     </summary>
-
                     <div
                         class="mr-6 ml-2 mt-1 pr-4
                                 border-r-2 border-slate-200
@@ -744,10 +726,7 @@ $ids = $isLoggedIn
                         @endcan
 
                     </div>
-
                 </details>
-
-
                 {{-- Users --}}
                 @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('user.list') ||
@@ -820,8 +799,6 @@ $ids = $isLoggedIn
 
                     </details>
                 @endcan
-
-
                 {{-- Contact Us --}}
                 @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('contactUs.*')) open @endif>
@@ -868,8 +845,6 @@ $ids = $isLoggedIn
 
                     </details>
                 @endcan
-
-
                 {{-- About Us --}}
                 @can('access', ['admin'])
                     <details class="group rounded-xl overflow-hidden" @if (Route::is('aboutUs.*')) open @endif>
@@ -924,10 +899,8 @@ $ids = $isLoggedIn
 
                     </details>
                 @endcan
-
                 {{-- QR Codes --}}
                 <details class="group rounded-xl overflow-hidden" @if (Route::is('generalQrCodes.*')) open @endif>
-
                     <summary
                         class="list-none cursor-pointer
                         flex items-center justify-between
@@ -956,7 +929,6 @@ $ids = $isLoggedIn
                         </svg>
 
                     </summary>
-
                     <div
                         class="mr-6 ml-2 mt-1 pr-4
                                 border-r-2 border-slate-200
@@ -977,9 +949,8 @@ $ids = $isLoggedIn
                         </a>
 
                     </div>
-
                 </details>
-
+                @endif
             </nav>
 
 
