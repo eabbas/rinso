@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class FAQ extends Model
 {
-    protected $fillable = ['question','answer','page_id','block_id'];
+    protected $fillable = ['question','answer','page_id','block_id', 'sort_order'];
 
 
 

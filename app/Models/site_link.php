@@ -12,6 +12,7 @@ class site_link extends Model
         'title' ,
         // 'icon_path',
         'page_id',
+        'sort_order',
     ];
 
     public function page(){

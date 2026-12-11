@@ -5,6 +5,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PageCategoryController;
 use App\Http\Controllers\PagesController;
+
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\MahdiTestController;
@@ -65,3 +66,8 @@ Route::post('/checkAuth', [UserController::class, 'checkAuth']);
 Route::post('/editInfo', [UserController::class, 'editInfo']);
 Route::post('/user/search', [UserController::class, 'search']);
 
+Route::post('/pages/update-order', [PagesController::class, 'updateOrder']);
+// Route::middleware(['web', 'auth'])->post(
+//     '/pages/update-order',
+//     [PagesController::class, 'updateOrder']
+// );
