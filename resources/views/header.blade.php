@@ -34,35 +34,41 @@ $ids = $isLoggedIn
 
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
 
-        <div class="min-h-[78px] flex items-center justify-between gap-4">
+        <div class="w-full min-h-[78px] flex items-center justify-between md:gap-4">
 
             {{-- سمت راست: لوگو و منو --}}
-            <div class="flex items-center gap-3 lg:gap-9 shrink-0">
+            <div class="max-md:w-2/3 flex items-center gap-3 lg:gap-9 shrink-0 ">
 
                 {{-- همبرگر موبایل --}}
-                <button type="button" onclick="hamburgerMenu('open')" id="menuBlockliet" aria-label="باز کردن منو"
-                    class="lg:hidden size-10 rounded-xl flex flex-col
-                           items-center justify-center gap-[5px]
-                           border border-slate-200 bg-white
-                           hover:border-[#FF9018] hover:bg-orange-50
-                           transition-all duration-200">
-                    <span
-                        class="w-[19px] h-[2px] rounded-full bg-[#142033]
-                                 transition-all duration-300"></span>
-                    <span
-                        class="w-[19px] h-[2px] rounded-full bg-[#142033]
-                                 transition-all duration-300"></span>
-                    <span
-                        class="w-[19px] h-[2px] rounded-full bg-[#142033]
-                                 transition-all duration-300"></span>
-                </button>
+                <div class="max-md:w-1/2 lg:hidden">
 
-               {{-- <a href="{{ route('home') }}" class="flex lg:hidden items-center shrink-0">
+                    <button type="button" onclick="hamburgerMenu('open')" id="menuBlockliet" aria-label="باز کردن منو"
+                        class="size-10 rounded-xl flex flex-col
+                               items-center justify-center gap-[5px]
+                               border border-slate-200 bg-white
+                               hover:border-[#FF9018] hover:bg-orange-50
+                               transition-all duration-200">
+                        <span
+                            class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                     transition-all duration-300"></span>
+                        <span
+                            class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                     transition-all duration-300"></span>
+                        <span
+                            class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                     transition-all duration-300"></span>
+                    </button>
+                </div>
+
+               <!-- {{-- <a href="{{ route('home') }}" class="flex lg:hidden items-center shrink-0">
                     <img src="{{ asset('logo/rinso.png') }}" alt="رینسو"
                         class="w-[105px] sm:w-[120px] max-h-[55px] object-contain">
-                </a> --}}
+                </a> --}} -->
 
-                
+                <a href="{{ route('home') }}" class="flex items-center shrink-0 max-md:w-1/2 max-md:justify-center">
+                    <img src="{{ asset('logo/rinso.png') }}" alt="رینسو"
+                        class="w-[105px] sm:w-[120px] max-h-[55px] object-contain">
+                </a>
 
                 {{-- منوی دسکتاپ --}}
                 <nav class="hidden lg:flex items-center gap-7">
@@ -96,10 +102,7 @@ $ids = $isLoggedIn
 
             </div>
 
-                <a href="{{ route('home') }}" class="flex lg:hidden items-center shrink-0 pr-10">
-                    <img src="{{ asset('logo/rinso.png') }}" alt="رینسو"
-                        class="w-[105px] sm:w-[120px] max-h-[55px] object-contain">
-                </a>
+                
             {{-- وسط: جستجوی دسکتاپ --}}
             <form action="{{ route('search.search') }}" method="GET" dir="rtl"
                 class="hidden md:flex flex-1 max-w-[420px] mx-4">
@@ -137,7 +140,7 @@ $ids = $isLoggedIn
 
 
             {{-- سمت چپ: حساب کاربری و جستجوی موبایل --}}
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 max-md:w-1/3 max-md:justify-end">
 
                 {{-- جستجوی موبایل --}}
                 <button type="button" onclick="searchPopup('open')" aria-label="جستجو"
