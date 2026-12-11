@@ -10,7 +10,8 @@ class social_address extends Model
         'socialMedia_id',
         'user_id' , 
         'username' ,
-        'page_id'
+        'page_id',
+        'sort_order',
     ];
      public function socialMedia()
     {

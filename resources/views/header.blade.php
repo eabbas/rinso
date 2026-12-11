@@ -263,8 +263,7 @@ $ids = $isLoggedIn
                     </div>
                 @else
                     {{-- ورود و ثبت نام --}}
-                     <a href="{{ route('login') }}">
-
+                     <a href="{{ route('login') }}" class="size-10 bg-slate-50 focus:bg-slate-300 rounded-lg flex justify-center items-center gap-2 transition-colors">
                     <!-- <svg viewBox="0 0 24 24" class="size-5"
                         fill="none" stroke="currentColor" stroke-width="1.8">
                         <circle cx="12" cy="8" r="4" />
@@ -274,10 +273,9 @@ $ids = $isLoggedIn
                     <!-- <span class="text-sm font-bold">
                         ورود | ثبت نام
                     </span> -->
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="lg:size-7 sm:size-6 size-5 fill-[#142033] hover:fill-[#FF9018] acctive:fill-[#FF9018] transition-all duration-300">
-                        <path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z" />
-                    </svg>
-
+                        <svg class="lg:size-8 size-7 text-[#94A3B8]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                        </svg>
                 </a>
 
                 @endif

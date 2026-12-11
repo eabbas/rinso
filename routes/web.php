@@ -66,29 +66,137 @@ use App\Models\qr_code;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-Route::get('x', function(){
-    Schema::table('business_leads', function(Blueprint $table){
-        $table->string('birth_date')->nullable()->change();
-    });
-});
+use App\Models\social_address;
+use App\Models\site_link;
+use App\Models\page_blocks;
+use App\Models\FAQ;
+use App\Models\page_contactus;
 
-Route::get('/delete-column', function(){
-    Schema::table('qr_codes', function(Blueprint $table){
-        $table->dropColumn('career_id');
-    });
-});
+Route::get('/x', function () {
 
-Route::get('/set', function(){
-    Schema::table('pages', function(Blueprint $table){
-        $table->dropColumn('user_name');
-    });
-});
+    // جدول‌های مورد نیاز
+    $models = [
+        new social_address(),
+        new site_link(),
+        new page_blocks(),
+        new FAQ(),
+        new page_contactus(),
+    ];
 
-Route::get('/x', function(){
-    Schema::table('pages', function(Blueprint $table){
-        $table->integer('category_id')->default(1)->change();
-        $table->tinyInteger('is_private')->default(0)->change();
-    });
+
+    // اضافه کردن ستون sort_order
+    foreach ($models as $model) {
+
+        $tableName = $model->getTable();
+
+        if (!Schema::hasColumn($tableName, 'sort_order')) {
+
+            Schema::table($tableName, function (Blueprint $table) {
+                $table->unsignedInteger('sort_order')->default(0);
+            });
+
+        }
+
+    }
+
+
+    // شبکه‌های اجتماعی
+    $tableName = (new social_address())->getTable();
+
+    $groups = DB::table($tableName)
+        ->orderBy('page_id')
+        ->orderBy('id')
+        ->get()
+        ->groupBy('page_id');
+
+    foreach ($groups as $items) {
+
+        foreach ($items->values() as $index => $item) {
+
+            DB::table($tableName)
+                ->where('id', $item->id)
+                ->update(['sort_order' => $index]);
+
+        }
+
+    }
+
+
+    // لینک‌های سایت
+    $tableName = (new site_link())->getTable();
+
+    $groups = DB::table($tableName)
+        ->orderBy('page_id')
+        ->orderBy('id')
+        ->get()
+        ->groupBy('page_id');
+
+    foreach ($groups as $items) {
+
+        foreach ($items->values() as $index => $item) {
+
+            DB::table($tableName)
+                ->where('id', $item->id)
+                ->update(['sort_order' => $index]);
+
+        }
+
+    }
+
+
+    // سکشن‌های FAQ و اطلاعات تماس
+    $tableName = (new page_blocks())->getTable();
+
+    $groups = DB::table($tableName)
+        ->whereIn('type', ['FAQS', 'pageContactus'])
+        ->orderBy('page_id')
+        ->orderBy('id')
+        ->get()
+        ->groupBy(function ($item) {
+            return $item->page_id . '_' . $item->type;
+        });
+
+    foreach ($groups as $items) {
+
+        foreach ($items->values() as $index => $item) {
+
+            DB::table($tableName)
+                ->where('id', $item->id)
+                ->update(['sort_order' => $index]);
+
+        }
+
+    }
+
+
+    // سؤالات FAQ و اطلاعات تماس داخل هر سکشن
+    foreach ([new FAQ(), new page_contactus()] as $model) {
+
+        $tableName = $model->getTable();
+
+        $groups = DB::table($tableName)
+            ->orderBy('block_id')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('block_id');
+
+        foreach ($groups as $items) {
+
+            foreach ($items->values() as $index => $item) {
+
+                DB::table($tableName)
+                    ->where('id', $item->id)
+                    ->update(['sort_order' => $index]);
+
+            }
+
+        }
+
+    }
+
+
+    return 'تمام فیلدهای sort_order اضافه و مقداردهی شدند.';
+
 });
 
 Route::get('/form/{team?}', [BusinessLeadController::class, 'create'])->name('business-leads.create');

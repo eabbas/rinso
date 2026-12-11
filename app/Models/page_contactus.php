@@ -11,7 +11,8 @@ class page_contactus extends Model
             'key',
             'value',
             'page_id',
-            'block_id'
+            'block_id',
+            'sort_order',
         ];
     public function page()
     {

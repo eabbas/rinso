@@ -36,7 +36,6 @@ class ClientController extends Controller
                 if($itemQuantity){
                     $item->outNumber = true;
                 }
-//                Log::info($item);
             }
         }
         $cartCount = 0;
@@ -83,16 +82,36 @@ class ClientController extends Controller
         return to_route('client.loadPage', [$pages->user_name]);
     }
 
-    public function loadPage($slug){
-        $pagePath = social_qr_codes::where('slug', $slug)->first();
+    // public function loadPage($slug){
+    //     $pagePath = social_qr_codes::where('slug', $slug)->first();
+    //     $page = $pagePath->page;
+    //     $roleIds = [];
+    //     if(Auth::check()){
+    //         $roleIds = Auth::user()->role->pluck('id')->toArray();
+    //     }
+    //     $isAdmin = false;
+    //     in_array(1, $roleIds) ? $isAdmin = true : $isAdmin = false;
+    //     return view('client.link.single', ['page' => $page, 'isAdmin'=>$isAdmin]);
+    // }
+
+    public function loadPage($slug)
+    {
+        $pagePath = social_qr_codes::where('slug', $slug)->firstOrFail();
+
         $page = $pagePath->page;
+
         $roleIds = [];
-        if(Auth::check()){
+
+        if (Auth::check()) {
             $roleIds = Auth::user()->role->pluck('id')->toArray();
         }
-        $isAdmin = false;
-        in_array(1, $roleIds) ? $isAdmin = true : $isAdmin = false;
-        return view('client.link.single', ['page' => $page, 'isAdmin'=>$isAdmin]);
+
+        $isAdmin = in_array(1, $roleIds);
+
+        return view('client.link.single', [
+            'page' => $page,
+            'isAdmin' => $isAdmin
+        ]);
     }
 
     public function show_career(career $career)

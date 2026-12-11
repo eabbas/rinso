@@ -4,6 +4,59 @@
     رینسو | {{ $page->title }}
 @endsection
 @section('content')
+<style>
+    .sortable-ghost {
+    opacity: 0.35;
+    background: #eef2ff;
+    border: 1px dashed #6366f1;
+    border-radius: 14px;
+    }
+
+    .sortable-chosen {
+        cursor: grabbing;
+    }
+
+    .sortable-drag {
+        opacity: 1;
+        transform: rotate(1deg);
+    }
+
+    .drag-handle {
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    /* Drag handles */
+    .section-drag-handle,
+    .question-drag-handle {
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: grab;
+        flex-shrink: 0;
+    }
+
+    .section-drag-handle:active,
+    .question-drag-handle:active {
+        cursor: grabbing;
+    }
+
+    /* SortableJS placeholder */
+    .sortable-ghost {
+        opacity: .35;
+        background: #eef2ff;
+        border: 1px dashed #6366f1;
+        border-radius: 12px;
+    }
+
+    /* The element currently being dragged */
+    .sortable-chosen {
+        cursor: grabbing;
+    }
+
+</style>
+<script src="{{ asset('assets/js/sortable.js') }}"></script>
     <div class="w-11/12 max-w-[1120px] mx-auto relative text-[#172238]">
         <div class="rinso-shell w-full mt-4 sm:mt-5 p-3 sm:p-5 bg-[#f4f6fa] flex flex-col gap-5 pb-40 rounded-[22px] border border-[#e8ebf1] shadow-[0_14px_40px_#101d3810]">
             <div class="w-full flex flex-row justify-end items-center gap-3 pb-5">
@@ -168,123 +221,181 @@
                 </div>
             </div>
             <div class="w-full mt-5 lg:mt-10 flex flex-col gap-3">
-                <div class="w-full flex flex-col gap-3" id="socialLinks">
+                <div class="w-full flex flex-col gap-3" id="socialLinks" data-page-id="{{ $page->id }}">
                     @if (count($page->socialAddresses))
                         @foreach ($page->socialAddresses as $item)
-                            <div class="lg:py-2">
-                                <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center">
-                                    ورود به {{ $item->socialMedia->title }}
-                                </h3>
+                            <div class="social-item group relative lg:py-3 py-2"
+                                data-id="{{ $item->id }}">
 
-                                <div class="relative mt-3 flex flex-row items-center gap-2">
+                                <div class="flex items-center gap-3">
 
-                                    {{-- بلاک شبکه اجتماعی --}}
-                                    <div class="flex-1 min-w-0 flex flex-row justify-center items-center gap-3 py-3 border border-gray-400 bg-[{{ $item->socialMedia->color }}] rounded-full cursor-pointer editSocial relative transition-all duration-300"
-                                         data-social-id="{{ $item->id }}"
-                                         onclick='editSocial("{{ $item->id }}", "{{ $item->socialMedia->id }}")'>
+                                    {{-- Drag Handle --}}
+                                    <div class="drag-handle shrink-0 size-9 flex items-center justify-center
+                                                rounded-xl border border-gray-200 bg-white text-gray-400
+                                                cursor-grab active:cursor-grabbing
+                                                hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600
+                                                transition-all duration-200">
 
-                                        <img src="{{ asset('storage/' . $item->socialMedia->icon_path) }}"
-                                             class="size-5 rounded-md" alt="">
-
-                                        <span class="font-bold text-gray-800">
-                                        {{ $item->socialMedia->title }}
-                                    </span>
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            class="size-5"
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor">
+                                            <circle cx="9" cy="5" r="1.5"/>
+                                            <circle cx="15" cy="5" r="1.5"/>
+                                            <circle cx="9" cy="12" r="1.5"/>
+                                            <circle cx="15" cy="12" r="1.5"/>
+                                            <circle cx="9" cy="19" r="1.5"/>
+                                            <circle cx="15" cy="19" r="1.5"/>
+                                        </svg>
                                     </div>
 
-                                    {{-- دکمه‌های ویرایش و حذف --}}
-                                    <div class="shrink-0 flex flex-row items-center gap-2">
+                                    {{-- Social Item --}}
+                                    <div class="flex-1 min-w-0">
 
-                                        {{-- ویرایش --}}
+                                        <h3 class="hidden lg:block text-sm font-bold text-gray-700 mb-2">
+                                            ورود به {{ $item->socialMedia->title }}
+                                        </h3>
+
+                                        <div class="flex items-center justify-center gap-3
+                                                    min-h-[48px] px-4 rounded-2xl
+                                                    border border-gray-200
+                                                    bg-[{{ $item->socialMedia->color }}]
+                                                    cursor-pointer
+                                                    hover:shadow-sm transition-all duration-200"
+                                            data-social-id="{{ $item->id }}"
+                                            onclick='editSocial("{{ $item->id }}", "{{ $item->socialMedia->id }}")'>
+
+                                            <img src="{{ asset('storage/' . $item->socialMedia->icon_path) }}"
+                                                class="size-5 rounded-md object-contain"
+                                                alt="">
+
+                                            <span class="font-bold text-sm text-gray-800">
+                                                {{ $item->socialMedia->title }}
+                                            </span>
+                                        </div>
+
+                                    </div>
+
+                                    {{-- Actions --}}
+                                    <div class="shrink-0 flex items-center gap-1.5">
+
                                         <a onclick='editSocial("{{ $item->id }}", "{{ $item->socialMedia->id }}")'
                                         title="ویرایش"
-                                        class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100
-                                                cursor-pointer flex justify-center items-center
-                                                hover:bg-blue-600 hover:border-blue-600
-                                                transition-all duration-300 group">
+                                        class="size-9 rounded-xl bg-blue-50 text-blue-600
+                                                flex items-center justify-center cursor-pointer
+                                                hover:bg-blue-600 hover:text-white transition-all">
 
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+                                                class="size-[17px] fill-current"
                                                 viewBox="0 0 512 512">
-                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.5-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4z"/>
                                             </svg>
                                         </a>
 
-                                        {{-- حذف --}}
                                         <a onclick='deleteMediaList(this, "{{ $item->id }}")'
                                         title="حذف"
-                                        class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100
-                                                cursor-pointer flex justify-center items-center
-                                                hover:bg-red-500 hover:border-red-500
-                                                transition-all duration-300 group">
+                                        class="size-9 rounded-xl bg-red-50 text-red-500
+                                                flex items-center justify-center cursor-pointer
+                                                hover:bg-red-500 hover:text-white transition-all">
 
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                                class="size-[17px] fill-current"
                                                 viewBox="0 0 448 512">
-                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80z"/>
                                             </svg>
                                         </a>
 
                                     </div>
+
                                 </div>
                             </div>
                         @endforeach
                     @endif
                 </div>
-                <div class="w-full flex flex-col gap-3" id="siteLinks">
+                <div class="w-full flex flex-col gap-3" id="siteLinks" data-page-id="{{ $page->id }}">
                     @if (count($page->siteLinks))
                         @foreach ($page->siteLinks as $siteLink)
-                            <div class="lg:py-2">
-                                <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center viewLinkTitle"
-                                    data-view-link-id="{{ $siteLink->id }}">
-                                    ورود به {{ $siteLink->title }}
-                                </h3>
+                            <div class="site-item group relative lg:py-3 py-2"
+                                data-id="{{ $siteLink->id }}">
 
-                                <div class="mt-3 relative flex flex-row items-center gap-2">
+                                <div class="flex items-center gap-3">
 
-                                    {{-- بلاک لینک --}}
-                                    <div class="flex-1 min-w-0 flex flex-row justify-center items-center gap-3 py-3 border border-gray-400 bg-gray-200 rounded-full cursor-pointer editLink relative transition-all duration-300"
-                                         onclick='editLink("{{ $siteLink->id }}")'
-                                         data-site-id="{{ $siteLink->id }}">
+                                    {{-- Drag Handle --}}
+                                    <div class="drag-handle shrink-0 size-9 flex items-center justify-center
+                                                rounded-xl border border-gray-200 bg-white text-gray-400
+                                                cursor-grab active:cursor-grabbing
+                                                hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600
+                                                transition-all duration-200">
 
-                                        <img src="{{ asset('assets/img/link-simple.svg') }}"
-                                             class="size-5 rounded-md shrink-0" alt="">
-
-                                        <span class="font-bold text-gray-800 viewLinkTitle truncate"
-                                              data-view-link-id="{{ $siteLink->id }}">
-                                            {{ $siteLink->title }}
-                                        </span>
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            class="size-5"
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor">
+                                            <circle cx="9" cy="5" r="1.5"/>
+                                            <circle cx="15" cy="5" r="1.5"/>
+                                            <circle cx="9" cy="12" r="1.5"/>
+                                            <circle cx="15" cy="12" r="1.5"/>
+                                            <circle cx="9" cy="19" r="1.5"/>
+                                            <circle cx="15" cy="19" r="1.5"/>
+                                        </svg>
                                     </div>
 
-                                
-                                    <div class="shrink-0 flex flex-row items-center gap-2">
+                                    {{-- Link Content --}}
+                                    <div class="flex-1 min-w-0">
 
-                                        {{-- ویرایش --}}
+                                        <h3 class="hidden lg:block text-sm font-bold text-gray-700 mb-2 viewLinkTitle"
+                                            data-view-link-id="{{ $siteLink->id }}">
+                                            ورود به {{ $siteLink->title }}
+                                        </h3>
+
+                                        <div class="min-h-[48px] flex items-center justify-center gap-3
+                                                    px-4 border border-gray-200 bg-gray-100
+                                                    rounded-2xl cursor-pointer
+                                                    hover:bg-gray-200 hover:shadow-sm
+                                                    transition-all duration-200"
+                                            onclick='editLink("{{ $siteLink->id }}")'
+                                            data-site-id="{{ $siteLink->id }}">
+
+                                            <img src="{{ asset('assets/img/link-simple.svg') }}"
+                                                class="size-5 shrink-0"
+                                                alt="">
+
+                                            <span class="font-bold text-sm text-gray-800 truncate viewLinkTitle"
+                                                data-view-link-id="{{ $siteLink->id }}">
+                                                {{ $siteLink->title }}
+                                            </span>
+
+                                        </div>
+                                    </div>
+
+                                    {{-- Actions --}}
+                                    <div class="shrink-0 flex items-center gap-1.5">
+
+                                        {{-- Edit --}}
                                         <a onclick='editLink("{{ $siteLink->id }}")'
                                         title="ویرایش"
-                                        class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100
-                                                cursor-pointer flex justify-center items-center
-                                                hover:bg-blue-600 hover:border-blue-600
-                                                transition-all duration-300 group">
+                                        class="size-9 rounded-xl bg-blue-50 text-blue-600
+                                                flex items-center justify-center cursor-pointer
+                                                hover:bg-blue-600 hover:text-white transition-all">
 
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+                                                class="size-[17px] fill-current"
                                                 viewBox="0 0 512 512">
-                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4z"/>
                                             </svg>
                                         </a>
 
-                                        {{-- حذف --}}
+                                        {{-- Delete --}}
                                         <a onclick='deleteLinkList(this, "{{ $siteLink->id }}")'
                                         title="حذف"
-                                        class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100
-                                                cursor-pointer flex justify-center items-center
-                                                hover:bg-red-500 hover:border-red-500
-                                                transition-all duration-300 group">
+                                        class="size-9 rounded-xl bg-red-50 text-red-500
+                                                flex items-center justify-center cursor-pointer
+                                                hover:bg-red-500 hover:text-white transition-all">
 
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                                class="size-[17px] fill-current"
                                                 viewBox="0 0 448 512">
-                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80z"/>
                                             </svg>
                                         </a>
 
@@ -296,93 +407,93 @@
                 </div>
                 {{-- Faq start --}}
                 <div class="w-full flex flex-col gap-3" id="faq">
-                    @if (count($page->page_blocks) > 0)
+                    <div id="faqBlocks" data-page-id="{{ $page->id }}">
                         @foreach($page->page_blocks as $page_block)
                             @if($page_block->type == "FAQS")
-
-                                <div class="lg:py-2">
+                                <div class="faq-section lg:py-2" data-id="{{ $page_block->id }}">
                                     <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
                                         onclick='editTitle("{{ $page_block->id }}")'
                                         data-block-id="{{ $page_block->id }}">
                                         {{ $page_block->title }}
                                     </h3>
                                     <div class="flex flex-row-reverse items-center gap-2">
+                                        <div class="section-drag-handle size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                                title="جابجایی بخش">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512">
+                                                <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
+                                            </svg>
+                                        </div>
                                         <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
-                                             onclick='addQuestionToBlock("{{ $page_block->id }}", this)'>
+                                                onclick='addQuestionToBlock("{{ $page_block->id }}", this)'>
                                             <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
-                                                 viewBox="0 0 448 512">
+                                                    viewBox="0 0 448 512">
                                                 <path
-                                                      d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+                                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
                                             </svg>
                                         </div>
-                                        {{-- <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                                             onclick='editTitle("{{ $page_block->id }}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
-                                                 viewBox="0 0 512 512">
-                                                <path
-                                                      d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                            </svg>
-                                        </div>
-                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                                             onclick='deleteTitle("{{ $page_block->id }}", this)'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
-                                                 viewBox="0 0 448 512">
-                                                <path
-                                                      d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                            </svg>
-                                        </div> --}}
+                                        
                                         <div class="shrink-0 flex flex-row items-center gap-2">
 
-                                        {{-- ویرایش --}}
-                                        <a onclick='editTitle("{{ $page_block->id }}")'
-                                        title="ویرایش"
-                                        class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100
-                                                cursor-pointer flex justify-center items-center
-                                                hover:bg-blue-600 hover:border-blue-600
-                                                transition-all duration-300 group">
+                                        
+                                            <a onclick='editTitle("{{ $page_block->id }}")'
+                                            title="ویرایش"
+                                            class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100
+                                                    cursor-pointer flex justify-center items-center
+                                                    hover:bg-blue-600 hover:border-blue-600
+                                                    transition-all duration-300 group">
 
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
-                                                viewBox="0 0 512 512">
-                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                            </svg>
-                                        </a>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+                                                    viewBox="0 0 512 512">
+                                                    <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                                </svg>
+                                            </a>
 
-                                        {{-- حذف --}}
-                                        <a onclick='deleteTitle("{{ $page_block->id }}", this)'
-                                        title="حذف"
-                                        class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100
-                                                cursor-pointer flex justify-center items-center
-                                                hover:bg-red-500 hover:border-red-500
-                                                transition-all duration-300 group">
+                                        
+                                            <a onclick='deleteTitle("{{ $page_block->id }}", this)'
+                                            title="حذف"
+                                            class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100
+                                                    cursor-pointer flex justify-center items-center
+                                                    hover:bg-red-500 hover:border-red-500
+                                                    transition-all duration-300 group">
 
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
-                                                viewBox="0 0 448 512">
-                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                            </svg>
-                                        </a>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                                    viewBox="0 0 448 512">
+                                                    <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                </svg>
+                                            </a>
 
+                                        </div>
                                     </div>
-                                    </div>
-
+                                </div>
+                                    <div class="faq-items"
+                                            data-page-id="{{ $page->id }}"
+                                            data-block-id="{{ $page_block->id }}">
                                     @foreach ($page_block->FAQs as $FAQ)
-                                        <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
+                                        <div class="faq-item mt-3 relative flex flex-col lg:flex-row gap-3"
+                                                data-id="{{ $FAQ->id }}">
+                                            <div class="question-drag-handle shrink-0 size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                                    title="جابجایی سؤال">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512">
+                                                    <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
+                                                </svg>
+                                            </div>
                                             <div class="w-full lg:w-8/9 faqBox">
                                                 <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
                                                     <div class="flex flex-row items-center gap-2">
                                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"
-                                                             class="size-5 rounded-md">
+                                                                class="size-5 rounded-md">
                                                             <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
                                                         </svg>
                                                         <span class="font-bold text-gray-800 viewFAQ"
-                                                              data-view-FAQ-id="{{ $FAQ->id }}">{{ $FAQ->question }}</span>
+                                                                data-view-FAQ-id="{{ $FAQ->id }}">{{ $FAQ->question }}</span>
                                                     </div>
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="size-4 transition-all duration-200 cursor-pointer"
-                                                         viewBox="0 0 448 512">
+                                                            class="size-4 transition-all duration-200 cursor-pointer"
+                                                            viewBox="0 0 448 512">
                                                         <path fill="black"
-                                                              d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
+                                                                d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
                                                     </svg>
                                                 </div>
                                                 <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
@@ -394,19 +505,19 @@
 
                                             <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
                                                 {{-- <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                                                     onclick='editFaq("{{ $FAQ->id }}")'>
+                                                        onclick='editFaq("{{ $FAQ->id }}")'>
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
-                                                         viewBox="0 0 512 512">
+                                                            viewBox="0 0 512 512">
                                                         <path
-                                                              d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                                                d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                                     </svg>
                                                 </div>
                                                 <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                                                     onclick='deleteFAQ(this, "{{ $FAQ->id }}")'>
+                                                        onclick='deleteFAQ(this, "{{ $FAQ->id }}")'>
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
-                                                         viewBox="0 0 448 512">
+                                                            viewBox="0 0 448 512">
                                                         <path
-                                                              d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                                d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                                     </svg>
                                                 </div> --}}
                                                 <div class="shrink-0 flex flex-row items-center gap-2">
@@ -445,100 +556,112 @@
                                             </div>
                                         </div>
                                     @endforeach
+                                    </div>
                                 </div>
                             @endif
                         @endforeach
-                    @endif
+                        </div>
                 </div>
                 {{-- Faq end --}}
                 {{-- contactus start --}}
                 <div class="w-full flex flex-col gap-3" id="pc">
-                    @if (count($page->page_blocks) > 0)
-                        @foreach($page->page_blocks as $page_block)
-                            @if($page_block->type == "pageContactus")
-                                <div class="lg:py-2">
-                                    <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
-                                        onclick='editTitle("{{ $page_block->id }}")'
-                                        data-block-id="{{ $page_block->id }}">
-                                        {{ $page_block->title }}
-                                    </h3>
-                                    <div class="flex flex-row-reverse items-center gap-2">
-                                        <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
-                                             onclick='addContactusToBlock("{{ $page_block->id }}", this)'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
-                                                 viewBox="0 0 448 512">
-                                                <path
-                                                      d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
-                                            </svg>
-                                        </div>
-                                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                                             onclick='editTitle("{{ $page_block->id }}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
-                                                 viewBox="0 0 512 512">
-                                                <path
-                                                      d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                            </svg>
-                                        </div>
-                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                                             onclick='deleteTitle("{{ $page_block->id }}", this)'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
-                                                 viewBox="0 0 448 512">
-                                                <path
-                                                      d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    @foreach ($page_block->page_contactuses as $PC)
-                                        <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
-                                            <div class="w-full lg:w-8/9 contactusBox">
-                                                <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
-                                                    <div class="flex flex-row items-center gap-2"
-                                                         onclick='editpageContactus("{{ $PC->id }}")'>
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"
-                                                             class="size-5 rounded-md">
-                                                            <path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0H21.3C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352H378.7C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z"/>
-                                                        </svg>
-                                                        <span class="font-bold text-gray-800 viewContactus"
-                                                              data-view-pc-id="{{ $PC->id }}">{{ $PC->key }}</span>
-                                                    </div>
-                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                         class="size-4 transition-all duration-200 cursor-pointer"
-                                                         viewBox="0 0 448 512">
-                                                        <path fill="black"
-                                                              d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
-                                                    </svg>
-                                                </div>
-                                                <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                                                    <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
-                                                        <p class="text-gray-700 font-bold">{{ $PC->value }}</p>
-                                                    </div>
-                                                </div>
+                    <div id="contactusBlocks" data-page-id="{{ $page->id }}">
+                            @foreach($page->page_blocks as $page_block)
+                                @if($page_block->type == "pageContactus")
+                                    <div class="contactus-section lg:py-2" data-id="{{ $page_block->id }}">
+                                        <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
+                                            onclick='editTitle("{{ $page_block->id }}")'
+                                            data-block-id="{{ $page_block->id }}">
+                                            {{ $page_block->title }}
+                                        </h3>
+
+                                        <div class="flex flex-row-reverse items-center gap-2">
+                                            {{-- Drag handle: section --}}
+                                            <div class="section-drag-handle size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                                title="جابجایی بخش">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512">
+                                                    <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
+                                                </svg>
                                             </div>
 
-                                            <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                                <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                                                     onclick='editpageContactus("{{ $PC->id }}")'>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
-                                                         viewBox="0 0 512 512">
-                                                        <path
-                                                              d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                                    </svg>
-                                                </div>
-                                                <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                                                     onclick='deletePageContactus(this, "{{ $PC->id }}")'>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
-                                                         viewBox="0 0 448 512">
-                                                        <path
-                                                              d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                                    </svg>
-                                                </div>
+                                            <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
+                                                onclick='addContactusToBlock("{{ $page_block->id }}", this)'>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                                    <path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+                                                </svg>
+                                            </div>
+
+                                            <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                                                onclick='editTitle("{{ $page_block->id }}")'>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                                    <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                                </svg>
+                                            </div>
+
+                                            <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+                                                onclick='deleteTitle("{{ $page_block->id }}", this)'>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                                    <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                </svg>
                                             </div>
                                         </div>
-                                    @endforeach
-                                </div>
-                            @endif
-                        @endforeach
-                    @endif
+
+                                        <div class="contactus-items"
+                                            data-page-id="{{ $page->id }}"
+                                            data-block-id="{{ $page_block->id }}">
+                                            @foreach ($page_block->page_contactuses as $PC)
+                                                <div class="contactus-item mt-3 relative flex flex-col lg:flex-row gap-3"
+                                                    data-id="{{ $PC->id }}">
+
+                                                    {{-- Drag handle: contact item --}}
+                                                    <div class="question-drag-handle shrink-0 size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                                        title="جابجایی اطلاعات تماس">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512">
+                                                            <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
+                                                        </svg>
+                                                    </div>
+
+                                                    <div class="w-full lg:w-8/9 contactusBox">
+                                                        <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
+                                                            <div class="flex flex-row items-center gap-2"
+                                                                onclick='editpageContactus("{{ $PC->id }}")'>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" class="size-5 rounded-md">
+                                                                    <path d="M144 0a80 80 0 1 1 0 160A80 80 0 0 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 0 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0H21.3C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352H378.7C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z"/>
+                                                                </svg>
+                                                                <span class="font-bold text-gray-800 viewContactus" data-view-pc-id="{{ $PC->id }}">{{ $PC->key }}</span>
+                                                            </div>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 transition-all duration-200 cursor-pointer" viewBox="0 0 448 512">
+                                                                <path fill="black" d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
+                                                            </svg>
+                                                        </div>
+                                                        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                                            <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
+                                                                <p class="text-gray-700 font-bold">{{ $PC->value }}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
+                                                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                                                            onclick='editpageContactus("{{ $PC->id }}")'>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                                            </svg>
+                                                        </div>
+                                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+                                                            onclick='deletePageContactus(this, "{{ $PC->id }}")'>
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                                            </svg>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+                            @endforeach
+                        </div>
                 </div>
 
                 {{-- contactus end--}}
@@ -1949,9 +2072,232 @@
 
         let createDescription = document.querySelector('.createDescription')
 
+        let faqBlocks = document.getElementById('faqBlocks');
+        let contactusBlocks = document.getElementById('contactusBlocks');
+
         let globalElement = ""
         // let faqTitle = document.getElementById('faq_title_create')
 
+        // =====================================================
+        //  ترتیب‌دهی (SortableJS)
+        // =====================================================
+        const PAGE_ID = "{{ $page->id }}";
+
+        const SORT_BASE = {
+            animation: 250,
+            delay: 150,
+            delayOnTouchOnly: true,
+            touchStartThreshold: 5,
+            ghostClass: 'sortable-ghost',
+            chosenClass: 'sortable-chosen',
+            dragClass: 'sortable-drag'
+        };
+
+        // ذخیره ترتیب در دیتابیس
+        function saveOrder(container, type, selector, blockId = null) {
+            const items = [];
+
+            container.querySelectorAll(':scope > ' + selector).forEach(function (item) {
+                items.push(item.dataset.id);
+            });
+
+            const payload = {
+                page_id: container.dataset.pageId || PAGE_ID,
+                type: type,
+                items: items,
+                userId: "{{ Auth::id() }}"
+            };
+
+            if (blockId) payload.block_id = blockId;
+
+            $.ajax({
+                url: "{{ url('/api/pages/update-order') }}",
+                type: 'POST',
+                headers: {'X-CSRF-TOKEN': "{{ csrf_token() }}"},
+                data: payload,
+
+                success: function (response) {
+                    console.log('ترتیب با موفقیت ذخیره شد', response);
+                },
+
+                error: function (xhr) {
+                    console.log(xhr.responseText);
+                    alert('خطا در ذخیره ترتیب');
+                }
+            });
+        }
+
+        // ساخت Sortable فقط یک‌بار برای هر کانتینر (برای المان‌های لودشده و اپندشده)
+        function initSortable(container, options) {
+            if (!container || typeof Sortable === 'undefined') return;
+            if (container.dataset.sortableReady === '1') return;
+            container.dataset.sortableReady = '1';
+            new Sortable(container, Object.assign({}, SORT_BASE, options));
+        }
+
+        // سؤال‌های FAQ و آیتم‌های تماس درون هر سکشن
+        function initItemsSortable(container, handle, draggable, type) {
+            initSortable(container, {
+                handle: handle,
+                draggable: draggable,
+                onEnd: function () {
+                    saveOrder(container, type, draggable, container.dataset.blockId);
+                }
+            });
+        }
+
+        // ---------- هندل‌ها برای المان‌های اپندشده ----------
+        const LINES_ICON = '<svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/></svg>';
+        const DOTS_ICON = '<svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="19" r="1.5"/></svg>';
+
+        function createHandle(kind) {
+            const h = document.createElement('div');
+            if (kind === 'section') {
+                h.className = 'section-drag-handle size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center';
+                h.title = 'جابجایی بخش';
+                h.innerHTML = LINES_ICON;
+            } else if (kind === 'question') {
+                h.className = 'question-drag-handle shrink-0 size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center';
+                h.title = 'جابجایی';
+                h.innerHTML = LINES_ICON;
+            } else {
+                h.className = 'drag-handle shrink-0 size-9 flex items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-400 cursor-grab active:cursor-grabbing hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600 transition-all duration-200';
+                h.innerHTML = DOTS_ICON;
+            }
+            return h;
+        }
+
+        // آیتم جدید شبکه اجتماعی / لینک سایت → قابل درگ شود
+        // function makeSortableLink(el, itemClass, id) {
+        //     const inner = document.createElement('div');
+        //     inner.className = 'flex-1 min-w-0';
+        //     while (el.firstChild) inner.appendChild(el.firstChild);
+
+        //     const row = document.createElement('div');
+        //     row.className = 'flex items-center gap-3';
+        //     row.appendChild(createHandle('link'));
+        //     row.appendChild(inner);
+
+        //     el.className = itemClass + ' group relative lg:py-3 py-2';
+        //     el.dataset.id = id;
+        //     el.appendChild(row);
+        // }
+
+        function makeSortableLink(el, itemClass, id) {
+            // اگر هندل درگ از قبل وجود دارد، دوباره نساز
+            if (el.querySelector('.drag-handle')) {
+                el.className = itemClass + ' group relative lg:py-3 py-2';
+                el.dataset.id = id;
+                return;
+            }
+
+            const inner = document.createElement('div');
+            inner.className = 'flex-1 min-w-0';
+
+            while (el.firstChild) {
+                inner.appendChild(el.firstChild);
+            }
+
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-3';
+            row.appendChild(createHandle('link'));
+            row.appendChild(inner);
+
+            el.className = itemClass + ' group relative lg:py-3 py-2';
+            el.dataset.id = id;
+            el.appendChild(row);
+        }
+
+
+        // افزودن یک سؤال / آیتم تماس به سکشن موجود
+        function appendSortableRow(sectionEl, row, itemsClass, itemClass, id, type) {
+            let items = sectionEl.querySelector('.' + itemsClass);
+
+            if (!items) {
+                items = document.createElement('div');
+                items.className = itemsClass;
+                items.dataset.pageId = PAGE_ID;
+                items.dataset.blockId = sectionEl.dataset.id;
+                sectionEl.appendChild(items);
+            }
+
+            row.classList.add(itemClass);
+            row.dataset.id = id;
+            row.prepend(createHandle('question'));
+            items.appendChild(row);
+
+            initItemsSortable(items, '.question-drag-handle', '.' + itemClass, type);
+        }
+
+        // ساخت یک سکشن کامل (FAQ یا تماس) که تازه از سرور آمده
+        // ساختار mainDiv: children[0] = h3 ، children[1] = ردیف دکمه‌ها ، بقیه = ردیف‌ها
+        function buildSortableSection(mainDiv, block, sectionClass, itemsClass, itemClass, ids, type) {
+            mainDiv.className = sectionClass + ' lg:py-2';
+            mainDiv.dataset.id = block.id;
+
+            const btnRow = mainDiv.children[1];
+            if (btnRow) btnRow.prepend(createHandle('section'));
+
+            const items = document.createElement('div');
+            items.className = itemsClass;
+            items.dataset.pageId = PAGE_ID;
+            items.dataset.blockId = block.id;
+
+            Array.from(mainDiv.children).slice(2).forEach(function (row, i) {
+                row.classList.add(itemClass);
+                row.dataset.id = ids[i];
+                row.prepend(createHandle('question'));
+                items.appendChild(row);
+            });
+
+            mainDiv.appendChild(items);
+            initItemsSortable(items, '.question-drag-handle', '.' + itemClass, type);
+        }
+
+        // ---------- راه‌اندازی اولیه ----------
+        initSortable(socialLinks, {
+            handle: '.drag-handle',
+            draggable: '.social-item',
+            onEnd: function () {
+                saveOrder(socialLinks, 'social', '.social-item');
+            }
+        });
+
+        initSortable(siteLinks, {
+            handle: '.drag-handle',
+            draggable: '.site-item',
+            onEnd: function () {
+                saveOrder(siteLinks, 'site', '.site-item');
+            }
+        });
+
+        // جابه‌جایی سکشن‌های FAQ
+        initSortable(faqBlocks, {
+            handle: '.section-drag-handle',
+            draggable: '.faq-section',
+            onEnd: function () {
+                saveOrder(faqBlocks, 'blocks', '.faq-section');
+            }
+        });
+
+        // جابه‌جایی سؤال‌های هر بخش
+        document.querySelectorAll('.faq-items').forEach(function (c) {
+            initItemsSortable(c, '.question-drag-handle', '.faq-item', 'faq');
+        });
+
+        // جابه‌جایی سکشن‌های اطلاعات تماس
+        initSortable(contactusBlocks, {
+            handle: '.section-drag-handle',
+            draggable: '.contactus-section',
+            onEnd: function () {
+                saveOrder(contactusBlocks, 'contactus_blocks', '.contactus-section');
+            }
+        });
+
+        // جابه‌جایی اطلاعات تماس درون هر سکشن
+        document.querySelectorAll('.contactus-items').forEach(function (c) {
+            initItemsSortable(c, '.question-drag-handle', '.contactus-item', 'contactus');
+        });
 
 
         // باز و بسته شدن سوالات FAQ
@@ -2081,245 +2427,650 @@
         }
 
         // StoreLink
+        // function storeLink(e) {
+        //     let errorText = ""
+        //     e.preventDefault()
+        //     let createLinkRequire = document.querySelectorAll('.createLinkRequire')
+        //     let flag = true
+        //     createLinkRequire.forEach((item) => {
+        //         if (item.value == "") {
+        //             item.classList.add('border-1')
+        //             item.classList.add('border-red-500')
+        //             item.parentElement.children[0].classList.remove('opacity-0')
+        //             flag = false
+        //         }
+        //     })
+        //     if (flag) {
+        //         createSiteLink.children[0].classList.remove('hidden')
+        //         createSiteLink.children[0].classList.add('flex')
+        //         createSiteLink.children[0].innerHTML = `
+        //         <div class="loading-wave">
+        //             <div class="loading-bar"></div>
+        //             <div class="loading-bar"></div>
+        //             <div class="loading-bar"></div>
+        //             <div class="loading-bar"></div>
+        //         </div>
+        //         `
+        //         $.ajaxSetup({
+        //             headers: {
+        //                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
+        //             }
+        //         })
+        //         $.ajax({
+        //             url: "{{ route('siteLink.store') }}",
+        //             type: "POST",
+        //             dataType: "json",
+        //             data: {
+        //                 'address': link_address_create.value,
+        //                 'title': link_title_create.value,
+        //                 'page_id': "{{ $page->id }}",
+        //                 // 'icon_path': link_icon_path_create.value
+        //             },
+        //             success: function (data) {
+        //                 createSiteLink.children[0].classList.remove('flex')
+        //                 createSiteLink.children[0].classList.add('hidden')
+        //                 link_address_create.value = ""
+        //                 link_title_create.value = ""
+        //                 let div = document.createElement('div')
+        //                 let element = `
+
+        //                 <div class="lg:py-2">
+        //                         <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center viewLinkTitle"
+        //                             data-view-link-id="${data.id}">
+        //                             ورود به ${data.title}
+        //                         </h3>
+
+
+        //                         <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
+        //                             <div class="w-full lg:w-8/9 flex flex-row justify-center items-center gap-3 py-3 border-1 border-gray-400 bg-gray-200 rounded-full cursor-pointer editLink relative transition-all duration-300"
+        //                                  onclick='editLink(${data.id})' data-site-id="${data.id}">
+        //                                 <img src="{{ asset('assets/img/link-simple.svg') }}" class="size-5 rounded-md"
+        //                                      alt="">
+        //                                 <span class="font-bold text-gray-800 viewLinkTitle"
+        //                                     data-view-link-id="${data.id}">${data.title}</span>
+        //                             </div>
+        //                             <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
+        //                                 <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+        //                                      onclick='editLink("${data.id}")'>
+        //                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+        //                                          viewBox="0 0 512 512">
+        //                                         <path
+        //                                               d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+        //                                     </svg>
+        //                                 </div>
+        //                                 <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+        //                                      onclick='deleteLinkList(this, "${data.id}")'>
+        //                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+        //                                          viewBox="0 0 448 512">
+        //                                         <path
+        //                                               d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+        //                                     </svg>
+        //                                 </div>
+        //                             </div>
+        //                         </div>
+                                
+                                
+        //                     </div>
+        //                 `
+        //                 div.innerHTML = element
+        //                 makeSortableLink(div, 'site-item', data.id)
+        //                 siteLinks.appendChild(div)
+        //                 closeForm()
+        //             },
+        //             error: function () {
+        //                 alert('خطا در ارسال داده ها')
+        //             }
+        //         })
+        //     }
+        // }
+
+
         function storeLink(e) {
-            let errorText = ""
-            e.preventDefault()
-            let createLinkRequire = document.querySelectorAll('.createLinkRequire')
-            let flag = true
+            e.preventDefault();
+
+            let createLinkRequire = document.querySelectorAll('.createLinkRequire');
+            let flag = true;
+
             createLinkRequire.forEach((item) => {
                 if (item.value == "") {
-                    item.classList.add('border-1')
-                    item.classList.add('border-red-500')
-                    item.parentElement.children[0].classList.remove('opacity-0')
-                    flag = false
+                    item.classList.add('border-1', 'border-red-500');
+                    item.parentElement.children[0].classList.remove('opacity-0');
+                    flag = false;
                 }
-            })
-            if (flag) {
-                createSiteLink.children[0].classList.remove('hidden')
-                createSiteLink.children[0].classList.add('flex')
-                createSiteLink.children[0].innerHTML = `
+            });
+
+            if (!flag) return;
+
+            createSiteLink.children[0].classList.remove('hidden');
+            createSiteLink.children[0].classList.add('flex');
+            createSiteLink.children[0].innerHTML = `
                 <div class="loading-wave">
                     <div class="loading-bar"></div>
                     <div class="loading-bar"></div>
                     <div class="loading-bar"></div>
                     <div class="loading-bar"></div>
                 </div>
-                `
-                $.ajaxSetup({
-                    headers: {
-                        'X-CSRF-TOKEN': "{{ csrf_token() }}"
-                    }
-                })
-                $.ajax({
-                    url: "{{ route('siteLink.store') }}",
-                    type: "POST",
-                    dataType: "json",
-                    data: {
-                        'address': link_address_create.value,
-                        'title': link_title_create.value,
-                        'page_id': "{{ $page->id }}",
-                        // 'icon_path': link_icon_path_create.value
-                    },
-                    success: function (data) {
-                        createSiteLink.children[0].classList.remove('flex')
-                        createSiteLink.children[0].classList.add('hidden')
-                        link_address_create.value = ""
-                        link_title_create.value = ""
-                        let div = document.createElement('div')
-                        let element = `
+            `;
 
-                        <div class="lg:py-2">
-                                <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center viewLinkTitle"
-                                    data-view-link-id="${data.id}">
-                                    ورود به ${data.title}
-                                </h3>
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                }
+            });
 
+            $.ajax({
+                url: "{{ route('siteLink.store') }}",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    address: link_address_create.value,
+                    title: link_title_create.value,
+                    page_id: "{{ $page->id }}"
+                },
 
-                                <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
-                                    <div class="w-full lg:w-8/9 flex flex-row justify-center items-center gap-3 py-3 border-1 border-gray-400 bg-gray-200 rounded-full cursor-pointer editLink relative transition-all duration-300"
-                                         onclick='editLink(${data.id})' data-site-id="${data.id}">
-                                        <img src="{{ asset('assets/img/link-simple.svg') }}" class="size-5 rounded-md"
-                                             alt="">
-                                        <span class="font-bold text-gray-800 viewLinkTitle"
-                                            data-view-link-id="${data.id}">${data.title}</span>
-                                    </div>
-                                    <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                                             onclick='editLink("${data.id}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
-                                                 viewBox="0 0 512 512">
-                                                <path
-                                                      d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                            </svg>
-                                        </div>
-                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                                             onclick='deleteLinkList(this, "${data.id}")'>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
-                                                 viewBox="0 0 448 512">
-                                                <path
-                                                      d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                            </svg>
-                                        </div>
+                success: function (data) {
+
+                    createSiteLink.children[0].classList.remove('flex');
+                    createSiteLink.children[0].classList.add('hidden');
+
+                    link_address_create.value = "";
+                    link_title_create.value = "";
+
+                    let div = document.createElement('div');
+
+                    div.innerHTML = `
+                        <div class="site-item group relative lg:py-3 py-2"
+                            data-id="${data.id}">
+
+                            <div class="flex items-center gap-3">
+
+                                <div class="drag-handle shrink-0 size-9 flex items-center justify-center
+                                            rounded-xl border border-gray-200 bg-white text-gray-400
+                                            cursor-grab active:cursor-grabbing
+                                            hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600
+                                            transition-all duration-200">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="size-5"
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <circle cx="9" cy="5" r="1.5"/>
+                                        <circle cx="15" cy="5" r="1.5"/>
+                                        <circle cx="9" cy="12" r="1.5"/>
+                                        <circle cx="15" cy="12" r="1.5"/>
+                                        <circle cx="9" cy="19" r="1.5"/>
+                                        <circle cx="15" cy="19" r="1.5"/>
+                                    </svg>
+                                </div>
+
+                                <div class="flex-1 min-w-0">
+
+                                    <h3 class="hidden lg:block text-sm font-bold text-gray-700 mb-2 viewLinkTitle"
+                                        data-view-link-id="${data.id}">
+                                        ورود به ${data.title}
+                                    </h3>
+
+                                    <div class="min-h-[48px] flex items-center justify-center gap-3
+                                                px-4 border border-gray-200 bg-gray-100
+                                                rounded-2xl cursor-pointer
+                                                hover:bg-gray-200 hover:shadow-sm
+                                                transition-all duration-200"
+                                        onclick='editLink("${data.id}")'
+                                        data-site-id="${data.id}">
+
+                                        <img src="{{ asset('assets/img/link-simple.svg') }}"
+                                            class="size-5 shrink-0"
+                                            alt="">
+
+                                        <span class="font-bold text-sm text-gray-800 truncate viewLinkTitle"
+                                            data-view-link-id="${data.id}">
+                                            ${data.title}
+                                        </span>
+
                                     </div>
                                 </div>
-                                
-                                
+
+                                <div class="shrink-0 flex items-center gap-1.5">
+
+                                    <a onclick='editLink("${data.id}")'
+                                        title="ویرایش"
+                                        class="size-9 rounded-xl bg-blue-50 text-blue-600
+                                                flex items-center justify-center cursor-pointer
+                                                hover:bg-blue-600 hover:text-white transition-all">
+
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            class="size-[17px] fill-current"
+                                            viewBox="0 0 512 512">
+                                            <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4z"/>
+                                        </svg>
+                                    </a>
+
+                                    <a onclick='deleteLinkList(this, "${data.id}")'
+                                        title="حذف"
+                                        class="size-9 rounded-xl bg-red-50 text-red-500
+                                                flex items-center justify-center cursor-pointer
+                                                hover:bg-red-500 hover:text-white transition-all">
+
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            class="size-[17px] fill-current"
+                                            viewBox="0 0 448 512">
+                                            <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80z"/>
+                                        </svg>
+                                    </a>
+
+                                </div>
                             </div>
-                        `
-                        div.innerHTML = element
-                        siteLinks.appendChild(div)
-                        closeForm()
-                    },
-                    error: function () {
-                        alert('خطا در ارسال داده ها')
-                    }
-                })
-            }
+                        </div>
+                    `;
+
+                    siteLinks.appendChild(div.firstElementChild);
+
+                    closeForm();
+                },
+
+                error: function () {
+                    createSiteLink.children[0].classList.remove('flex');
+                    createSiteLink.children[0].classList.add('hidden');
+                    alert('خطا در ارسال داده ها');
+                }
+            });
         }
 
+
         // storeFaq
+        // function storeFaq(e, el) {
+        //     let question_input = document.getElementById('question_input')
+        //     let answer_input = document.getElementById('answer_input')
+        //     let faq_title_create = document.getElementById('faq_title_create')
+        //     let array = [];
+        //     let errorText = ""
+        //     e.preventDefault()
+        //     let createFaqRequire = document.querySelectorAll('.createFaqRequire')
+        //     let parentFAQs = document.querySelectorAll('.parentFAQs')
+        //     let flag = true
+
+        //     createFaqRequire.forEach((item) => {
+        //         if (item.value == "") {
+        //             item.classList.add('border-1')
+        //             item.classList.add('border-red-500')
+        //             item.parentElement.children[0].classList.remove('opacity-0')
+        //             flag = false
+        //         }
+        //     })
+
+        //     parentFAQs.forEach((faq) => {
+        //         let datas = [faq.children[1].value, faq.children[3].value]
+        //         array.push(datas)
+        //     })
+
+        //     if (flag) {
+        //         createFaq.children[0].classList.remove('hidden')
+        //         createFaq.children[0].classList.add('flex')
+        //         createFaq.children[0].innerHTML = `
+        //             <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
+        //         `
+
+        //         $.ajaxSetup({
+        //             headers: {
+        //                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
+        //             }
+        //         })
+
+        //         $.ajax({
+        //             url: "{{ route('FAQ.store') }}",
+        //             type: "POST",
+        //             dataType: "json",
+        //             data: {
+        //                 'title': faqTitle.value,
+        //                 'datas': array,
+        //                 'page_id': "{{ $page->id }}",
+        //             },
+        //             success: function (response) {
+        //                 console.log(response.block.title)
+        //                 createFaq.children[0].classList.remove('flex')
+        //                 createFaq.children[0].classList.add('hidden')
+
+        //                 faq_title_create.value = ""
+        //                 question_input.value = ""
+        //                 answer_input.value = ""
+        //                 parentFAQ.innerHTML = ""
+        //                 let mainDiv = document.createElement('div')
+        //                 mainDiv.className = "lg:py-2"
+        //                 let element = `
+        //             <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
+        //                 onclick='editTitle("${response.block.id}")'
+        //                 data-block-id="${response.block.id}">
+        //                 ${response.block.title}
+        //             </h3>
+
+
+
+        //             <div class="flex flex-row-reverse items-center gap-2">
+        //                 <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
+        //                         onclick='addQuestionToBlock("${response.block.id}", this)'>
+        //                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
+        //                             viewBox="0 0 448 512">
+        //                         <path
+        //                                 d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+        //                     </svg>
+        //                 </div>
+        //                 <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+        //                         onclick='editTitle("${response.block.id}", this)'>
+        //                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+        //                             viewBox="0 0 512 512">
+        //                         <path
+        //                                 d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+        //                     </svg>
+        //                 </div>
+        //                 <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+        //                         onclick='deleteTitle("${response.block.id}",this)'>
+        //                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+        //                             viewBox="0 0 448 512">
+        //                         <path
+        //                                 d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+        //                     </svg>
+        //                 </div>
+        //             </div>`
+                        
+        //                 response.faqs.forEach((data) => {
+        //                     element += `
+        //                         <div class="faq-item mt-3 relative flex flex-col lg:flex-row gap-3"
+        //                             data-id="${data.id}">
+
+        //                             <div class="question-drag-handle shrink-0 size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+        //                                 title="جابجایی سؤال">
+
+        //                                 <svg xmlns="http://www.w3.org/2000/svg"
+        //                                     class="size-4 fill-current"
+        //                                     viewBox="0 0 448 512">
+        //                                     <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
+        //                                 </svg>
+        //                             </div>
+
+        //                             <div class="w-full lg:w-8/9 faqBox">
+
+        //                                 <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
+
+        //                                     <div class="flex flex-row items-center gap-2">
+
+        //                                         <svg xmlns="http://www.w3.org/2000/svg"
+        //                                             viewBox="0 0 320 512"
+        //                                             class="size-5 rounded-md">
+        //                                             <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
+        //                                         </svg>
+
+        //                                         <span class="font-bold text-gray-800 viewFAQ"
+        //                                             data-view-FAQ-id="${data.id}">
+        //                                             ${data.question}
+        //                                         </span>
+        //                                     </div>
+
+        //                                     <svg xmlns="http://www.w3.org/2000/svg"
+        //                                         class="size-4 transition-all duration-200 cursor-pointer"
+        //                                         viewBox="0 0 448 512">
+        //                                         <path fill="black"
+        //                                             d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
+        //                                     </svg>
+
+        //                                 </div>
+
+        //                                 <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+        //                                     <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
+        //                                         <p class="text-gray-700 font-bold">${data.answer}</p>
+        //                                     </div>
+        //                                 </div>
+
+        //                             </div>
+
+        //                             <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
+
+        //                                 <div class="shrink-0 flex flex-row items-center gap-2">
+
+        //                                     <div onclick='editFaq("${data.id}")'
+        //                                         title="ویرایش"
+        //                                         class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group">
+
+        //                                         <svg xmlns="http://www.w3.org/2000/svg"
+        //                                             class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+        //                                             viewBox="0 0 512 512">
+        //                                             <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+        //                                         </svg>
+        //                                     </div>
+
+        //                                     <div onclick='deleteFAQ(this, "${data.id}")'
+        //                                         title="حذف"
+        //                                         class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group">
+
+        //                                         <svg xmlns="http://www.w3.org/2000/svg"
+        //                                             class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+        //                                             viewBox="0 0 448 512">
+        //                                             <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+        //                                         </svg>
+        //                                     </div>
+
+        //                                 </div>
+        //                             </div>
+        //                         </div>
+        //                     `;
+        //                 });
+
+
+        //                 mainDiv.innerHTML = element;
+        //                 buildSortableSection(mainDiv, response.block, 'faq-section', 'faq-items', 'faq-item', (response.faqs || []).map(function (x) { return x.id; }), 'faq');
+        //                 faqBlocks.appendChild(mainDiv);
+        //                 closeForm();
+        //             },
+        //             error: function () {
+        //                 alert('خطا در ارسال داده ها');
+        //             }
+        //         });
+        //     }
+        // }
+
+
         function storeFaq(e, el) {
-            let question_input = document.getElementById('question_input')
-            let answer_input = document.getElementById('answer_input')
-            let faq_title_create = document.getElementById('faq_title_create')
+            let question_input = document.getElementById('question_input');
+            let answer_input = document.getElementById('answer_input');
+            let faq_title_create = document.getElementById('faq_title_create');
             let array = [];
-            let errorText = ""
-            e.preventDefault()
-            let createFaqRequire = document.querySelectorAll('.createFaqRequire')
-            let parentFAQs = document.querySelectorAll('.parentFAQs')
-            let flag = true
+            let flag = true;
+
+            e.preventDefault();
+
+            let createFaqRequire = document.querySelectorAll('.createFaqRequire');
+            let parentFAQs = document.querySelectorAll('.parentFAQs');
 
             createFaqRequire.forEach((item) => {
                 if (item.value == "") {
-                    item.classList.add('border-1')
-                    item.classList.add('border-red-500')
-                    item.parentElement.children[0].classList.remove('opacity-0')
-                    flag = false
+                    item.classList.add('border-1');
+                    item.classList.add('border-red-500');
+                    item.parentElement.children[0].classList.remove('opacity-0');
+                    flag = false;
                 }
-            })
+            });
 
             parentFAQs.forEach((faq) => {
-                let datas = [faq.children[1].value, faq.children[3].value]
-                array.push(datas)
-            })
+                let datas = [faq.children[1].value, faq.children[3].value];
+                array.push(datas);
+            });
 
-            if (flag) {
-                createFaq.children[0].classList.remove('hidden')
-                createFaq.children[0].classList.add('flex')
-                createFaq.children[0].innerHTML = `
-                    <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
-                `
+            if (!flag) return;
 
-                $.ajaxSetup({
-                    headers: {
-                        'X-CSRF-TOKEN': "{{ csrf_token() }}"
-                    }
-                })
+            createFaq.children[0].classList.remove('hidden');
+            createFaq.children[0].classList.add('flex');
+            createFaq.children[0].innerHTML = `
+                <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
+            `;
 
-                $.ajax({
-                    url: "{{ route('FAQ.store') }}",
-                    type: "POST",
-                    dataType: "json",
-                    data: {
-                        'title': faqTitle.value,
-                        'datas': array,
-                        'page_id': "{{ $page->id }}",
-                    },
-                    success: function (response) {
-                        console.log(response.block.title)
-                        createFaq.children[0].classList.remove('flex')
-                        createFaq.children[0].classList.add('hidden')
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                }
+            });
 
-                        faq_title_create.value = ""
-                        question_input.value = ""
-                        answer_input.value = ""
-                        parentFAQ.innerHTML = ""
-                        let mainDiv = document.createElement('div')
-                        mainDiv.className = "lg:py-2"
-                        let element = `
-                    <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
-                        onclick='editTitle("${response.block.id}")'
-                        data-block-id="${response.block.id}">
-                        ${response.block.title}
-                    </h3>
+            $.ajax({
+                url: "{{ route('FAQ.store') }}",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    title: faq_title_create.value,
+                    datas: array,
+                    page_id: "{{ $page->id }}",
+                },
+                success: function (response) {
 
+                    createFaq.children[0].classList.remove('flex');
+                    createFaq.children[0].classList.add('hidden');
 
+                    faq_title_create.value = "";
+                    question_input.value = "";
+                    answer_input.value = "";
+                    parentFAQ.innerHTML = "";
 
-                    <div class="flex flex-row-reverse items-center gap-2">
-                        <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
+                    let mainDiv = document.createElement('div');
+                    mainDiv.className = "faq-section lg:py-2";
+                    mainDiv.dataset.id = response.block.id;
+
+                    let element = `
+                        <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
+                            onclick='editTitle("${response.block.id}")'
+                            data-block-id="${response.block.id}">
+                            ${response.block.title}
+                        </h3>
+
+                        <div class="flex flex-row-reverse items-center gap-2">
+
+                            <div class="section-drag-handle size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                title="جابجایی بخش">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512">
+                                    <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
+                                </svg>
+                            </div>
+
+                            <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
                                 onclick='addQuestionToBlock("${response.block.id}", this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
-                                    viewBox="0 0 448 512">
-                                <path
-                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
-                            </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                    <path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+                                </svg>
+                            </div>
+
+                            <div class="shrink-0 flex flex-row items-center gap-2">
+
+                                <a onclick='editTitle("${response.block.id}")'
+                                    title="ویرایش"
+                                    class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                        <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                    </svg>
+                                </a>
+
+                                <a onclick='deleteTitle("${response.block.id}", this)'
+                                    title="حذف"
+                                    class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                        <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80z"/>
+                                    </svg>
+                                </a>
+
+                            </div>
                         </div>
-                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                                onclick='editTitle("${response.block.id}", this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
-                                    viewBox="0 0 512 512">
-                                <path
-                                        d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                            </svg>
+
+                        <div class="faq-items"
+                            data-page-id="{{ $page->id }}"
+                            data-block-id="${response.block.id}">
                         </div>
-                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                                onclick='deleteTitle("${response.block.id}",this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
-                                    viewBox="0 0 448 512">
-                                <path
-                                        d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                            </svg>
-                        </div>
-                    </div>`
-                        response.faqs.forEach((data) => {
-                            element += `
-                        <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
+                    `;
+
+                    mainDiv.innerHTML = element;
+
+                    let faqItems = mainDiv.querySelector('.faq-items');
+
+                    response.faqs.forEach((data) => {
+                        let faqItem = document.createElement('div');
+
+                        faqItem.className = "faq-item mt-3 relative flex flex-col lg:flex-row gap-3";
+                        faqItem.dataset.id = data.id;
+
+                        faqItem.innerHTML = `
+                            <div class="question-drag-handle shrink-0 size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                title="جابجایی سؤال">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512">
+                                    <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32-14.3 32-32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
+                                </svg>
+                            </div>
+
                             <div class="w-full lg:w-8/9 faqBox">
                                 <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
                                     <div class="flex flex-row items-center gap-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-5 rounded-md">
-                                            <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
+                                            <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 0 0 0 80z"/>
                                         </svg>
-                                        <span class="font-bold text-gray-800 viewFAQ" data-view-FAQ-id="${data.id}">${data.question}</span>
+
+                                        <span class="font-bold text-gray-800 viewFAQ"
+                                            data-view-FAQ-id="${data.id}">${data.question}</span>
                                     </div>
+
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-4 transition-all duration-200 cursor-pointer" viewBox="0 0 448 512">
                                         <path fill="black" d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
                                     </svg>
                                 </div>
+
                                 <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
                                     <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
                                         <p class="text-gray-700 font-bold">${data.answer}</p>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                                <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                                    onclick='editFaq("${data.id}")'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
-                                        <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                                    </svg>
-                                </div>
-                                <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                                    onclick='deleteFAQ(this, "${data.id}")'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
-                                        <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                    </svg>
+                                <div class="shrink-0 flex flex-row items-center gap-2">
+
+                                    <div onclick='editFaq("${data.id}")'
+                                        title="ویرایش"
+                                        class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                            <path d="M441 58.9L453.1 71c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4z"/>
+                                        </svg>
+                                    </div>
+
+                                    <div onclick='deleteFAQ(this, "${data.id}")'
+                                        title="حذف"
+                                        class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                            <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80z"/>
+                                        </svg>
+                                    </div>
+
                                 </div>
                             </div>
-                        </div>
-                    `;
-                        });
+                        `;
 
-                        mainDiv.innerHTML = element;
-                        faq.appendChild(mainDiv);
-                        closeForm();
-                    },
-                    error: function () {
-                        alert('خطا در ارسال داده ها');
-                    }
-                });
-            }
+                        faqItems.appendChild(faqItem);
+                    });
+
+                    buildSortableSection(
+                        mainDiv,
+                        response.block,
+                        'faq-section',
+                        'faq-items',
+                        'faq-item',
+                        (response.faqs || []).map(function (x) {
+                            return x.id;
+                        }),
+                        'faq'
+                    );
+
+                    faqBlocks.appendChild(mainDiv);
+                    closeForm();
+                },
+                error: function () {
+                    createFaq.children[0].classList.remove('flex');
+                    createFaq.children[0].classList.add('hidden');
+                    alert('خطا در ارسال داده ها');
+                }
+            });
         }
+
 
         // updateLink
         function updateLink(e) {
@@ -2526,7 +3277,7 @@
             `
 
                     div.innerHTML = element
-                    currentBlock.appendChild(div)
+                    appendSortableRow(currentBlock, div.querySelector('.mt-3'), 'faq-items', 'faq-item', data.id, 'faq')
                     // let faqBox = document.querySelectorAll(".faqBox")
                     // faqBox.forEach(faq => {
                     //     faq.children[0].addEventListener('click', () => {
@@ -2710,7 +3461,7 @@
 
                     // viewTitles.forEach((element) => {
                     //     if (element.getAttribute('data-view-FAQ-id') == blockId.value) {
-                    el.parentElement.parentElement.remove()
+                    el.closest('.faq-section').remove()
                     //     }
                     // })
                     closeForm()
@@ -2862,6 +3613,130 @@
 
         // storeSocial
 
+        // function storeSocialmedia(ev) {
+        //     ev.preventDefault();
+
+        //     if (userNameCreate.value.trim() === "") {
+        //         userNameCreate.classList.add('border-1', 'border-red-500');
+        //         userNameCreate.parentElement.children[0].classList.remove('opacity-0');
+        //         return;
+        //     }
+
+        //     const loader = storeSocialForm.children[0];
+
+        //     loader.classList.remove('hidden');
+        //     loader.classList.add('flex');
+        //     loader.innerHTML = `
+        //     <div class="size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin"></div>
+        //     `;
+
+        //     $.ajaxSetup({
+        //         headers: {
+        //             'X-CSRF-TOKEN': "{{ csrf_token() }}"
+        //         }
+        //     });
+
+        //     $.ajax({
+        //         url: "{{ route('socialAddress.store') }}",
+        //         type: 'POST',
+        //         dataType: 'json',
+        //         data: {
+        //             socialMedia_id: socialMedia_id_create.value,
+        //             page_id: "{{ $page->id }}",
+        //             userName: userNameCreate.value
+        //         },
+
+        //         success: function (datas) {
+
+        //             // بستن لودر
+        //             loader.classList.remove('flex');
+        //             loader.classList.add('hidden');
+
+        //             // پاک کردن فرم
+        //             userNameCreate.value = "";
+
+        //             // انتخاب اولین گزینه معتبر سلکت
+        //             if (socialMedia_id_create.options.length > 0) {
+        //                 socialMedia_id_create.selectedIndex = 0;
+        //             }
+
+        //             closeForm();
+
+        //             // ساخت مسیر آیکون
+        //             const iconPath = "{{ asset('storage') }}/" + datas.socialMedia.icon_path;
+
+        //             // ساخت آیتم جدید
+        //             const div = document.createElement('div');
+        //             div.className = "lg:py-2";
+
+        //             div.innerHTML = `
+        //             <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center">
+        //                 ورود به ${datas.socialMedia.title}
+        //             </h3>
+
+        //             <div class="relative mt-3 flex flex-col lg:flex-row gap-3">
+
+        //                 <div
+        //                     class="w-full flex flex-row justify-center items-center gap-3 py-3 border-1 border-gray-400 rounded-full cursor-pointer editSocial relative transition-all duration-300"
+        //                     style="background-color: ${datas.socialMedia.color}"
+        //                     data-social-id="${datas.address.id}"
+        //                     onclick='editSocial("${datas.address.id}", "${datas.socialMedia.id}")'>
+
+        //                     <img
+        //                         src="${iconPath}"
+        //                         class="size-5 rounded-md"
+        //                         alt="">
+
+        //                     <span class="font-bold text-gray-800">
+        //                         ${datas.socialMedia.title}
+        //                     </span>
+        //                 </div>
+
+        //                 <div class="absolute -top-2 left-0 w-8 flex flex-col items-center gap-3">
+
+        //                     <!-- دکمه ویرایش -->
+        //                     <a
+        //                         onclick='editSocial("${datas.address.id}", "${datas.socialMedia.id}")'
+        //                         class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group">
+
+        //                         <svg xmlns="http://www.w3.org/2000/svg"
+        //                             class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+        //                             viewBox="0 0 512 512">
+        //                             <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+        //                         </svg>
+        //                     </a>
+
+        //                     <!-- دکمه حذف -->
+        //                     <a
+        //                         onclick='deleteMediaList(this, "${datas.address.id}")'
+        //                         class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group">
+
+        //                         <svg xmlns="http://www.w3.org/2000/svg"
+        //                             class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+        //                             viewBox="0 0 448 512">
+        //                             <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+        //                         </svg>
+        //                     </a>
+
+        //                 </div>
+        //             </div>
+        //         `;
+
+        //             // اضافه کردن به لیست شبکه‌های اجتماعی
+        //             makeSortableLink(div, 'social-item', datas.address.id);
+        //             socialLinks.appendChild(div);
+        //         },
+
+        //         error: function (xhr) {
+        //             loader.classList.remove('flex');
+        //             loader.classList.add('hidden');
+
+        //             alert('خطا در ارسال داده ها');
+        //             console.error(xhr.responseText);
+        //         }
+        //     });
+        // }
+
         function storeSocialmedia(ev) {
             ev.preventDefault();
 
@@ -2876,8 +3751,8 @@
             loader.classList.remove('hidden');
             loader.classList.add('flex');
             loader.innerHTML = `
-            <div class="size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin"></div>
-        `;
+                <div class="size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin"></div>
+            `;
 
             $.ajaxSetup({
                 headers: {
@@ -2897,81 +3772,107 @@
 
                 success: function (datas) {
 
-                    // بستن لودر
                     loader.classList.remove('flex');
                     loader.classList.add('hidden');
 
-                    // پاک کردن فرم
                     userNameCreate.value = "";
 
-                    // انتخاب اولین گزینه معتبر سلکت
                     if (socialMedia_id_create.options.length > 0) {
                         socialMedia_id_create.selectedIndex = 0;
                     }
 
                     closeForm();
 
-                    // ساخت مسیر آیکون
                     const iconPath = "{{ asset('storage') }}/" + datas.socialMedia.icon_path;
 
-                    // ساخت آیتم جدید
                     const div = document.createElement('div');
-                    div.className = "lg:py-2";
+
+                    div.className = "social-item group relative lg:py-3 py-2";
+                    div.dataset.id = datas.address.id;
 
                     div.innerHTML = `
-                    <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center">
-                        ورود به ${datas.socialMedia.title}
-                    </h3>
+                        <div class="flex items-center gap-3">
 
-                    <div class="relative mt-3 flex flex-col lg:flex-row gap-3">
-
-                        <div
-                            class="w-full flex flex-row justify-center items-center gap-3 py-3 border-1 border-gray-400 rounded-full cursor-pointer editSocial relative transition-all duration-300"
-                            style="background-color: ${datas.socialMedia.color}"
-                            data-social-id="${datas.address.id}"
-                            onclick='editSocial("${datas.address.id}", "${datas.socialMedia.id}")'>
-
-                            <img
-                                src="${iconPath}"
-                                class="size-5 rounded-md"
-                                alt="">
-
-                            <span class="font-bold text-gray-800">
-                                ${datas.socialMedia.title}
-                            </span>
-                        </div>
-
-                        <div class="absolute -top-2 left-0 w-8 flex flex-col items-center gap-3">
-
-                            <!-- دکمه ویرایش -->
-                            <a
-                                onclick='editSocial("${datas.address.id}", "${datas.socialMedia.id}")'
-                                class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group">
+                            <div class="drag-handle shrink-0 size-9 flex items-center justify-center
+                                        rounded-xl border border-gray-200 bg-white text-gray-400
+                                        cursor-grab active:cursor-grabbing
+                                        hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600
+                                        transition-all duration-200">
 
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
-                                    viewBox="0 0 512 512">
-                                    <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                    class="size-5"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <circle cx="9" cy="5" r="1.5"/>
+                                    <circle cx="15" cy="5" r="1.5"/>
+                                    <circle cx="9" cy="12" r="1.5"/>
+                                    <circle cx="15" cy="12" r="1.5"/>
+                                    <circle cx="9" cy="19" r="1.5"/>
+                                    <circle cx="15" cy="19" r="1.5"/>
                                 </svg>
-                            </a>
+                            </div>
 
-                            <!-- دکمه حذف -->
-                            <a
-                                onclick='deleteMediaList(this, "${datas.address.id}")'
-                                class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group">
+                            <div class="flex-1 min-w-0">
 
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
-                                    viewBox="0 0 448 512">
-                                    <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                                </svg>
-                            </a>
+                                <h3 class="hidden lg:block text-sm font-bold text-gray-700 mb-2">
+                                    ورود به ${datas.socialMedia.title}
+                                </h3>
+
+                                <div class="flex items-center justify-center gap-3
+                                            min-h-[48px] px-4 rounded-2xl
+                                            border border-gray-200
+                                            cursor-pointer
+                                            hover:shadow-sm transition-all duration-200"
+                                    style="background-color: ${datas.socialMedia.color}"
+                                    data-social-id="${datas.address.id}"
+                                    onclick='editSocial("${datas.address.id}", "${datas.socialMedia.id}")'>
+
+                                    <img src="${iconPath}"
+                                        class="size-5 rounded-md object-contain"
+                                        alt="">
+
+                                    <span class="font-bold text-sm text-gray-800">
+                                        ${datas.socialMedia.title}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <div class="shrink-0 flex items-center gap-1.5">
+
+                                <a onclick='editSocial("${datas.address.id}", "${datas.socialMedia.id}")'
+                                    title="ویرایش"
+                                    class="size-9 rounded-xl bg-blue-50 text-blue-600
+                                            flex items-center justify-center cursor-pointer
+                                            hover:bg-blue-600 hover:text-white transition-all">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="size-[17px] fill-current"
+                                        viewBox="0 0 512 512">
+                                        <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.5-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4z"/>
+                                    </svg>
+                                </a>
+
+                                <a onclick='deleteMediaList(this, "${datas.address.id}")'
+                                    title="حذف"
+                                    class="size-9 rounded-xl bg-red-50 text-red-500
+                                            flex items-center justify-center cursor-pointer
+                                            hover:bg-red-500 hover:text-white transition-all">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="size-[17px] fill-current"
+                                        viewBox="0 0 448 512">
+                                        <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80z"/>
+                                    </svg>
+                                </a>
+
+                            </div>
 
                         </div>
-                    </div>
-                `;
+                    `;
 
-                    // اضافه کردن به لیست شبکه‌های اجتماعی
+                    makeSortableLink(div, 'social-item', datas.address.id);
+
                     socialLinks.appendChild(div);
                 },
 
@@ -2984,6 +3885,7 @@
                 }
             });
         }
+
 
         // editSocial
         function editSocial(id, socialId) {
@@ -3113,7 +4015,7 @@
                 },
                 success: function (datas) {
 
-                    let questionRow = el.parentElement.parentElement;
+                    let questionRow = el.closest('.faq-item');
                     let blockElement = questionRow.parentElement;
                     let blockQuestions = blockElement.querySelectorAll('.faqBox');
 
@@ -3167,164 +4069,378 @@
         }
 
         // storeContactus
+        // function storePageContactus(e, el) {
+        //     let key_input = document.getElementById('key_input')
+        //     let value_input = document.getElementById('value_input')
+
+        //     let array = [];
+        //     let errorText = ""
+        //     e.preventDefault()
+        //     let createPageContactusRequire = document.querySelectorAll('.createPageContactusRequire')
+        //     let parentPageContacts = document.querySelectorAll('.parentPageContacts')
+        //     let flag = true
+
+        //     createPageContactusRequire.forEach((item) => {
+        //         if (item.value == "") {
+        //             item.classList.add('border-1')
+        //             item.classList.add('border-red-500')
+        //             item.parentElement.children[0].classList.remove('opacity-0')
+        //             flag = false
+        //         }
+        //     })
+
+        //     parentPageContacts.forEach((contactus) => {
+        //         let datas = [contactus.children[1].value, contactus.children[3].value]
+        //         array.push(datas)
+        //     })
+
+        //     if (flag) {
+        //         createPageContactus.children[0].classList.remove('hidden')
+        //         createPageContactus.children[0].classList.add('flex')
+        //         createPageContactus.children[0].innerHTML = `
+        //         <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
+        //     `
+
+        //         $.ajaxSetup({
+        //             headers: {
+        //                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
+        //             }
+        //         })
+
+        //         $.ajax({
+        //             url: "{{ route('pageContacts.store') }}",
+        //             type: "POST",
+        //             dataType: "json",
+        //             data: {
+
+        //                 'datas': array,
+        //                 'page_id': "{{ $page->id }}",
+        //             },
+        //             success: function (response) {
+        //                 console.log(response.block.title)
+        //                 createPageContactus.children[0].classList.remove('flex')
+        //                 createPageContactus.children[0].classList.add('hidden')
+
+
+        //                 key_input.value = ""
+        //                 value_input.value = ""
+
+        //                 let mainDiv = document.createElement('div')
+        //                 mainDiv.className = "lg:py-2"
+        //                 let element = `
+        //             <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
+        //                 onclick='editTitle("${response.block.id}")'
+        //                 data-block-id="${response.block.id}">
+        //                 ${response.block.title}
+        //             </h3>
+        //             <div class="flex flex-row-reverse items-center gap-2">
+        //                 <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
+        //                     onclick='addContactusToBlock("${response.block.id}", this)'>
+        //                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+        //                         <path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+        //                     </svg>
+        //                 </div>
+        //                 <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+        //                     onclick='editTitle("${response.block.id}", this)'>
+        //                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+        //                         <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+        //                     </svg>
+        //                 </div>
+        //                 <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+        //                     onclick='deleteTitle("${response.block.id}",this)'>
+        //                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+        //                         <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+        //                     </svg>
+        //                 </div>
+        //             </div>
+        //         `;
+        //                 response.contactus.forEach((data) => {
+        //                     element += `
+        //                 <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
+        //                     <div class="w-full lg:w-8/9 contactusBox">
+        //                         <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
+        //                             <div class="flex flex-row items-center gap-2">
+        //                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-5 rounded-md">
+        //                                     <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
+        //                                 </svg>
+        //                                 <span class="font-bold text-gray-800 viewContactus" data-view-cp-id="${data.id}">${data.key}</span>
+        //                             </div>
+        //                             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 transition-all duration-200 cursor-pointer" viewBox="0 0 448 512">
+        //                                 <path fill="black" d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
+        //                             </svg>
+        //                         </div>
+        //                         <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+        //                             <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
+        //                                 <p class="text-gray-700 font-bold">${data.value}</p>
+        //                             </div>
+        //                         </div>
+        //                     </div>
+        //                     <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
+        //                         <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+        //                             onclick='editpageContactus("${data.id}")'>
+        //                             <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+        //                                 <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+        //                             </svg>
+        //                         </div>
+        //                         <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+        //                             onclick='deletePageContactus(this, "${data.id}")'>
+        //                             <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+        //                                 <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+        //                             </svg>
+        //                         </div>
+        //                     </div>
+        //                 </div>
+        //             `;
+        //                 });
+
+        //                 mainDiv.innerHTML = element;
+        //                 buildSortableSection(mainDiv, response.block, 'contactus-section', 'contactus-items', 'contactus-item', (response.contactus || []).map(function (x) { return x.id; }), 'contactus');
+        //                 contactusBlocks.appendChild(mainDiv);
+
+        //                 let contactusBox = document.querySelectorAll(".contactusBox")
+        //                 contactusBox.forEach(faq => {
+        //                     faq.children[0].addEventListener('click', () => {
+        //                         if (faq.children[1].classList.contains('max-h-0')) {
+        //                             contactusBox.forEach((item) => {
+        //                                 item.children[1].classList.remove('max-h-[500px]')
+        //                                 item.children[1].classList.add('max-h-0')
+        //                                 item.children[0].children[1].classList.remove('rotate-180')
+        //                                 item.children[0].children[1].classList.add('rotate-0')
+        //                             })
+        //                             faq.children[1].classList.remove('max-h-0')
+        //                             faq.children[1].classList.add('max-h-[500px]')
+        //                             faq.children[0].children[1].classList.remove('rotate-0')
+        //                             faq.children[0].children[1].classList.add('rotate-180')
+        //                         } else {
+        //                             faq.children[1].classList.remove('max-h-[500px]')
+        //                             faq.children[1].classList.add('max-h-0')
+        //                             faq.children[0].children[1].classList.remove('rotate-180')
+        //                             faq.children[0].children[1].classList.add('rotate-0')
+        //                         }
+        //                     })
+        //                 })
+
+        //                 closeForm();
+        //             },
+        //             error: function () {
+        //                 alert('خطا در ارسال داده ها');
+        //             }
+        //         });
+        //     }
+        // }
+
         function storePageContactus(e, el) {
-            let key_input = document.getElementById('key_input')
-            let value_input = document.getElementById('value_input')
+            let key_input = document.getElementById('key_input');
+            let value_input = document.getElementById('value_input');
 
             let array = [];
-            let errorText = ""
-            e.preventDefault()
-            let createPageContactusRequire = document.querySelectorAll('.createPageContactusRequire')
-            let parentPageContacts = document.querySelectorAll('.parentPageContacts')
-            let flag = true
+            let errorText = "";
+
+            e.preventDefault();
+
+            let createPageContactusRequire = document.querySelectorAll('.createPageContactusRequire');
+            let parentPageContacts = document.querySelectorAll('.parentPageContacts');
+            let flag = true;
 
             createPageContactusRequire.forEach((item) => {
                 if (item.value == "") {
-                    item.classList.add('border-1')
-                    item.classList.add('border-red-500')
-                    item.parentElement.children[0].classList.remove('opacity-0')
-                    flag = false
+                    item.classList.add('border-1');
+                    item.classList.add('border-red-500');
+                    item.parentElement.children[0].classList.remove('opacity-0');
+                    flag = false;
                 }
-            })
+            });
 
             parentPageContacts.forEach((contactus) => {
-                let datas = [contactus.children[1].value, contactus.children[3].value]
-                array.push(datas)
-            })
+                let datas = [contactus.children[1].value, contactus.children[3].value];
+                array.push(datas);
+            });
 
             if (flag) {
-                createPageContactus.children[0].classList.remove('hidden')
-                createPageContactus.children[0].classList.add('flex')
+                createPageContactus.children[0].classList.remove('hidden');
+                createPageContactus.children[0].classList.add('flex');
                 createPageContactus.children[0].innerHTML = `
-                <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
-            `
+                    <div class='size-10 mx-auto border-4 border-white border-t-[#eb3153] rounded-full animate-spin'></div>
+                `;
 
                 $.ajaxSetup({
                     headers: {
                         'X-CSRF-TOKEN': "{{ csrf_token() }}"
                     }
-                })
+                });
 
                 $.ajax({
                     url: "{{ route('pageContacts.store') }}",
                     type: "POST",
                     dataType: "json",
                     data: {
-
                         'datas': array,
                         'page_id': "{{ $page->id }}",
                     },
+
                     success: function (response) {
-                        console.log(response.block.title)
-                        createPageContactus.children[0].classList.remove('flex')
-                        createPageContactus.children[0].classList.add('hidden')
+                        createPageContactus.children[0].classList.remove('flex');
+                        createPageContactus.children[0].classList.add('hidden');
 
+                        key_input.value = "";
+                        value_input.value = "";
 
-                        key_input.value = ""
-                        value_input.value = ""
+                        let mainDiv = document.createElement('div');
+                        mainDiv.className = "contactus-section lg:py-2";
+                        mainDiv.dataset.id = response.block.id;
 
-                        let mainDiv = document.createElement('div')
-                        mainDiv.className = "lg:py-2"
                         let element = `
-                    <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
-                        onclick='editTitle("${response.block.id}")'
-                        data-block-id="${response.block.id}">
-                        ${response.block.title}
-                    </h3>
-                    <div class="flex flex-row-reverse items-center gap-2">
-                        <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
-                            onclick='addContactusToBlock("${response.block.id}", this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
-                                <path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
-                            </svg>
-                        </div>
-                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                            onclick='editTitle("${response.block.id}", this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
-                                <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
-                            </svg>
-                        </div>
-                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                            onclick='deleteTitle("${response.block.id}",this)'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
-                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
-                            </svg>
-                        </div>
-                    </div>
-                `;
-                        response.contactus.forEach((data) => {
-                            element += `
-                        <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
-                            <div class="w-full lg:w-8/9 contactusBox">
-                                <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
-                                    <div class="flex flex-row items-center gap-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-5 rounded-md">
-                                            <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
-                                        </svg>
-                                        <span class="font-bold text-gray-800 viewContactus" data-view-cp-id="${data.id}">${data.key}</span>
-                                    </div>
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4 transition-all duration-200 cursor-pointer" viewBox="0 0 448 512">
-                                        <path fill="black" d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
+                            <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
+                                onclick='editTitle("${response.block.id}")'
+                                data-block-id="${response.block.id}">
+                                ${response.block.title}
+                            </h3>
+
+                            <div class="flex flex-row-reverse items-center gap-2">
+                                <div class="section-drag-handle size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                    title="جابجایی بخش">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512">
+                                        <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
                                     </svg>
                                 </div>
-                                <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                                    <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
-                                        <p class="text-gray-700 font-bold">${data.value}</p>
-                                    </div>
+
+                                <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
+                                    onclick='addContactusToBlock("${response.block.id}", this)'>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                        <path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+                                    </svg>
                                 </div>
-                            </div>
-                            <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
+
                                 <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                                    onclick='editpageContactus("${data.id}")'>
+                                    onclick='editTitle("${response.block.id}")'>
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
                                         <path d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
                                     </svg>
                                 </div>
+
                                 <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                                    onclick='deletePageContactus(this, "${data.id}")'>
+                                    onclick='deleteTitle("${response.block.id}", this)'>
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
-                                        <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                        <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
                                     </svg>
                                 </div>
                             </div>
-                        </div>
-                    `;
+
+                            <div class="contactus-items"
+                                data-page-id="{{ $page->id }}"
+                                data-block-id="${response.block.id}">
+                        `;
+
+                        response.contactus.forEach((data) => {
+                            element += `
+                                <div class="contactus-item mt-3 relative flex flex-col lg:flex-row gap-3"
+                                    data-id="${data.id}">
+
+                                    <div class="question-drag-handle shrink-0 size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                        title="جابجایی اطلاعات تماس">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current" viewBox="0 0 448 512">
+                                            <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z"/>
+                                        </svg>
+                                    </div>
+
+                                    <div class="w-full lg:w-8/9 contactusBox">
+                                        <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
+                                            <div class="flex flex-row items-center gap-2"
+                                                onclick='editpageContactus("${data.id}")'>
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" class="size-5 rounded-md">
+                                                    <path d="M144 0a80 80 0 1 1 0 160A80 80 0 0 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 0 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0H21.3C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352H378.7C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z"/>
+                                                </svg>
+                                                <span class="font-bold text-gray-800 viewContactus" data-view-pc-id="${data.id}">
+                                                    ${data.key}
+                                                </span>
+                                            </div>
+
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 transition-all duration-200 cursor-pointer" viewBox="0 0 448 512">
+                                                <path fill="black" d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
+                                            </svg>
+                                        </div>
+
+                                        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                            <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
+                                                <p class="text-gray-700 font-bold">${data.value}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
+                                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                                            onclick='editpageContactus("${data.id}")'>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+                                                <path d="M441 58.9L453.1 71c9.4 9.4 0 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z"/>
+                                            </svg>
+                                        </div>
+
+                                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+                                            onclick='deletePageContactus(this, "${data.id}")'>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+                                                <path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16-16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
                         });
 
-                        mainDiv.innerHTML = element;
-                        PC.appendChild(mainDiv);
+                        element += `</div>`;
 
-                        let contactusBox = document.querySelectorAll(".contactusBox")
+                        mainDiv.innerHTML = element;
+
+                        buildSortableSection(
+                            mainDiv,
+                            response.block,
+                            'contactus-section',
+                            'contactus-items',
+                            'contactus-item',
+                            (response.contactus || []).map(function (x) {
+                                return x.id;
+                            }),
+                            'contactus'
+                        );
+
+                        contactusBlocks.appendChild(mainDiv);
+
+                        let contactusBox = mainDiv.querySelectorAll(".contactusBox");
+
                         contactusBox.forEach(faq => {
                             faq.children[0].addEventListener('click', () => {
                                 if (faq.children[1].classList.contains('max-h-0')) {
                                     contactusBox.forEach((item) => {
-                                        item.children[1].classList.remove('max-h-[500px]')
-                                        item.children[1].classList.add('max-h-0')
-                                        item.children[0].children[1].classList.remove('rotate-180')
-                                        item.children[0].children[1].classList.add('rotate-0')
-                                    })
-                                    faq.children[1].classList.remove('max-h-0')
-                                    faq.children[1].classList.add('max-h-[500px]')
-                                    faq.children[0].children[1].classList.remove('rotate-0')
-                                    faq.children[0].children[1].classList.add('rotate-180')
+                                        item.children[1].classList.remove('max-h-[500px]');
+                                        item.children[1].classList.add('max-h-0');
+                                        item.children[0].children[1].classList.remove('rotate-180');
+                                        item.children[0].children[1].classList.add('rotate-0');
+                                    });
+
+                                    faq.children[1].classList.remove('max-h-0');
+                                    faq.children[1].classList.add('max-h-[500px]');
+                                    faq.children[0].children[1].classList.remove('rotate-0');
+                                    faq.children[0].children[1].classList.add('rotate-180');
                                 } else {
-                                    faq.children[1].classList.remove('max-h-[500px]')
-                                    faq.children[1].classList.add('max-h-0')
-                                    faq.children[0].children[1].classList.remove('rotate-180')
-                                    faq.children[0].children[1].classList.add('rotate-0')
+                                    faq.children[1].classList.remove('max-h-[500px]');
+                                    faq.children[1].classList.add('max-h-0');
+                                    faq.children[0].children[1].classList.remove('rotate-180');
+                                    faq.children[0].children[1].classList.add('rotate-0');
                                 }
-                            })
-                        })
+                            });
+                        });
 
                         closeForm();
                     },
+
                     error: function () {
+                        createPageContactus.children[0].classList.remove('flex');
+                        createPageContactus.children[0].classList.add('hidden');
                         alert('خطا در ارسال داده ها');
                     }
                 });
             }
         }
+
 
         // add contactus
         let currentContactusBlock = ""
@@ -3462,7 +4578,7 @@
                             `
 
                         div.innerHTML = element
-                        currentContactusBlock.appendChild(div)
+                        appendSortableRow(currentContactusBlock, div.querySelector('.mt-3'), 'contactus-items', 'contactus-item', data.id, 'contactus')
 
                         closeForm()
                     },
@@ -3624,46 +4740,127 @@
         // store pageDescription
         let pd = document.getElementById('pd')
         let page_description_title_create = document.getElementById('page_description_title_create')
-        function storePageDescription(e, el) {
-            e.preventDefault()
-            let size_input = document.getElementById('size_input')
-            let direction_input = document.getElementById('direction_input')
-            let createPdRequire = document.querySelectorAll('.createPdRequire ')
-            let parentPDs = document.querySelectorAll('.parentPDs')
-            let array = []
-            let errorText = ""
-            let flag = true
+        // function storePageDescription(e, el) {
+        //     e.preventDefault()
+        //     let size_input = document.getElementById('size_input')
+        //     let direction_input = document.getElementById('direction_input')
+        //     let createPdRequire = document.querySelectorAll('.createPdRequire ')
+        //     let parentPDs = document.querySelectorAll('.parentPDs')
+        //     let array = []
+        //     let errorText = ""
+        //     let flag = true
 
-            // console.log(createPdRequire)
+        //     // console.log(createPdRequire)
+        //     createPdRequire.forEach((item) => {
+        //         if (item.value == "") {
+        //             item.classList.add('border-1')
+        //             item.classList.add('border-red-500')
+        //             item.parentElement.children[0].classList.remove('opacity-0')
+        //             flag = false
+        //         }
+        //     })
+
+        //     parentPDs.forEach((pd) => {
+        //         let datas = [pd.children[1].getAttribute('data-size'), pd.children[3].getAttribute('data-direction')]
+        //         array.push(datas)
+        //     })
+        //     if (flag) {
+        //         createDescription.children[0].classList.remove('hidden')
+        //         createDescription.children[0].classList.add('flex')
+        //         createDescription.children[0].innerHTML = `
+        //         <div class="loading-wave">
+        //             <div class="loading-bar"></div>
+        //             <div class="loading-bar"></div>
+        //             <div class="loading-bar"></div>
+        //             <div class="loading-bar"></div>
+        //             </div>
+        //             `
+        //         $.ajaxSetup({
+        //             headers: {
+        //                 'X-CSRF-TOKEN': "{{ csrf_token() }}"
+        //             }
+        //         })
+
+        //         $.ajax({
+        //             url: "{{ route('PD.store') }}",
+        //             type: "POST",
+        //             dataType: "json",
+        //             data: {
+        //                 'description': page_description_title_create.value,
+        //                 'datas': array[0],
+        //                 'page_id': "{{ $page->id }}",
+        //             },
+        //             success: function (response) {
+        //                 console.log(response)
+        //                 console.log(response.descriptionStyle[0] + ' store style')
+        //                 console.log(response.descriptionStyle[1] + ' store style')
+        //                 createDescription.children[0].classList.remove('flex')
+        //                 createDescription.children[0].classList.add('hidden')
+        //                 page_description_title_create.value = ""
+        //                 size_input.value = ""
+        //                 direction_input.value = ""
+        //                 parentPDs.innerHTML = ""
+
+        //                 let mainDiv = document.createElement('div')
+        //                 mainDiv.className = "lg:py-2"
+        //                 let element = `
+        //                     <div class="text-gray-800 ${response.descriptionStyle[0]} ${response.descriptionStyle[1]} cursor-pointer viewDescriptionPage" onclick='editDescription("${response.description.id}" ,"${response.descriptionStyle[0]}" ,"${response.descriptionStyle[1]}" , "${response.block.id}" , this)' data-view-pd-id="${response.description.id}">${response.description.description}</div>
+        //                 `
+        //                 mainDiv.innerHTML = element
+        //                 pd.appendChild(mainDiv)
+        //                 closeForm()
+        //             }
+        //         })
+        //     }
+
+        // }
+        function storePageDescription(e, el) {
+            e.preventDefault();
+
+            let size_input = document.getElementById('size_input');
+            let direction_input = document.getElementById('direction_input');
+            let createPdRequire = document.querySelectorAll('.createPdRequire');
+            let parentPDs = document.querySelectorAll('.parentPDs');
+
+            let array = [];
+            let errorText = "";
+            let flag = true;
+
             createPdRequire.forEach((item) => {
                 if (item.value == "") {
-                    item.classList.add('border-1')
-                    item.classList.add('border-red-500')
-                    item.parentElement.children[0].classList.remove('opacity-0')
-                    flag = false
+                    item.classList.add('border-1');
+                    item.classList.add('border-red-500');
+                    item.parentElement.children[0].classList.remove('opacity-0');
+                    flag = false;
                 }
-            })
+            });
 
             parentPDs.forEach((pd) => {
-                let datas = [pd.children[1].getAttribute('data-size'), pd.children[3].getAttribute('data-direction')]
-                array.push(datas)
-            })
+                let datas = [
+                    pd.children[1].getAttribute('data-size'),
+                    pd.children[3].getAttribute('data-direction')
+                ];
+                array.push(datas);
+            });
+
             if (flag) {
-                createDescription.children[0].classList.remove('hidden')
-                createDescription.children[0].classList.add('flex')
+                createDescription.children[0].classList.remove('hidden');
+                createDescription.children[0].classList.add('flex');
+
                 createDescription.children[0].innerHTML = `
-                <div class="loading-wave">
-                    <div class="loading-bar"></div>
-                    <div class="loading-bar"></div>
-                    <div class="loading-bar"></div>
-                    <div class="loading-bar"></div>
+                    <div class="loading-wave">
+                        <div class="loading-bar"></div>
+                        <div class="loading-bar"></div>
+                        <div class="loading-bar"></div>
+                        <div class="loading-bar"></div>
                     </div>
-                    `
+                `;
+
                 $.ajaxSetup({
                     headers: {
                         'X-CSRF-TOKEN': "{{ csrf_token() }}"
                     }
-                })
+                });
 
                 $.ajax({
                     url: "{{ route('PD.store') }}",
@@ -3674,30 +4871,35 @@
                         'datas': array[0],
                         'page_id': "{{ $page->id }}",
                     },
+
                     success: function (response) {
-                        console.log(response)
-                        console.log(response.descriptionStyle[0] + ' store style')
-                        console.log(response.descriptionStyle[1] + ' store style')
-                        createDescription.children[0].classList.remove('flex')
-                        createDescription.children[0].classList.add('hidden')
-                        page_description_title_create.value = ""
-                        size_input.value = ""
-                        direction_input.value = ""
-                        parentPDs.innerHTML = ""
+                        createDescription.children[0].classList.remove('flex');
+                        createDescription.children[0].classList.add('hidden');
 
-                        let mainDiv = document.createElement('div')
-                        mainDiv.className = "lg:py-2"
-                        let element = `
-                            <div class="text-gray-800 ${response.descriptionStyle[0]} ${response.descriptionStyle[1]} cursor-pointer viewDescriptionPage" onclick='editDescription("${response.description.id}" ,"${response.descriptionStyle[0]}" ,"${response.descriptionStyle[1]}" , "${response.block.id}" , this)' data-view-pd-id="${response.description.id}">${response.description.description}</div>
-                        `
-                        mainDiv.innerHTML = element
-                        pd.appendChild(mainDiv)
-                        closeForm()
+                        page_description_title_create.value = "";
+                        size_input.value = "";
+                        direction_input.value = "";
+                        parentPDs.innerHTML = "";
+
+                        let mainDiv = document.createElement('div');
+                        mainDiv.className = "lg:py-2";
+
+                        mainDiv.innerHTML = `
+                            <div class="text-gray-800 ${response.descriptionStyle[0]} ${response.descriptionStyle[1]} cursor-pointer viewDescriptionPage in-fa"
+                                onclick='editDescription("${response.description.id}", "${response.descriptionStyle[0]}", "${response.descriptionStyle[1]}", "${response.block.id}", this)'
+                                data-view-pd-id="${response.block.id}">
+                                ${response.description.description}
+                            </div>
+                        `;
+
+                        pd.appendChild(mainDiv);
+
+                        closeForm();
                     }
-                })
+                });
             }
-
         }
+
 
 
 
