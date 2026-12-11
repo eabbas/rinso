@@ -218,7 +218,7 @@ $ids = $isLoggedIn
                                 <div class="px-3 py-3 border-b border-slate-100">
                                     <p class="text-sm font-bold text-[#142033]">
 
-                                        {{ Auth::user()->name || Auth::user->family ? Auth::user()?->name . ' ' . Auth::user()?->family : Auth::user()->phoneNumber }}
+                                        {{ Auth::user()->name || Auth::user()->family ? Auth::user()?->name . ' ' . Auth::user()?->family : Auth::user()->phoneNumber }}
 
                                     </p>
                                     <p class="text-xs text-slate-400 mt-1">
