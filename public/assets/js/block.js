@@ -181,7 +181,7 @@
             groupContactus.classList.add('scale-95', 'opacity-0', 'invisible');
         }
 
-        contactusForm.classList.remove('invisible', 'opacity-0', 'top-full');
+        contactusForm.classList.remove('invisible', 'opacity-0');
         contactusForm.classList.add('top-0');
 
         contactusInput.innerHTML = `
@@ -230,17 +230,17 @@
 
     function addFontSize() {
         const chooser = document.querySelector('#pageDescriptionSize');
-        PdForm?.classList.add('invisible', 'opacity-0', 'top-full');
+        PdForm?.classList.add('invisible', 'opacity-0');
         // PdForm?.classList.remove('top-0', '-translate-y-1/4');
-        chooser?.classList.remove('invisible', 'opacity-0', 'top-full');
+        chooser?.classList.remove('invisible', 'opacity-0');
         // chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
     function addFontDirection() {
         const chooser = document.querySelector('#pageDescriptionDirection');
-        PdForm?.classList.add('invisible', 'opacity-0', 'top-full');
+        PdForm?.classList.add('invisible', 'opacity-0');
         // PdForm?.classList.remove('top-0', '-translate-y-1/4');
-        chooser?.classList.remove('invisible', 'opacity-0', 'top-full');
+        chooser?.classList.remove('invisible', 'opacity-0');
         // chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
@@ -411,14 +411,14 @@
     function addFontSizeEdit() {
         const chooser = document.querySelector('#pageDescriptionSizeEdit');
         pdEditForm?.classList.add('invisible', 'opacity-0');
-        chooser?.classList.remove('invisible', 'opacity-0', 'top-full');
+        chooser?.classList.remove('invisible', 'opacity-0');
         // chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
     function addFontDirectionEdit() {
         const chooser = document.querySelector('#pageDescriptionDirectionEdit');
         pdEditForm?.classList.add('invisible', 'opacity-0');
-        chooser?.classList.remove('invisible', 'opacity-0', 'top-full');
+        chooser?.classList.remove('invisible', 'opacity-0');
         // chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
