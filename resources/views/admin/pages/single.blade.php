@@ -824,7 +824,7 @@
 
                         {{-- create social media --}}
                         <form action="{{ route('socialAddress.store') }}" method="post" enctype='multipart/form-data'
-                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute right-0 top-full form px-5"
+                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 form px-5"
                             id="socialMediaForm">
                             <div
                                 class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg">
@@ -997,7 +997,7 @@
 
 
                         <form action="{{ route('siteLink.store') }}" method="post" enctype='multipart/form-data'
-                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-full form px-5 createSiteLink"
+                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 absolute form px-5 createSiteLink"
                             id="siteLinkForm">
                             <div
                                 class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createSiteLink z-50">
@@ -1034,7 +1034,7 @@
 
                         {{-- create FAQ --}}
                         <form action="{{ route('FAQ.store') }}" method="post" enctype='multipart/form-data'
-                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 top-0 right-0 absolute top-full top form px-5 max-h-[450px] lg:max-h-[400px] overflow-y-auto [&::webkit-scrollbar]:hidden createFaq"
+                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 top-1/2 -translate-y-1/2 right-1/2 translate-x-1/2 absolute form px-5 max-h-[450px] lg:max-h-[400px] overflow-y-auto [&::webkit-scrollbar]:hidden createFaq"
                             id="FaqForm">
                             <div
                                 class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createFaq z-50">
@@ -1253,7 +1253,7 @@
                         </form>
                         {{-- add contactus group end --}}
                         {{-- create contactUs --}}
-                        <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 right-0 form px-5 createContactus"
+                        <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/2 right-1/2 -translate-y-1/2 translate-x-1/2 form px-5 createContactus"
                             id="contacts">
                             <div
                                 class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createContactus z-50">
@@ -3186,7 +3186,8 @@
 
                     // viewTitles.forEach((element) => {
                     //     if (element.getAttribute('data-view-FAQ-id') == blockId.value) {
-                    (el.closest('.page-item') || el.parentElement.parentElement).remove()
+                    // (el.closest('.page-item') || el.parentElement.parentElement).remove()
+                    el.closest('.page-item').remove()
                     //     }
                     // })
                     closeForm()
@@ -3914,7 +3915,8 @@
                 },
                 success: function(datas) {
                     console.log(datas)
-                    el.parentElement.parentElement.parentElement.remove()
+                    // el.parentElement.parentElement.parentElement.remove()
+                    el.closest('.contactusBox').parentElement.remove()
                 },
                 error: function() {
                     alert('خطا در بارگیری اطلاعات')
