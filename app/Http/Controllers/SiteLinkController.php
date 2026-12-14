@@ -16,17 +16,13 @@ class SiteLinkController extends Controller
 
     public function store(Request $request)
     {
-        // $path = null;
-        // if (isset($reqeust->icon_path)) {
-        //     $name = $request->icon_path->getClientOriginalName();
-        //     $fullName = time() . '_' . $name;
-        //     $path = $request->icon_path->storeAs('socialMedia', $fullName, 'public');
-        // }
+        $page = pages::find($request->page_id);
         $id = site_link::insertGetId([
             'address' => 'https://' . $request->address,
             'user_id' => Auth::id(),
             'title' => $request->title,
             'page_id' => $request->page_id,
+            'sort_order' => $page->nextSortOrder(),
             // 'icon_path' => $path
         ]);
         $data = site_link::find($id);

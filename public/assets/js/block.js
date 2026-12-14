@@ -55,32 +55,32 @@
 
     function addSocialMedia() {
         group?.classList.add('scale-95', 'opacity-0', 'invisible');
-        socialMediaForm?.classList.remove('invisible', 'opacity-0', 'top-full');
-        socialMediaForm?.classList.add('top-0', 'translate-y-1/4');
+        socialMediaForm?.classList.remove('invisible', 'opacity-0');
+        // socialMediaForm?.classList.add('top-0', 'translate-y-1/4');
     }
 
     function addLink() {
         group?.classList.add('scale-95', 'opacity-0', 'invisible');
-        siteLinkForm?.classList.remove('invisible', 'opacity-0', 'top-full');
-        siteLinkForm?.classList.add('top-0');
+        siteLinkForm?.classList.remove('invisible', 'opacity-0');
+        // siteLinkForm?.classList.add('top-0');
     }
 
     function addFaq() {
         group?.classList.add('scale-95', 'opacity-0', 'invisible');
-        faqForm?.classList.remove('invisible', 'opacity-0', 'top-full');
-        faqForm?.classList.add('top-0', 'translate-y-1/6');
+        faqForm?.classList.remove('invisible', 'opacity-0');
+        // faqForm?.classList.add('top-0', 'translate-y-1/6');
     }
 
     function addContactUs() {
         group?.classList.add('scale-95', 'opacity-0', 'invisible');
-        contactusDiv?.classList.remove('invisible', 'opacity-0', 'top-full');
-        contactusDiv?.classList.add('top-0', '-translate-y-1/4');
+        contactusDiv?.classList.remove('invisible', 'opacity-0');
+        // contactusDiv?.classList.add('top-0', '-translate-y-1/4');
     }
 
     function addDescription() {
         group?.classList.add('scale-95', 'opacity-0', 'invisible');
-        pdForm?.classList.remove('invisible', 'opacity-0', 'top-full');
-        pdForm?.classList.add('top-0', '-translate-y-1/4');
+        pdForm?.classList.remove('invisible', 'opacity-0');
+        // pdForm?.classList.add('top-0', '-translate-y-1/4');
     }
 
     let forms = document.querySelectorAll('.form')
@@ -93,8 +93,8 @@
         document.querySelectorAll('.form').forEach((form) => {
             form.classList.add('invisible', 'opacity-0');
             form.classList.remove(
-                '-translate-y-1/4',
-                'translate-y-1/4',
+                // '-translate-y-1/4',
+                // 'translate-y-1/4',
                 'translate-y-1/6'
             );
         });
@@ -231,17 +231,17 @@
     function addFontSize() {
         const chooser = document.querySelector('#pageDescriptionSize');
         PdForm?.classList.add('invisible', 'opacity-0', 'top-full');
-        PdForm?.classList.remove('top-0', '-translate-y-1/4');
+        // PdForm?.classList.remove('top-0', '-translate-y-1/4');
         chooser?.classList.remove('invisible', 'opacity-0', 'top-full');
-        chooser?.classList.add('top-0', '-translate-y-1/4');
+        // chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
     function addFontDirection() {
         const chooser = document.querySelector('#pageDescriptionDirection');
         PdForm?.classList.add('invisible', 'opacity-0', 'top-full');
-        PdForm?.classList.remove('top-0', '-translate-y-1/4');
+        // PdForm?.classList.remove('top-0', '-translate-y-1/4');
         chooser?.classList.remove('invisible', 'opacity-0', 'top-full');
-        chooser?.classList.add('top-0', '-translate-y-1/4');
+        // chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
     // function sizeCreate(state){
@@ -368,7 +368,7 @@
         pdForm.classList.remove('opacity-0')
         pdForm.classList.remove('top-full')
         pdForm.classList.add('top-0')
-        pdForm.classList.add('-translate-y-1/4')
+        // pdForm.classList.add('-translate-y-1/4')
     }
 
     function directionCreate(state) {
@@ -401,7 +401,7 @@
         pdForm.classList.remove('opacity-0')
         pdForm.classList.remove('top-full')
         pdForm.classList.add('top-0')
-        pdForm.classList.add('-translate-y-1/4')
+        // pdForm.classList.add('-translate-y-1/4')
     }
 
 
@@ -412,14 +412,14 @@
         const chooser = document.querySelector('#pageDescriptionSizeEdit');
         pdEditForm?.classList.add('invisible', 'opacity-0');
         chooser?.classList.remove('invisible', 'opacity-0', 'top-full');
-        chooser?.classList.add('top-0', '-translate-y-1/4');
+        // chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
     function addFontDirectionEdit() {
         const chooser = document.querySelector('#pageDescriptionDirectionEdit');
         pdEditForm?.classList.add('invisible', 'opacity-0');
         chooser?.classList.remove('invisible', 'opacity-0', 'top-full');
-        chooser?.classList.add('top-0', '-translate-y-1/4');
+        // chooser?.classList.add('top-0', '-translate-y-1/4');
     }
 
     function sizeCreateEdit(state) {

@@ -58,9 +58,7 @@ return new class extends Migration
         if (! Schema::hasTable('business_lead_referrals')) {
             Schema::create('business_lead_referrals', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('business_lead_id')
-                    ->constrained('business_leads')
-                    ->cascadeOnDelete();
+                $table->integer('business_lead_id');
                 $table->string('name')->nullable();
                 $table->timestamps();
             });

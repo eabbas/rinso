@@ -61,18 +61,66 @@ use App\Http\Controllers\SearchController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\savePreviousUrl;
 
+// use App\Models\pages;
+// use App\Models\social_address;
+// use App\Models\site_link;
+// use App\Models\page_blocks;
+// use App\Models\page_description;
+
 Route::get('/form/{team?}', [BusinessLeadController::class, 'create'])->name('business-leads.create');
 Route::post('/store', [BusinessLeadController::class, 'store'])->name('business-leads.store');
 Route::get('/business-leads-index', [BusinessLeadController::class, 'index'])->name('business-leads.index')->middleware(AdminMiddleware::class);
 Route::get('/business-leads/{businessLead}', [BusinessLeadController::class, 'show'])->name('business-leads.show')->middleware(AdminMiddleware::class);
 Route::get('/aboutUs', [AboutUsController::class, 'clientList'])->name('aboutUs.clientList');
 
+// Route::get('/fttest', function () {
+//     $pages = pages::all();
 
-Route::get('/fttest', function () {
-    Schema::table('business_leads', function (Blueprint $table) {
-        $table->string('team')->nullable()->after('job_title');
-    });
-});
+//     foreach ($pages as $page) {
+//         $n = 0;
+
+//         // ۱) شبکه‌های اجتماعی
+//         $socials = social_address::where('page_id', $page->id)->orderBy('sort_order')->orderBy('id')->get();
+//         foreach ($socials as $item) {
+//             $item->sort_order = $n;
+//             $item->save();
+//             $n = $n + 1;
+//         }
+
+//         // ۲) لینک‌ها
+//         $links = site_link::where('page_id', $page->id)->orderBy('sort_order')->orderBy('id')->get();
+//         foreach ($links as $item) {
+//             $item->sort_order = $n;
+//             $item->save();
+//             $n = $n + 1;
+//         }
+
+//         // ۳) سوالات متداول
+//         $faqs = page_blocks::where('page_id', $page->id)->where('type', 'FAQS')->orderBy('sort_order')->orderBy('id')->get();
+//         foreach ($faqs as $item) {
+//             $item->sort_order = $n;
+//             $item->save();
+//             $n = $n + 1;
+//         }
+
+//         // ۴) تماس
+//         $contacts = page_blocks::where('page_id', $page->id)->where('type', 'pageContactus')->orderBy('sort_order')->orderBy('id')->get();
+//         foreach ($contacts as $item) {
+//             $item->sort_order = $n;
+//             $item->save();
+//             $n = $n + 1;
+//         }
+
+//         // ۵) توضیح‌ها
+//         $blockIds = page_blocks::where('page_id', $page->id)->pluck('id');
+//         $descriptions = page_description::whereIn('block_id', $blockIds)->orderBy('id')->get();
+//         foreach ($descriptions as $item) {
+//             $item->sort_order = $n;
+//             $item->save();
+//             $n = $n + 1;
+//         }
+//     }
+// });
 
 // Route::view('/form', 'client.crm.form');
 
@@ -454,9 +502,9 @@ Route::group([
         Route::get('/delete', 'deleteColor')->name('deleteColor');
     });
     Route::group([
-        'prefix'=>'paginate-count',
-        'as'=>'paginate.'
-    ], function(){
+        'prefix' => 'paginate-count',
+        'as' => 'paginate.'
+    ], function () {
         Route::get('/set-count', 'paginationSetting')->name('countCreate');
         Route::post('/store-count', 'storePaginationCount')->name('storeCount');
     });

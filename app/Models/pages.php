@@ -56,31 +56,64 @@ class pages extends Model
     return $this->hasMany(page_contactus::class, 'page_id');
   }
 
-  public function category(){
+  public function category()
+  {
     return $this->belongsTo(page_category::class, 'category_id');
   }
 
   public function socialAddresses()
   {
-      return $this->hasMany(social_address::class, 'page_id')
-          ->orderBy('sort_order');
+    return $this
+      ->hasMany(social_address::class, 'page_id')
+      ->orderBy('sort_order');
   }
 
   public function siteLinks()
   {
-      return $this->hasMany(site_link::class, 'page_id')
-          ->orderBy('sort_order');
+    return $this
+      ->hasMany(site_link::class, 'page_id')
+      ->orderBy('sort_order');
   }
 
   public function page_blocks()
   {
-      return $this->hasMany(page_blocks::class, 'page_id')
-          ->orderBy('sort_order');
+    return $this
+      ->hasMany(page_blocks::class, 'page_id')
+      ->orderBy('sort_order');
   }
 
   public function FAQs()
   {
-      return $this->hasMany(FAQ::class, 'page_id')
-          ->orderBy('sort_order', 'asc');
+    return $this
+      ->hasMany(FAQ::class, 'page_id')
+      ->orderBy('sort_order', 'asc');
+  }
+
+  public function nextSortOrder()
+  {
+    $max = -1;
+
+    $a = social_address::where('page_id', $this->id)->max('sort_order');
+    if ($a !== null && $a > $max) {
+      $max = $a;
+    }
+
+    $b = site_link::where('page_id', $this->id)->max('sort_order');
+    if ($b !== null && $b > $max) {
+      $max = $b;
+    }
+
+    $c = page_blocks::where('page_id', $this->id)->max('sort_order');
+    if ($c !== null && $c > $max) {
+      $max = $c;
+    }
+
+    $blockIds = page_blocks::where('page_id', $this->id)->pluck('id');
+    $d = page_description::whereIn('block_id', $blockIds)->max('sort_order');
+    if ($d !== null && $d > $max) {
+      $max = $d;
+    }
+
+    return $max + 1;
   }
 }

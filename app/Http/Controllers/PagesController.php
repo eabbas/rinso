@@ -9,6 +9,7 @@ use App\Models\intro_product;
 use App\Models\page_blocks;
 use App\Models\page_category;
 use App\Models\page_contactus;
+use App\Models\page_description;
 use App\Models\pages;
 use App\Models\site_link;
 use App\Models\social_address;
@@ -235,13 +236,13 @@ class pagesController extends Controller
     {
         $socialMedias = socialMedia::all();
 
-        $introCats = $page->introCats()
+        $introCats = $page
+            ->introCats()
             ->where('title', '!=', 'بدون دسته بندی')
-          
             ->get();
 
-        $introPros = $page->introPros()
-          
+        $introPros = $page
+            ->introPros()
             ->get();
 
         return view('admin.pages.single', [
@@ -406,196 +407,136 @@ class pagesController extends Controller
         return response()->json(['flag' => $flag]);
     }
 
-    // public function updateOrder(Request $request)
-    // {
-      
-    // $userId = $request->userId;
-    //     $request->validate([
-    //         'page_id' => 'required|integer',
-    //         'type' => 'required',
-    //         'items' => 'required|array',
-    //         'items.*' => 'required|integer',
-    //     ]);
+    // این متد را در همان کنترلر قبلی جایگزین کن.
 
-    //     $page = pages::where('id', $request->page_id)
-    //         ->where('user_id', $userId)
-    //         ->firstOrFail();
+    public function updateOrder(Request $request)
+    {
+        // الان از JS با نام userId (غلط املایی uesrId برطرف شد) می‌آید.
+        // امن‌تر: روت را داخل web.php و زیر middleware('auth') ببر و این خط را به Auth::id() تغییر بده
+        // تا کاربر نتواند userId دیگری بفرستد.
+        $userId = $request->userId;  // امن‌تر: Auth::id();
 
-    //     // مرتب‌سازی شبکه‌های اجتماعی
-    //     if ($request->type == 'social') {
-    //         foreach ($request->items as $index => $id) {
-    //             social_address::where('id', $id)
-    //                 ->where('page_id', $page->id)
-    //                 ->update([
-    //                     'sort_order' => $index
-    //                 ]);
-    //         }
-    //     }
-    //     // مرتب‌سازی لینک‌های سایت
-    //     elseif ($request->type == 'site') {
-    //         foreach ($request->items as $index => $id) {
-    //             site_link::where('id', $id)
-    //                 ->where('page_id', $page->id)
-    //                 ->update([
-    //                     'sort_order' => $index
-    //                 ]);
-    //         }
-    //     }
-    //     // مرتب‌سازی سکشن‌های FAQ
-    //     elseif ($request->type == 'blocks') {
-    //         foreach ($request->items as $index => $id) {
-    //             page_blocks::where('id', $id)
-    //                 ->where('page_id', $page->id)
-    //                 ->where('type', 'FAQS')
-    //                 ->update([
-    //                     'sort_order' => $index
-    //                 ]);
-    //         }
-    //     }
-    //     // مرتب‌سازی سؤالات FAQ
-    //     elseif ($request->type == 'faq') {
-    //         $block = page_blocks::where('id', $request->block_id)
-    //             ->where('page_id', $page->id)
-    //             ->where('type', 'FAQS')
-    //             ->firstOrFail();
+        $request->validate([
+            'page_id' => 'required|integer',
+            'type' => 'required|string',
+            'block_id' => 'nullable|integer',
+            'items' => 'required|array',
+            'items.*' => 'required|integer',
+        ]);
 
-    //         foreach ($request->items as $index => $id) {
-    //             FAQ::where('id', $id)
-    //                 ->where('block_id', $block->id)
-    //                 ->update([
-    //                     'sort_order' => $index
-    //                 ]);
-    //         }
-    //     }
-    //     // مرتب‌سازی سکشن‌های اطلاعات تماس
-    //     elseif ($request->type == 'contactus_blocks') {
-    //         foreach ($request->items as $index => $id) {
-    //             page_blocks::where('id', $id)
-    //                 ->where('page_id', $page->id)
-    //                 ->where('type', 'pageContactus')
-    //                 ->update([
-    //                     'sort_order' => $index
-    //                 ]);
-    //         }
-    //     }
-    //     // مرتب‌سازی اطلاعات تماس
-    //     elseif ($request->type == 'contactus') {
-    //         $block = page_blocks::where('id', $request->block_id)
-    //             ->where('page_id', $page->id)
-    //             ->where('type', 'pageContactus')
-    //             ->firstOrFail();
+        $page = pages::where('id', $request->page_id)
+            ->where('user_id', $userId)
+            ->firstOrFail();
 
-    //         foreach ($request->items as $index => $id) {
-    //             page_contactus::where('id', $id)
-    //                 ->where('block_id', $block->id)
-    //                 ->update([
-    //                     'sort_order' => $index
-    //                 ]);
-    //         }
-    //     } else {
-    //         return response()->json([
-    //             'status' => false,
-    //             'message' => 'نوع مرتب‌سازی نامعتبر است.'
-    //         ], 400);
-    //     }
-
-    //     return response()->json([
-    //         'status' => true,
-    //         'message' => 'ترتیب با موفقیت ذخیره شد.'
-    //     ]);
-    // }
-    // کنترلر: متد updateOrder (جایگزین متد قبلی)
-// این متد را در همان کنترلر قبلی جایگزین کن.
-
-public function updateOrder(Request $request)
-{
-    // الان از JS با نام userId (غلط املایی uesrId برطرف شد) می‌آید.
-    // امن‌تر: روت را داخل web.php و زیر middleware('auth') ببر و این خط را به Auth::id() تغییر بده
-    // تا کاربر نتواند userId دیگری بفرستد.
-    $userId = $request->userId;          // امن‌تر: Auth::id();
-
-    $request->validate([
-        'page_id'  => 'required|integer',
-        'type'     => 'required|string',
-        'block_id' => 'nullable|integer',
-        'items'    => 'required|array',
-        'items.*'  => 'required|integer',
-    ]);
-
-    $page = pages::where('id', $request->page_id)
-        ->where('user_id', $userId)
-        ->firstOrFail();
-
-    // مرتب‌سازی شبکه‌های اجتماعی
-    if ($request->type == 'social') {
-        foreach ($request->items as $index => $id) {
-            social_address::where('id', $id)
-                ->where('page_id', $page->id)
-                ->update(['sort_order' => $index]);
+        // مرتب‌سازی شبکه‌های اجتماعی
+        if ($request->type == 'social') {
+            foreach ($request->items as $index => $id) {
+                social_address::where('id', $id)
+                    ->where('page_id', $page->id)
+                    ->update(['sort_order' => $index]);
+            }
         }
-    }
-    // مرتب‌سازی لینک‌های سایت
-    elseif ($request->type == 'site') {
-        foreach ($request->items as $index => $id) {
-            site_link::where('id', $id)
-                ->where('page_id', $page->id)
-                ->update(['sort_order' => $index]);
+        // مرتب‌سازی لینک‌های سایت
+        elseif ($request->type == 'site') {
+            foreach ($request->items as $index => $id) {
+                site_link::where('id', $id)
+                    ->where('page_id', $page->id)
+                    ->update(['sort_order' => $index]);
+            }
         }
-    }
-    // مرتب‌سازی سکشن‌های FAQ
-    elseif ($request->type == 'blocks') {
-        foreach ($request->items as $index => $id) {
-            page_blocks::where('id', $id)
+        // مرتب‌سازی سکشن‌های FAQ
+        elseif ($request->type == 'blocks') {
+            foreach ($request->items as $index => $id) {
+                page_blocks::where('id', $id)
+                    ->where('page_id', $page->id)
+                    ->where('type', 'FAQS')
+                    ->update(['sort_order' => $index]);
+            }
+        }
+        // مرتب‌سازی سؤالات FAQ
+        elseif ($request->type == 'faq') {
+            $block = page_blocks::where('id', $request->block_id)
                 ->where('page_id', $page->id)
                 ->where('type', 'FAQS')
-                ->update(['sort_order' => $index]);
-        }
-    }
-    // مرتب‌سازی سؤالات FAQ
-    elseif ($request->type == 'faq') {
-        $block = page_blocks::where('id', $request->block_id)
-            ->where('page_id', $page->id)
-            ->where('type', 'FAQS')
-            ->firstOrFail();
+                ->firstOrFail();
 
-        foreach ($request->items as $index => $id) {
-            FAQ::where('id', $id)
-                ->where('block_id', $block->id)
-                ->update(['sort_order' => $index]);
+            foreach ($request->items as $index => $id) {
+                FAQ::where('id', $id)
+                    ->where('block_id', $block->id)
+                    ->update(['sort_order' => $index]);
+            }
         }
-    }
-    // مرتب‌سازی سکشن‌های اطلاعات تماس
-    elseif ($request->type == 'contactus_blocks') {
-        foreach ($request->items as $index => $id) {
-            page_blocks::where('id', $id)
+        // مرتب‌سازی سکشن‌های اطلاعات تماس
+        elseif ($request->type == 'contactus_blocks') {
+            foreach ($request->items as $index => $id) {
+                page_blocks::where('id', $id)
+                    ->where('page_id', $page->id)
+                    ->where('type', 'pageContactus')
+                    ->update(['sort_order' => $index]);
+            }
+        }
+        // مرتب‌سازی اطلاعات تماس
+        elseif ($request->type == 'contactus') {
+            $block = page_blocks::where('id', $request->block_id)
                 ->where('page_id', $page->id)
                 ->where('type', 'pageContactus')
-                ->update(['sort_order' => $index]);
+                ->firstOrFail();
+
+            foreach ($request->items as $index => $id) {
+                page_contactus::where('id', $id)
+                    ->where('block_id', $block->id)
+                    ->update(['sort_order' => $index]);
+            }
+        } else {
+            return response()->json([
+                'status' => false,
+                'message' => 'نوع مرتب‌سازی نامعتبر است.'
+            ], 400);
         }
+
+        return response()->json([
+            'status' => true,
+            'message' => 'ترتیب با موفقیت ذخیره شد.'
+        ]);
     }
-    // مرتب‌سازی اطلاعات تماس
-    elseif ($request->type == 'contactus') {
-        $block = page_blocks::where('id', $request->block_id)
-            ->where('page_id', $page->id)
-            ->where('type', 'pageContactus')
+
+    public function updateItemsOrder(Request $request)
+    {
+        $userId = $request->userId;
+
+        $request->validate([
+            'page_id' => 'required|integer',
+            'items' => 'required|array',
+        ]);
+
+        // صفحه باید مال همین کاربر باشد
+        $page = pages::where('id', $request->page_id)
+            ->where('user_id', $userId)
             ->firstOrFail();
 
-        foreach ($request->items as $index => $id) {
-            page_contactus::where('id', $id)
-                ->where('block_id', $block->id)
-                ->update(['sort_order' => $index]);
+        $blockIds = page_blocks::where('page_id', $page->id)->pluck('id');
+
+        // items به ترتیب از بالا به پایین می‌آید؛ $index همان شماره‌ی ردیف است
+        foreach ($request->items as $index => $item) {
+            $type = $item['type'];
+            $id = $item['id'];
+
+            if ($type == 'social') {
+                social_address::where('id', $id)->where('page_id', $page->id)->update(['sort_order' => $index]);
+            } elseif ($type == 'site') {
+                site_link::where('id', $id)->where('page_id', $page->id)->update(['sort_order' => $index]);
+            } elseif ($type == 'faq') {
+                page_blocks::where('id', $id)->where('page_id', $page->id)->where('type', 'FAQS')->update(['sort_order' => $index]);
+            } elseif ($type == 'contactus') {
+                page_blocks::where('id', $id)->where('page_id', $page->id)->where('type', 'pageContactus')->update(['sort_order' => $index]);
+            } elseif ($type == 'description') {
+                page_description::where('id', $id)->whereIn('block_id', $blockIds)->update(['sort_order' => $index]);
+            }
         }
-    } else {
+
         return response()->json([
-            'status'  => false,
-            'message' => 'نوع مرتب‌سازی نامعتبر است.'
-        ], 400);
+            'status' => true,
+            'message' => 'ترتیب با موفقیت ذخیره شد.'
+        ]);
     }
-
-    return response()->json([
-        'status'  => true,
-        'message' => 'ترتیب با موفقیت ذخیره شد.'
-    ]);
-}
-
 }
