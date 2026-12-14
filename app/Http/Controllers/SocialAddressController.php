@@ -18,11 +18,13 @@ class SocialAddressController extends Controller
 
     public function store(Request $request)
     {
+        $page = pages::find($request->page_id);
         $socialAddress = social_address::insertGetId([
             'socialMedia_id' => $request->socialMedia_id,
             'user_id' => Auth::id(),
             'page_id' => $request->page_id,
             'username' => $request->userName,
+            'sort_order' => $page->nextSortOrder(),
         ]);
         $data['address'] = social_address::find($socialAddress);
         $data['socialMedia'] = socialMedia::find($request->socialMedia_id);

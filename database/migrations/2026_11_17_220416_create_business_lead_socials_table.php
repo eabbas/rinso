@@ -12,9 +12,7 @@ return new class extends Migration
         Schema::create('business_lead_socials', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('business_lead_id')
-                ->constrained()
-                ->cascadeOnDelete();
+            $table->integer('business_lead_id');
 
             $table->string('platform', 50);
             $table->string('address');

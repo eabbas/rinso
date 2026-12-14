@@ -16,10 +16,12 @@ class FAQController extends Controller
     }
     public function store(Request $request)
     {
+        $page = pages::find($request->page_id);
         $page_block_id = page_blocks::insertGetId([
             'title' => $request->title,
             'page_id' => $request->page_id,
-            'type'=>'FAQS'
+            'type'=>'FAQS',
+            'sort_order' => $page->nextSortOrder(),
         ]);
 
         $blockTitle = page_blocks::find($page_block_id);

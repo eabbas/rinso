@@ -44,6 +44,7 @@ Route::get('/order/delete/{order}/{user?}/{career?}', [OrderController::class, '
 Route::get('/menu/showMenuClient/{menu}', [MenuController::class, 'showMenuClient']);
 Route::post('/checkUserName', [PagesController::class, 'checkUserName']);
 Route::post('/checkUserNameFromEdit', [PagesController::class, 'checkUserNameFromEdit']);
+Route::post('/pages/update-items-order', [PagesController::class, 'updateItemsOrder']);
 
 Route::post('/updatePageCategory/{category}', [PageCategoryController::class, 'update']);
 Route::get('/deletePageCategory/{category}', [PageCategoryController::class, 'delete']);

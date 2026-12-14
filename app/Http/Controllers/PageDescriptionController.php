@@ -5,12 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\page_blocks;
 use App\Models\page_description;
+use App\Models\pages;
 
 class PageDescriptionController extends Controller
 {
     public function store(Request $request)
     {
         // return response()->json($request->all());
+        $page = pages::find($request->page_id);
         $page_block_id = page_blocks::insertGetId([
             'title' => 'متن یا توضیح',
             'page_id' => $request->page_id,
@@ -23,7 +25,8 @@ class PageDescriptionController extends Controller
             'description' => $request->description,
             'style' => json_encode($request->datas),
             'page_id' => $request->page_id,
-            'block_id' => $page_block_id
+            'block_id' => $page_block_id,
+            'sort_order' => $page->nextSortOrder(),
         ]);
 
         $descriptionStyle = json_decode($description['style']);

@@ -5,7 +5,7 @@
 @section('content')
 
     {{--    <div class="2xl:container w-11/12 lg:max-w-xl mb-10 mx-auto"> --}}
-    <div class="2xl:w-max-130 w-11/12 lg:max-w-xl mb-10 mx-auto">
+    <div class="2xl:w-max-130 w-11/12 lg:max-w-xl mb-10 mx-auto pt-10">
         <div class="w-full flex flex-col relative">
             <div class="flex flex-row justify-end items-center gap-3 lg:gap-5">
                 <div class="w-full">
@@ -144,9 +144,66 @@
                     </div>
                 @endif
                 
-                @if (count($page->socialAddresses))
-                    <div class="w-full flex flex-col gap-3 lg:gap-5" id="socialLinks">
-                        @foreach ($page->socialAddresses as $item)
+                @php
+                    /*
+                     * تمام آیتم‌های قابل مرتب‌سازی صفحه در یک مجموعه قرار می‌گیرند.
+                     * ترتیب این مجموعه از sort_order ذخیره‌شده در دیتابیس گرفته می‌شود.
+                     */
+                    $orderedPageItems = collect();
+
+                    foreach ($page->socialAddresses as $socialAddress) {
+                        $orderedPageItems->push([
+                            'kind' => 'social',
+                            'sort_order' => $socialAddress->sort_order,
+                            'item' => $socialAddress,
+                        ]);
+                    }
+
+                    foreach ($page->siteLinks as $siteLink) {
+                        $orderedPageItems->push([
+                            'kind' => 'site',
+                            'sort_order' => $siteLink->sort_order,
+                            'item' => $siteLink,
+                        ]);
+                    }
+
+                    foreach ($page->page_blocks as $pageBlock) {
+                        if ($pageBlock->type === 'FAQS') {
+                            $orderedPageItems->push([
+                                'kind' => 'faq',
+                                'sort_order' => $pageBlock->sort_order,
+                                'item' => $pageBlock,
+                            ]);
+                        } elseif ($pageBlock->type === 'pageContactus') {
+                            $orderedPageItems->push([
+                                'kind' => 'contactus',
+                                'sort_order' => $pageBlock->sort_order,
+                                'item' => $pageBlock,
+                            ]);
+                        }
+
+                        foreach ($pageBlock->page_descriptions as $description) {
+                            $orderedPageItems->push([
+                                'kind' => 'description',
+                                'sort_order' => $description->sort_order,
+                                'item' => $description,
+                                'block' => $pageBlock,
+                            ]);
+                        }
+                    }
+
+                    $orderedPageItems = $orderedPageItems
+                        ->sortBy(fn ($item) => $item['sort_order'] ?? 0)
+                        ->values();
+
+                    $shownSectionIds = [];
+                @endphp
+
+                @foreach ($orderedPageItems as $orderedItem)
+                    @if ($orderedItem['kind'] === 'social')
+                        @php $item = $orderedItem['item']; @endphp
+                        <div class="w-full flex flex-col gap-3 lg:gap-5" @if (!in_array('socialLinks', $shownSectionIds)) id="socialLinks" @endif>
+                            @php $shownSectionIds[] = 'socialLinks'; @endphp
                             <div class="lg:py-2">
                                 <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center">
                                     ورود به {{ $item->socialMedia->title }}
@@ -160,12 +217,12 @@
                                     </a>
                                 </div>
                             </div>
-                        @endforeach
-                    </div>
-                @endif
-                @if (count($page->siteLinks))
-                    <div class="w-full flex flex-col gap-3 lg:gap-5" id="siteLinks">
-                        @foreach ($page->siteLinks as $siteLink)
+                        </div>
+
+                    @elseif ($orderedItem['kind'] === 'site')
+                        @php $siteLink = $orderedItem['item']; @endphp
+                        <div class="w-full flex flex-col gap-3 lg:gap-5" @if (!in_array('siteLinks', $shownSectionIds)) id="siteLinks" @endif>
+                            @php $shownSectionIds[] = 'siteLinks'; @endphp
                             <div class="lg:py-2">
                                 <h3 class="hidden lg:block text-lg font-bold text-gray-800 text-center viewLinkTitle"
                                     data-view-link-id="{{ $siteLink->id }}">
@@ -186,62 +243,55 @@
                                     </a>
                                 </div>
                             </div>
-                        @endforeach
-                    </div>
-                @endif
-                {{-- Faq start --}}
-                @if (count($page->page_blocks) > 0)
-                    <div class="w-full flex flex-col gap-3" id="faq">
-                        @foreach ($page->page_blocks as $page_block)
-                            @if ($page_block->type == 'FAQS')
-                                <div class="lg:py-2">
-                                    <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
-                                        onclick='editTitle("{{ $page_block->id }}")'
-                                        data-block-id="{{ $page_block->id }}">
-                                        {{ $page_block->title }}
-                                    </h3>
-                                </div>
-                                @foreach ($page_block->FAQs as $FAQ)
-                                    <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
-                                        <div class="w-full faqBox">
-                                            <div
-                                                class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
-                                                <div class="flex flex-row items-center gap-2"
-                                                    onclick='editFaq("{{ $FAQ->id }}")'>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"
-                                                        class="size-5 rounded-md">
-                                                        <path
-                                                            d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z" />
-                                                    </svg>
-                                                    <span class="font-bold text-gray-800 viewFAQ"
-                                                        data-view-FAQ-id="{{ $FAQ->id }}">{{ $FAQ->question }}</span>
-                                                </div>
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                    class="size-4 transition-all duration-200 cursor-pointer"
-                                                    viewBox="0 0 448 512">
-                                                    <path fill="black"
-                                                        d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
+                        </div>
+
+                    @elseif ($orderedItem['kind'] === 'faq')
+                        @php $page_block = $orderedItem['item']; @endphp
+                        <div class="w-full flex flex-col gap-3" @if (!in_array('faq', $shownSectionIds)) id="faq" @endif>
+                            @php $shownSectionIds[] = 'faq'; @endphp
+                            <div class="lg:py-2">
+                                <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
+                                    onclick='editTitle("{{ $page_block->id }}")'
+                                    data-block-id="{{ $page_block->id }}">
+                                    {{ $page_block->title }}
+                                </h3>
+                            </div>
+                            @foreach ($page_block->FAQs as $FAQ)
+                                <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
+                                    <div class="w-full faqBox">
+                                        <div
+                                            class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
+                                            <div class="flex flex-row items-center gap-2"
+                                                onclick='editFaq("{{ $FAQ->id }}")'>
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"
+                                                    class="size-5 rounded-md">
+                                                    <path
+                                                        d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z" />
                                                 </svg>
+                                                <span class="font-bold text-gray-800 viewFAQ"
+                                                    data-view-FAQ-id="{{ $FAQ->id }}">{{ $FAQ->question }}</span>
                                             </div>
-                                            <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                                                <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
-                                                    <p class="text-gray-700 font-bold">{{ $FAQ->answer }}</p>
-                                                </div>
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                class="size-4 transition-all duration-200 cursor-pointer"
+                                                viewBox="0 0 448 512">
+                                                <path fill="black"
+                                                    d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
+                                            </svg>
+                                        </div>
+                                        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                                            <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
+                                                <p class="text-gray-700 font-bold">{{ $FAQ->answer }}</p>
                                             </div>
                                         </div>
                                     </div>
-                                @endforeach
-                    </div>
-                @endif
-                @endforeach
-            </div>
-            @endif
-            {{-- Faq end --}}
-            {{-- contactus start --}}
-            @if (count($page->page_blocks) > 0)
-                <div class="w-full flex flex-col gap-3" id="pc">
-                    @foreach ($page->page_blocks as $page_block)
-                        @if ($page_block->type == 'pageContactus')
+                                </div>
+                            @endforeach
+                        </div>
+
+                    @elseif ($orderedItem['kind'] === 'contactus')
+                        @php $page_block = $orderedItem['item']; @endphp
+                        <div class="w-full flex flex-col gap-3" @if (!in_array('pc', $shownSectionIds)) id="pc" @endif>
+                            @php $shownSectionIds[] = 'pc'; @endphp
                             <div class="lg:py-2">
                                 <h3 class="lg:block text-lg font-bold text-gray-800 text-center cursor-pointer viewFAQ"
                                     onclick='editTitle("{{ $page_block->id }}")' data-block-id="{{ $page_block->id }}">
@@ -251,7 +301,7 @@
                                     <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
                                         <div class="w-full contactusBox">
                                             <div
-                                                class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
+                                                class="flex flex-row justify-center items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
                                                 <div class="flex flex-row items-center gap-2"
                                                     onclick='editPageContactus("{{ $PC->id }}")'>
                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"
@@ -271,40 +321,33 @@
                                             </div>
                                             <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
                                                 <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
-                                                    <p class="text-gray-700 font-bold">{{ $PC->value }}</p>
+                                                    <p class="text-gray-700 font-bold text-center in-fa">{{ $PC->value }}</p>
                                                 </div>
                                             </div>
                                         </div>
-
-
                                     </div>
                                 @endforeach
                             </div>
-                        @endif
-                    @endforeach
-                </div>
-            @endif
+                        </div>
 
-            {{-- contactus end --}}
-            {{-- page description --}}
-            @if (count($page->page_blocks) > 0)
-                <div class="w-full flex flex-col gap-3" id="pd">
-                    @foreach ($page->page_blocks as $page_block)
-                        @foreach ($page_block->page_descriptions as $pd)
-                            <?php
-                            $pageStyle = json_decode($pd['style']);
-                            ?>
+                    @elseif ($orderedItem['kind'] === 'description')
+                        @php
+                            $pd = $orderedItem['item'];
+                            $page_block = $orderedItem['block'];
+                            $pageStyle = json_decode($pd->style);
+                        @endphp
+                        <div class="w-full flex flex-col gap-3" @if (!in_array('pd', $shownSectionIds)) id="pd" @endif>
+                            @php $shownSectionIds[] = 'pd'; @endphp
                             <div class="lg:py-2">
-                                <div class="text-gray-800 {{ $pageStyle[0] }} {{ $pageStyle[1] }} cursor-pointer viewDescriptionPage"
-                                    onclick='editDescription("{{ $pd->id }}" , "{{ $pageStyle[0] }}" , "{{ $pageStyle[1] }}" , "{{ $page_block->id }}" , this)'
+                                <div class="text-gray-800 {{ $pageStyle[0] ?? '' }} {{ $pageStyle[1] ?? '' }} cursor-pointer viewDescriptionPage"
+                                    onclick='editDescription("{{ $pd->id }}" , "{{ $pageStyle[0] ?? '' }}" , "{{ $pageStyle[1] ?? '' }}" , "{{ $page_block->id }}" , this)'
                                     data-view-pd-id="{{ $page_block->id }}">{{ $pd->description }}</div>
                             </div>
-                        @endforeach
-                    @endforeach
-                </div>
-            @endif
+                        </div>
+                    @endif
+                @endforeach
 
-            {{-- page description end --}}
+                {{-- پایان نمایش آیتم‌های مرتب‌شده صفحه --}}
         </div>
     </div>
     </div>

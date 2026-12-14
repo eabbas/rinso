@@ -12,9 +12,7 @@ return new class extends Migration
         Schema::create('business_lead_sellers', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('business_lead_id')
-                ->constrained()
-                ->cascadeOnDelete();
+            $table->integer('business_lead_id');
 
             $table->string('first_name');
             $table->string('last_name');
