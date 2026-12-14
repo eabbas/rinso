@@ -427,7 +427,7 @@
                                         onclick='editTitle("{{ $page_block->id }}")' data-block-id="{{ $page_block->id }}">
                                         {{ $page_block->title }}
                                     </h3>
-                                    <div class="flex flex-row-reverse items-center gap-2">
+                                    <div class="flex flex-row items-center gap-2">
                                         <div class="section-drag-handle size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
                                             title="جابجایی بخش">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current"
@@ -571,7 +571,7 @@
                                 {{ $page_block->title }}
                             </h3>
 
-                            <div class="flex flex-row-reverse items-center gap-2">
+                            <div class="flex flex-row items-center gap-2">
                                 {{-- Drag handle: section --}}
                                 <div class="section-drag-handle size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
                                     title="جابجایی بخش">
@@ -1082,7 +1082,7 @@
                         {{-- create FAQ end --}}
                         {{-- description create --}}
                         <form action="{{ route('PD.store') }}" method="post" enctype='multipart/form-data'
-                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 right-0 absolute top-1/5 form px-5 max-h-[600px] overflow-y-auto [&::webkit-scrollbar]:hidden createDescription"
+                            class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/2 -translate-y-1/2 right-1/2 translate-x-1/2 form px-5 max-h-[600px] overflow-y-auto [&::webkit-scrollbar]:hidden createDescription"
                             id="PdForm">
                             <div
                                 class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createDescription z-50">
@@ -1127,7 +1127,7 @@
 
                         {{-- add question faq group --}}
                         <form action="{{ route('FAQ.addQuestion') }}" method="post" enctype='multipart/form-data'
-                            class="w-full bg-white p-5 rounded-lg transition-all duration-300 invisible opacity-0 fixed top-1/2 left-1/2 transform  -translate-y-1/2 z-50 max-w-2xl w-11/12 form addQuestionForm"
+                            class="bg-white p-5 rounded-lg transition-all duration-300 invisible opacity-0 fixed top-1/2 right-1/2 -translate-y-1/2 translate-x-1/2 z-50 max-w-2xl w-11/12 form addQuestionForm"
                             id="addQuestionForm">
                             <div
                                 class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg addQuestion z-50">
@@ -1303,7 +1303,7 @@
                         </div>
                         {{-- create contactUs end --}}
                         {{-- create PD --}}
-                        <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/4 form px-5 createPDsize"
+                        <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/2 -translate-y-1/2 right-1/2 translate-x-1/2 form px-5 createPDsize"
                             id="pageDescriptionSize">
                             <div
                                 class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDsize z-50">
@@ -1356,7 +1356,7 @@
 
 
                         {{-- create PD description --}}
-                        <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/3 form px-5 createPDdirection"
+                        <div class="w-full bg-white py-5 rounded-lg transition-all duration-300 invisible opacity-0 absolute top-1/2 right-1/2 -translate-y-1/2 translate-x-1/2 form px-5 createPDdirection"
                             id="pageDescriptionDirection">
                             <div
                                 class="w-full absolute h-full top-0 right-0 bg-white items-center justify-center hidden rounded-lg createPDdirection z-50">
@@ -2742,7 +2742,7 @@
 
 
 
-                    <div class="flex flex-row-reverse items-center gap-2">
+                    <div class="flex flex-row items-center gap-2">
                         <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
                                 onclick='addQuestionToBlock("${response.block.id}", this)'>
                             <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300"
@@ -3180,6 +3180,7 @@
                     'id': blockId
                 },
                 success: function(data) {
+                    location.reload()
                     console.log(data)
                     editTitleForm.children[0].classList.remove('flex')
                     editTitleForm.children[0].classList.add('hidden')
@@ -3507,7 +3508,8 @@
                     'social_address_id': id
                 },
                 success: function(datas) {
-                    el.closest('.page-item').remove()
+                    location.reload()
+                    // el.closest('.page-item').remove()
                 },
                 error: function() {
                     alert('خطا در بارگیری اطلاعات')
@@ -3532,21 +3534,21 @@
                     'id': id
                 },
                 success: function(datas) {
+                    location.reload()
+                    // let questionRow = el.parentElement.parentElement;
+                    // let blockElement = questionRow.parentElement;
+                    // let blockQuestions = blockElement.querySelectorAll('.faqBox');
 
-                    let questionRow = el.parentElement.parentElement;
-                    let blockElement = questionRow.parentElement;
-                    let blockQuestions = blockElement.querySelectorAll('.faqBox');
+                    // questionRow.remove();
 
-                    questionRow.remove();
+                    // if (blockQuestions.length === 1) {
+                    //     let blockId = blockElement.querySelector('[data-block-id]')?.getAttribute(
+                    //         'data-block-id');
 
-                    if (blockQuestions.length === 1) {
-                        let blockId = blockElement.querySelector('[data-block-id]')?.getAttribute(
-                            'data-block-id');
-
-                        if (blockId) {
-                            deleteTitle(blockId, blockElement.querySelector('.bg-red-500'));
-                        }
-                    }
+                    //     if (blockId) {
+                    //         deleteTitle(blockId, blockElement.querySelector('.bg-red-500'));
+                    //     }
+                    // }
                 },
                 error: function() {
                     alert('خطا در بارگیری اطلاعات')
@@ -3652,7 +3654,7 @@
                         data-block-id="${response.block.id}">
                         ${response.block.title}
                     </h3>
-                    <div class="flex flex-row-reverse items-center gap-2">
+                    <div class="flex flex-row items-center gap-2">
                         <div class="size-7 lg:size-9 rounded-xl bg-orange-50 border border-orange-100 cursor-pointer flex justify-center items-center hover:bg-orange-500 hover:border-orange-500 transition-all duration-300 group"
                             onclick='addContactusToBlock("${response.block.id}", this)'>
                             <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-orange-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
@@ -3915,6 +3917,7 @@
                 },
                 success: function(datas) {
                     console.log(datas)
+                    location.reload()
                     // el.parentElement.parentElement.parentElement.remove()
                     el.closest('.contactusBox').parentElement.remove()
                 },
@@ -4278,6 +4281,7 @@
                 },
                 success: function(datas) {
                     // console.log(globalElement)
+                    location.reload()
                     globalElement.closest('.page-item').remove()
 
                     closeForm()
