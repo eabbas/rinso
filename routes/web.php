@@ -274,7 +274,7 @@ Route::get('/aboutUs', [AboutUsController::class, 'clientList'])->name('aboutUs.
 //     pages::on('mysql')->update(['category_id' => $cat->id]);
 //     return "compeleted";
 // });
-
+Route::post('/pages/update-order', [PagesController::class, 'updateOrder']);
 Route::group([
     'prefix' => 'page-category',
     'controller' => PageCategoryController::class,
