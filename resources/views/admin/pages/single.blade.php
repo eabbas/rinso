@@ -619,13 +619,35 @@
                                         data-id="{{ $PC->id }}">
 
                                         {{-- Drag handle: contact item --}}
-                                        <div class="question-drag-handle shrink-0 size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
-                                            title="جابجایی اطلاعات تماس">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current"
-                                                viewBox="0 0 448 512">
-                                                <path
-                                                    d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z" />
-                                            </svg>
+                                        <div class="w-fll flex items-center gap-3">
+                                            <div class="question-drag-handle shrink-0 size-7 lg:size-9 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 cursor-grab active:cursor-grabbing flex justify-center items-center"
+                                                title="جابجایی اطلاعات تماس">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="size-4 fill-current"
+                                                    viewBox="0 0 448 512">
+                                                    <path
+                                                        d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32z" />
+                                                </svg>
+                                            </div>
+                                            {{-- <div class="w-full lg:w-1/9 flex flex-row items-center gap-3"> --}}
+                                                <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                                                    onclick='editpageContactus("{{ $PC->id }}")'>
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                        class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300"
+                                                        viewBox="0 0 512 512">
+                                                        <path
+                                                            d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z" />
+                                                    </svg>
+                                                </div>
+                                                <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+                                                    onclick='deletePageContactus(this, "{{ $PC->id }}")'>
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                        class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300"
+                                                        viewBox="0 0 448 512">
+                                                        <path
+                                                            d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
+                                                    </svg>
+                                                </div>
+                                            {{-- </div> --}}
                                         </div>
 
                                         <div class="w-full lg:w-8/9 contactusBox">
@@ -655,7 +677,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
+                                        {{-- <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
                                             <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
                                                 onclick='editpageContactus("{{ $PC->id }}")'>
                                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -674,7 +696,7 @@
                                                         d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
                                                 </svg>
                                             </div>
-                                        </div>
+                                        </div> --}}
                                     </div>
                                 @endforeach
                             </div>
@@ -1817,7 +1839,7 @@
                             </div>
                             <div class="flex flex-row items-center gap-5">
 
-                                <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+                                <div class="size-7 lg:size-9 rounded-xl bg-blue-500 border border-blue-100 cursor-pointer flex justify-center items-center hover:border-blue-600 transition-all duration-300 group"
                                     onclick="openDropdown('contactusEdit')">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 512 512">
                                         <path fill="white"
@@ -2129,7 +2151,10 @@
                 chosenClass: 'sortable-chosen',
                 dragClass: 'sortable-drag',
 
-                onEnd: saveItemsOrder
+                // onEnd: saveItemsOrder
+                onEnd: function () {
+                    saveItemsOrder();
+                }
             });
         }
 
@@ -2173,8 +2198,9 @@
         initInnerSortables(document);
 
         // ذخیره‌ی ترتیب کل لیست (نوع + شناسه‌ی هر ردیف به ترتیب از بالا به پایین)
-        function saveItemsOrder() {
+       function saveItemsOrder(callback) {
             const items = [];
+
             pageItems.querySelectorAll(':scope > .page-item').forEach(function(el) {
                 items.push({
                     type: el.dataset.type,
@@ -2185,14 +2211,21 @@
             $.ajax({
                 url: "{{ url('/api/pages/update-items-order') }}",
                 type: 'POST',
+                dataType: 'json',
                 data: {
                     page_id: pageItems.dataset.pageId,
-                    items: items,
-                    userId: "{{ Auth::id() }}"
+                    items: items
+                },
+                success: function(response) {
+                    console.log('ترتیب آیتم‌ها با موفقیت ذخیره شد');
+
+                    if (typeof callback === 'function') {
+                        callback(response);
+                    }
                 },
                 error: function(xhr) {
                     console.log(xhr.responseText);
-                    alert('خطا در ذخیره ترتیب');
+                    alert('خطا در ذخیره ترتیب آیتم‌های صفحه');
                 }
             });
         }
@@ -2247,14 +2280,27 @@
             el.dataset.type = type;
             el.dataset.id = id;
 
-            // قالب‌هایی که دستگیره‌ی جابه‌جایی ندارند (FAQ و تماس)
             if (!el.querySelector('.drag-handle, .section-drag-handle')) {
                 const row = el.querySelector('.flex-row-reverse');
-                if (row) row.insertAdjacentHTML('afterbegin', SECTION_HANDLE_HTML);
+
+                if (row) {
+                    row.insertAdjacentHTML('afterbegin', SECTION_HANDLE_HTML);
+                }
             }
+
+            // اضافه شدن به انتهای لیست
+            pageItems.appendChild(el);
 
             pageItems.appendChild(el);
             initInnerSortables(el);
+
+            saveItemsOrder();
+
+            // راه‌اندازی مرتب‌سازی داخلی
+            initInnerSortables(el);
+
+            // ذخیره ترتیب جدید کل صفحه
+            saveItemsOrder();
         }
 
         function buildSocialItem(datas) {
@@ -2469,8 +2515,14 @@
                 items.push(item.dataset.id);
             });
 
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                }
+            })
+
             $.ajax({
-                url: "{{ url('/api/pages/update-order') }}",
+                url: "{{ url('/pages/update-order') }}",
                 type: 'POST',
 
                 data: {
@@ -2976,56 +3028,57 @@
                     'page_id': "{{ $page->id }}"
                 },
                 success: function(data) {
-                    addQuestionForm.children[0].classList.remove('flex');
-                    addQuestionForm.children[0].classList.add('hidden');
-                    document.getElementById('add_question_input').value = "";
-                    document.getElementById('add_answer_input').value = "";
-                    let div = document.createElement('div');
-                    let element = `
-            <div class="lg:py-2">
-                <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
-                    <div class="w-full lg:w-8/9 faqBox">
-                        <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
-                            <div class="flex flex-row items-center gap-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-5 rounded-md">
-                                    <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
-                                </svg>
-                                <span class="font-bold text-gray-800 viewFAQ" data-view-FAQ-id="${data.id}">${data.question}</span>
-                            </div>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 transition-all duration-200 cursor-pointer" viewBox="0 0 448 512">
-                                <path fill="black" d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
-                            </svg>
-                        </div>
-                        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-                            <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
-                                <p class="text-gray-700 font-bold">${data.answer}</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
-                        <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
-                            onclick='editFaq("${data.id}")'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
-                                <path
-                                    d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z" />
-                            </svg>
-                        </div>
-                        <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
-                            onclick='deleteFAQ(this, "${data.id}")'>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
-                                <path
-                                    d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            `
+                    location.reload()
+            //         addQuestionForm.children[0].classList.remove('flex');
+            //         addQuestionForm.children[0].classList.add('hidden');
+            //         document.getElementById('add_question_input').value = "";
+            //         document.getElementById('add_answer_input').value = "";
+            //         let div = document.createElement('div');
+            //         let element = `
+            // <div class="lg:py-2">
+            //     <div class="mt-3 relative flex flex-col lg:flex-row gap-3">
+            //         <div class="w-full lg:w-8/9 faqBox">
+            //             <div class="flex flex-row justify-between items-center gap-3 py-3 px-4 border-1 border-gray-400 bg-fuchsia-100 rounded-full relative transition-all duration-300">
+            //                 <div class="flex flex-row items-center gap-2">
+            //                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-5 rounded-md">
+            //                         <path d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/>
+            //                     </svg>
+            //                     <span class="font-bold text-gray-800 viewFAQ" data-view-FAQ-id="${data.id}">${data.question}</span>
+            //                 </div>
+            //                 <svg xmlns="http://www.w3.org/2000/svg" class="size-4 transition-all duration-200 cursor-pointer" viewBox="0 0 448 512">
+            //                     <path fill="black" d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z"/>
+            //                 </svg>
+            //             </div>
+            //             <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            //                 <div class="p-3 bg-fuchsia-100 border-1 border-gray-400 rounded-full mt-2">
+            //                     <p class="text-gray-700 font-bold">${data.answer}</p>
+            //                 </div>
+            //             </div>
+            //         </div>
+            //         <div class="w-full lg:w-1/9 flex flex-row items-center gap-3">
+            //             <div class="size-7 lg:size-9 rounded-xl bg-blue-50 border border-blue-100 cursor-pointer flex justify-center items-center hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 group"
+            //                 onclick='editFaq("${data.id}")'>
+            //                 <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-blue-600 group-hover:fill-white transition-all duration-300" viewBox="0 0 512 512">
+            //                     <path
+            //                         d="M441 58.9L453.1 71c9.4 9.4 9.4 24.6 0 33.9L424 134.1 377.9 88 407 58.9c9.4-9.4 24.6-9.4 33.9 0zM209.8 256.2L344 121.9 390.1 168 255.8 302.2c-2.9 2.9-6.5 5-10.4 6.1l-58.5 16.7 16.7-58.5c1.1-3.9 3.2-7.5 6.1-10.4zM373.1 25L175.8 222.2c-8.7 8.7-15 19.4-18.3 31.1l-28.6 100c-2.4 8.4-.1 17.4 6.1 23.6s15.2 8.5 23.6 6.1l100-28.6c11.8-3.4 22.5-9.7 31.1-18.3L487 138.9c28.1-28.1 28.1-73.7 0-101.8L474.9 25C446.8-3.1 401.2-3.1 373.1 25zM88 64C39.4 64 0 103.4 0 152V424c0 48.6 39.4 88 88 88H360c48.6 0 88-39.4 88-88V312c0-13.3-10.7-24-24-24s-24 10.7-24 24V424c0 22.1-17.9 40-40 40H88c-22.1 0-40-17.9-40-40V152c0-22.1 17.9-40 40-40H200c13.3 0 24-10.7 24-24s-10.7-24-24-24H88z" />
+            //                 </svg>
+            //             </div>
+            //             <div class="size-7 lg:size-9 rounded-xl bg-red-50 border border-red-100 cursor-pointer flex justify-center items-center hover:bg-red-500 hover:border-red-500 transition-all duration-300 group"
+            //                 onclick='deleteFAQ(this, "${data.id}")'>
+            //                 <svg xmlns="http://www.w3.org/2000/svg" class="size-[17px] fill-red-500 group-hover:fill-white transition-all duration-300" viewBox="0 0 448 512">
+            //                     <path
+            //                         d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
+            //                 </svg>
+            //             </div>
+            //         </div>
+            //     </div>
+            // </div>
+            // `
 
-                    div.innerHTML = element
-                    currentBlock.appendChild(div)
+            //         div.innerHTML = element
+            //         currentBlock.appendChild(div)
 
-                    closeForm()
+            //         closeForm()
                 },
                 error: function() {
                     alert('خطا در ارسال داده ها');
@@ -3783,9 +3836,7 @@
             addContactusForm.classList.add('top-1/2');
             addContactusForm.classList.add('-translate-y-1/2');
             addContactusForm.classList.remove('top-full');
-            addContactusForm.classList.remove('');
             addContactusForm.classList.add('w-2/3');
-
             addContactusForm.classList.add('mr-4');
 
 

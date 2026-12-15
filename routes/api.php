@@ -67,7 +67,7 @@ Route::post('/checkAuth', [UserController::class, 'checkAuth']);
 Route::post('/editInfo', [UserController::class, 'editInfo']);
 Route::post('/user/search', [UserController::class, 'search']);
 
-Route::post('/pages/update-order', [PagesController::class, 'updateOrder']);
+// Route::post('/pages/update-order', [PagesController::class, 'updateOrder']);
 // Route::middleware(['web', 'auth'])->post(
 //     '/pages/update-order',
 //     [PagesController::class, 'updateOrder']

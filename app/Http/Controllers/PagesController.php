@@ -17,6 +17,7 @@ use App\Models\social_qr_codes;
 use App\Models\socialMedia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
@@ -424,6 +425,12 @@ class pagesController extends Controller
             'items.*' => 'required|integer',
         ]);
 
+//         dd([
+//     'page_id' => $request->page_id,
+//     'auth_id' => auth()->id(),
+//     'request_user_id' => $request->userId,
+// ]);
+
         $page = pages::where('id', $request->page_id)
             ->where('user_id', $userId)
             ->firstOrFail();
@@ -500,39 +507,113 @@ class pagesController extends Controller
         ]);
     }
 
+    // public function updateItemsOrder(Request $request)
+    // {
+    //     $userId = $request->userId;
+
+    //     $request->validate([
+    //         'page_id' => 'required|integer',
+    //         'items' => 'required|array',
+    //     ]);
+
+    //     // صفحه باید مال همین کاربر باشد
+    //     $page = pages::where('id', $request->page_id)
+    //         ->where('user_id', $userId)
+    //         ->firstOrFail();
+
+    //     $blockIds = page_blocks::where('page_id', $page->id)->pluck('id');
+
+    //     // items به ترتیب از بالا به پایین می‌آید؛ $index همان شماره‌ی ردیف است
+    //     foreach ($request->items as $index => $item) {
+    //         $type = $item['type'];
+    //         $id = $item['id'];
+
+    //         if ($type == 'social') {
+    //             social_address::where('id', $id)->where('page_id', $page->id)->update(['sort_order' => $index]);
+    //         } elseif ($type == 'site') {
+    //             site_link::where('id', $id)->where('page_id', $page->id)->update(['sort_order' => $index]);
+    //         } elseif ($type == 'faq') {
+    //             page_blocks::where('id', $id)->where('page_id', $page->id)->where('type', 'FAQS')->update(['sort_order' => $index]);
+    //         } elseif ($type == 'contactus') {
+    //             page_blocks::where('id', $id)->where('page_id', $page->id)->where('type', 'pageContactus')->update(['sort_order' => $index]);
+    //         } elseif ($type == 'description') {
+    //             page_description::where('id', $id)->whereIn('block_id', $blockIds)->update(['sort_order' => $index]);
+    //         }
+    //     }
+
+    //     return response()->json([
+    //         'status' => true,
+    //         'message' => 'ترتیب با موفقیت ذخیره شد.'
+    //     ]);
+    // }
+
     public function updateItemsOrder(Request $request)
     {
-        $userId = $request->userId;
-
         $request->validate([
             'page_id' => 'required|integer',
             'items' => 'required|array',
+            'items.*.type' => 'required|in:social,site,faq,contactus,description',
+            'items.*.id' => 'required|integer',
+        ]);
+        // شناسه کاربر را از نشست احراز هویت می‌گیریم، نه از درخواست JS
+        $userId = auth()->id();
+        if(!$userId){
+            $userId = $request->userId; // امن‌تر: Auth::id();
+        }
+
+        dd([
+            'page_id' => $request->page_id,
+            'user_id' => $userId,
+            'items' => $request->items,
         ]);
 
-        // صفحه باید مال همین کاربر باشد
-        $page = pages::where('id', $request->page_id)
-            ->where('user_id', $userId)
-            ->firstOrFail();
+        DB::transaction(function () use ($request, $userId) {
+            $page = pages::where('id', $request->page_id)
+                ->where('user_id', $userId)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $blockIds = page_blocks::where('page_id', $page->id)->pluck('id');
+            $blockIds = page_blocks::where('page_id', $page->id)
+                ->pluck('id');
 
-        // items به ترتیب از بالا به پایین می‌آید؛ $index همان شماره‌ی ردیف است
-        foreach ($request->items as $index => $item) {
-            $type = $item['type'];
-            $id = $item['id'];
+            foreach ($request->items as $index => $item) {
+                $id = $item['id'];
 
-            if ($type == 'social') {
-                social_address::where('id', $id)->where('page_id', $page->id)->update(['sort_order' => $index]);
-            } elseif ($type == 'site') {
-                site_link::where('id', $id)->where('page_id', $page->id)->update(['sort_order' => $index]);
-            } elseif ($type == 'faq') {
-                page_blocks::where('id', $id)->where('page_id', $page->id)->where('type', 'FAQS')->update(['sort_order' => $index]);
-            } elseif ($type == 'contactus') {
-                page_blocks::where('id', $id)->where('page_id', $page->id)->where('type', 'pageContactus')->update(['sort_order' => $index]);
-            } elseif ($type == 'description') {
-                page_description::where('id', $id)->whereIn('block_id', $blockIds)->update(['sort_order' => $index]);
+                switch ($item['type']) {
+                    case 'social':
+                        social_address::where('id', $id)
+                            ->where('page_id', $page->id)
+                            ->update(['sort_order' => $index]);
+                        break;
+
+                    case 'site':
+                        site_link::where('id', $id)
+                            ->where('page_id', $page->id)
+                            ->update(['sort_order' => $index]);
+                        break;
+
+                    case 'faq':
+                        page_blocks::where('id', $id)
+                            ->where('page_id', $page->id)
+                            ->where('type', 'FAQS')
+                            ->update(['sort_order' => $index]);
+                        break;
+
+                    case 'contactus':
+                        page_blocks::where('id', $id)
+                            ->where('page_id', $page->id)
+                            ->where('type', 'pageContactus')
+                            ->update(['sort_order' => $index]);
+                        break;
+
+                    case 'description':
+                        page_description::where('id', $id)
+                            ->whereIn('block_id', $blockIds)
+                            ->update(['sort_order' => $index]);
+                        break;
+                }
             }
-        }
+        });
 
         return response()->json([
             'status' => true,
