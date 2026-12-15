@@ -561,11 +561,11 @@ class pagesController extends Controller
             $userId = $request->userId; // امن‌تر: Auth::id();
         }
 
-        dd([
-            'page_id' => $request->page_id,
-            'user_id' => $userId,
-            'items' => $request->items,
-        ]);
+        // dd([
+        //     'page_id' => $request->page_id,
+        //     'user_id' => $userId,
+        //     'items' => $request->items,
+        // ]);
 
         DB::transaction(function () use ($request, $userId) {
             $page = pages::where('id', $request->page_id)
